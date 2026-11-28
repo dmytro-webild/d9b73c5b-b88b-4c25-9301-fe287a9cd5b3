@@ -20,7 +20,7 @@ type FeaturesStepWashCardsProps = {
   className?: string;
 };
 
-const FeaturesStepWashCards = ({ ariaLabel, tag, title, description, items, cta, className }: FeaturesStepWashCardsProps) => {
+const FeaturesStepWashCards = ({ ariaLabel, title, description, items, cta, className }: FeaturesStepWashCardsProps) => {
   const steps = items;
 
   if (steps.length === 0) return null;
@@ -28,16 +28,6 @@ const FeaturesStepWashCards = ({ ariaLabel, tag, title, description, items, cta,
   return (
     <section aria-label={ariaLabel ?? title} className={cn("relative bg-[#F7F7F9] py-16 sm:py-24 text-[#2E2E2E]", className)}>
       <div className="mx-auto flex w-[var(--container)] max-w-5xl flex-col items-center text-center mb-12 sm:mb-16">
-        {tag && (
-          <div
-            data-reveal
-            style={{ "--reveal-delay": "0ms" } as React.CSSProperties}
-            className="reveal-item mb-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#2E2E2E] border border-neutral-200/80 shadow-xs"
-          >
-            <span className="size-2 rounded-full bg-[#FF0099]"></span>
-            <span>{tag}</span>
-          </div>
-        )}
         <h2
           data-reveal
           style={{ "--reveal-delay": "70ms" } as React.CSSProperties}

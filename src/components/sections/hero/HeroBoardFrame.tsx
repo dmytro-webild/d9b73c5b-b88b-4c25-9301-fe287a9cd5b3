@@ -18,7 +18,6 @@ type HeroBoardFrameProps = {
 };
 
 const HeroBoardFrame = ({
-  tag,
   title,
   description,
   primaryButton,
@@ -36,17 +35,6 @@ const HeroBoardFrame = ({
       )}
     >
       <div className="relative mx-auto flex w-[var(--container)] max-w-5xl flex-col items-center text-center">
-        {tag && (
-          <div
-            data-reveal
-            style={{ "--reveal-delay": "0ms" } as React.CSSProperties}
-            className="reveal-item mb-6 inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#2E2E2E] border border-neutral-200/80 shadow-xs"
-          >
-            <span className="size-2 rounded-full bg-[#FF0099]"></span>
-            <span>{tag}</span>
-          </div>
-        )}
-
         <h1 className="font-[family-name:var(--font-heading)] text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight text-[#2E2E2E] leading-[1.02] max-w-4xl text-balance">
           {title.split(" ").map((word, i) => (
             <span key={i} className="inline-block overflow-hidden py-0.5">
