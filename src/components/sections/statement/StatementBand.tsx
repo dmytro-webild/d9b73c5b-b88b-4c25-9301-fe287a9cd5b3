@@ -65,6 +65,47 @@ function parseStatementText(text: string) {
 
 const parsedStatement = parseStatementText(STATEMENT_TEXT);
 
+// Catmull-Rom spline interpolation for smooth floating ball trajectory
+function getSplinePoint(
+  points: { x: number; y: number }[],
+  t: number
+): { x: number; y: number } {
+  if (points.length === 0) return { x: 0, y: 0 };
+  if (points.length === 1) return points[0];
+  const clampedT = Math.max(0, Math.min(1, t));
+
+  const nSegments = points.length - 1;
+  const rawIdx = clampedT * nSegments;
+  let idx = Math.floor(rawIdx);
+  if (idx >= nSegments) idx = nSegments - 1;
+
+  const segmentFrac = rawIdx - idx;
+
+  const p0 = points[Math.max(0, idx - 1)];
+  const p1 = points[idx];
+  const p2 = points[Math.min(points.length - 1, idx + 1)];
+  const p3 = points[Math.min(points.length - 1, idx + 2)];
+
+  const t2 = segmentFrac * segmentFrac;
+  const t3 = t2 * segmentFrac;
+
+  const x =
+    0.5 *
+    (2 * p1.x +
+      (-p0.x + p2.x) * segmentFrac +
+      (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * t2 +
+      (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * t3);
+
+  const y =
+    0.5 *
+    (2 * p1.y +
+      (-p0.y + p2.y) * segmentFrac +
+      (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * t2 +
+      (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * t3);
+
+  return { x, y };
+}
+
 type StatementBandProps = {
   statement?: string;
   className?: string;
@@ -72,15 +113,15 @@ type StatementBandProps = {
 
 export default function StatementBand({ className }: StatementBandProps) {
   const [isInteractive, setIsInteractive] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [revealProgress, setRevealProgress] = useState(0);
   const [ballPos, setBallPos] = useState<{ x: number; y: number } | null>(null);
+  const [isBallVisible, setIsBallVisible] = useState(false);
 
   const sectionRef = useRef<HTMLDivElement>(null);
-  const pinnedRef = useRef<HTMLDivElement>(null);
-  const letterRefs = useRef<Record<number, HTMLSpanElement | null>>({});
+  const pinkDotRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    // Accessibility check: only enable interactive scroll reveal if JS is present and user does not prefer reduced motion
+    // Check accessibility: only activate dynamic scroll animations if JS is available and reduced motion is disabled
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!prefersReduced) {
       setIsInteractive(true);
@@ -94,44 +135,72 @@ export default function StatementBand({ className }: StatementBandProps) {
 
     const handleUpdate = () => {
       if (!sectionRef.current) return;
+
       const rect = sectionRef.current.getBoundingClientRect();
-      const viewportHeight = window.innerHeight;
-      const totalScrollable = rect.height - viewportHeight;
+      const vh = window.innerHeight;
+      const vw = window.innerWidth;
 
-      let p = 0;
-      if (totalScrollable > 0) {
-        p = Math.max(0, Math.min(1, -rect.top / totalScrollable));
+      // Transition starts as section enters bottom of viewport (rect.top == vh)
+      // and completes as it reaches the top third (rect.top == vh / 3)
+      const startY = vh;
+      const endY = vh / 3;
+
+      let rProgress = 0;
+      if (rect.top <= startY) {
+        rProgress = (startY - rect.top) / (startY - endY);
+        rProgress = Math.max(0, Math.min(1, rProgress));
       }
-      setScrollProgress(p);
+      setRevealProgress(rProgress);
 
-      // Find target character for bouncing ball
-      const totalChars = parsedStatement.totalChars;
-      let targetCharIndex = Math.min(Math.floor(p * totalChars), totalChars - 1);
-      if (targetCharIndex < 0) targetCharIndex = 0;
-
-      const isSettledAtEnd = p >= 0.92;
-      if (isSettledAtEnd) {
-        targetCharIndex = totalChars - 1; // settled on the pink full stop
+      // Hero Let's Build button starting position
+      let heroPos = { x: vw * 0.5, y: vh * 0.25 };
+      const heroEl = document.getElementById("hero-lets-build-btn");
+      if (heroEl) {
+        const hRect = heroEl.getBoundingClientRect();
+        heroPos = {
+          x: hRect.left + hRect.width / 2,
+          y: hRect.top + hRect.height / 2,
+        };
       }
 
-      const charEl = letterRefs.current[targetCharIndex];
-      const containerEl = pinnedRef.current;
-
-      if (charEl && containerEl) {
-        const charRect = charEl.getBoundingClientRect();
-        const containerRect = containerEl.getBoundingClientRect();
-
-        let bounceY = 0;
-        if (!isSettledAtEnd) {
-          const charPos = p * totalChars;
-          bounceY = Math.abs(Math.sin(charPos * Math.PI)) * 12;
-        }
-
-        const ballX = charRect.left - containerRect.left + charRect.width / 2;
-        const ballY = charRect.top - containerRect.top - bounceY - 6;
-
-        setBallPos({ x: ballX, y: ballY });
+      // Target pink dot position at end of statement
+      let pinkDotPos = { x: vw * 0.5, y: vh * 0.4 };
+      if (pinkDotRef.current) {
+        const dRect = pinkDotRef.current.getBoundingClientRect();
+        pinkDotPos = {
+          x: dRect.left + dRect.width / 2,
+          y: dRect.top + dRect.height / 2,
+        };
       }
+
+      // Calculate overall ball journey progress t from 0 (Hero button) to 1 (Pink full stop)
+      const sectionDocTop = window.scrollY + rect.top;
+      let ballProgress = 0;
+
+      if (rect.top > startY) {
+        const scrollDistanceToSection = Math.max(1, sectionDocTop - startY);
+        const currentScroll = Math.max(0, window.scrollY);
+        const frac = Math.min(1, currentScroll / scrollDistanceToSection);
+        ballProgress = frac * 0.35;
+      } else {
+        ballProgress = 0.35 + rProgress * 0.65;
+      }
+
+      // Define free-drifting ricochet waypoints across viewport
+      const splinePoints = [
+        heroPos,
+        { x: Math.min(vw - 30, Math.max(30, vw * 0.85)), y: vh * 0.72 },
+        { x: Math.max(30, Math.min(vw - 30, vw * 0.15)), y: vh * 0.28 },
+        { x: Math.min(vw - 30, Math.max(30, vw * 0.82)), y: vh * 0.58 },
+        pinkDotPos,
+      ];
+
+      const pos = getSplinePoint(splinePoints, ballProgress);
+      setBallPos(pos);
+
+      // Show ball while user is scrolling from top of page through section
+      const inViewRange = rect.top < vh + 300 && rect.bottom > -100;
+      setIsBallVisible(inViewRange);
     };
 
     const onScrollOrResize = () => {
@@ -150,90 +219,19 @@ export default function StatementBand({ className }: StatementBandProps) {
     };
   }, [isInteractive]);
 
-  // Static / Fallback layout for No-JS or prefers-reduced-motion
+  // Static fallback: rendered by default (for No-JS and prefers-reduced-motion)
   if (!isInteractive) {
     return (
       <section
         aria-label="Statement"
-        className={cn("bg-[#F7F7F9] py-16 sm:py-24 border-y border-neutral-200/60", className)}
+        className={cn("bg-[#F7F7F9] py-16 sm:py-24 lg:py-28 border-y border-neutral-200/60", className)}
       >
         <div className="mx-auto max-w-5xl px-6 text-center flex flex-col items-center gap-10 sm:gap-14">
           <p className="font-[family-name:var(--font-heading)] text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#2E2E2E] leading-[1.12]">
-            A great website is where it starts. Sites that win work. Automations that save time. Australia-wide, same result. That's Cyan's<span className="text-[#EE3678]">.</span>
+            A great website is where it starts. Sites that win work. Automations that save time. Australia-wide, same result. That's Cyan's<span className="text-[#FF0099]">.</span>
           </p>
 
           <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 text-left">
-            {SERVICES.map((service, idx) => (
-              <div
-                key={idx}
-                className="flex flex-col gap-1.5 bg-white p-5 sm:p-6 rounded-2xl border border-neutral-200/80 shadow-2xs"
-              >
-                <h3 className="font-[family-name:var(--font-heading)] text-base sm:text-lg lg:text-xl font-bold text-[#2E2E2E]">
-                  {service.title}
-                </h3>
-                <p className="text-xs sm:text-sm lg:text-base text-[#666666] leading-relaxed">
-                  {service.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    );
-  }
-
-  return (
-    <section
-      ref={sectionRef}
-      aria-label="Statement"
-      className={cn("relative h-[250vh] sm:h-[300vh] bg-[#F7F7F9]", className)}
-    >
-      <div
-        ref={pinnedRef}
-        className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden bg-[#F7F7F9] px-4 sm:px-8 border-y border-neutral-200/60 select-none"
-      >
-        {/* Decorative bouncing pink ball */}
-        {ballPos && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute z-20 rounded-full bg-[#EE3678] shadow-xs transition-transform duration-75 ease-out"
-            style={{
-              width: "0.36em",
-              height: "0.36em",
-              fontSize: "clamp(2rem, 4vw, 3.5rem)",
-              left: 0,
-              top: 0,
-              transform: `translate3d(${ballPos.x}px, ${ballPos.y}px, 0) translate(-50%, -100%)`,
-            }}
-          />
-        )}
-
-        <div className="w-full max-w-5xl mx-auto px-2 sm:px-4 py-6 sm:py-10 flex flex-col items-center justify-center gap-8 sm:gap-12">
-          {/* Continuous Scroll Reveal Paragraph */}
-          <h2 className="font-[family-name:var(--font-heading)] font-extrabold tracking-tight text-[#2E2E2E] text-center leading-[1.12] sm:leading-[1.1] text-2xl sm:text-4xl lg:text-5xl">
-            {parsedStatement.words.map((w, wIdx) => (
-              <span key={wIdx} className="inline-block whitespace-nowrap mr-[0.28em] last:mr-0">
-                {w.chars.map((c) => {
-                  const opacity = getLetterOpacity(scrollProgress, c.charIndex, parsedStatement.totalChars);
-                  return (
-                    <span
-                      key={c.charIndex}
-                      ref={(el) => {
-                        letterRefs.current[c.charIndex] = el;
-                      }}
-                      className="inline-block transition-opacity duration-75"
-                      style={{ opacity }}
-                    >
-                      {c.isPinkDot ? <span className="text-[#EE3678]">.</span> : c.char}
-                    </span>
-                  );
-                })}
-              </span>
-            ))}
-          </h2>
-
-          {/* Services List Directly After "That's Cyan's." */}
-          <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 pt-2">
             {SERVICES.map((service, idx) => (
               <div
                 key={idx}
@@ -249,6 +247,71 @@ export default function StatementBand({ className }: StatementBandProps) {
             ))}
           </div>
         </div>
+      </section>
+    );
+  }
+
+  return (
+    <section
+      ref={sectionRef}
+      aria-label="Statement"
+      className={cn("relative bg-[#F7F7F9] py-16 sm:py-24 lg:py-28 border-y border-neutral-200/60 z-0", className)}
+    >
+      {/* Free-floating ricocheting pink ball emerging from hero button */}
+      {ballPos && isBallVisible && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed z-10 rounded-full bg-[#FF0099] shadow-md w-4 h-4 sm:w-7 sm:h-7 transition-transform duration-75 ease-out"
+          style={{
+            left: 0,
+            top: 0,
+            transform: `translate3d(${ballPos.x}px, ${ballPos.y}px, 0) translate(-50%, -50%)`,
+          }}
+        />
+      )}
+
+      <div className="relative z-20 w-full max-w-5xl mx-auto px-4 sm:px-6 flex flex-col items-center justify-center gap-10 sm:gap-14">
+        {/* Continuous Scroll Reveal Paragraph */}
+        <h2 className="font-[family-name:var(--font-heading)] font-extrabold tracking-tight text-[#2E2E2E] text-center leading-[1.12] sm:leading-[1.1] text-2xl sm:text-4xl lg:text-5xl">
+          {parsedStatement.words.map((w, wIdx) => (
+            <span key={wIdx} className="inline-block whitespace-nowrap mr-[0.28em] last:mr-0">
+              {w.chars.map((c) => {
+                const opacity = getLetterOpacity(
+                  revealProgress,
+                  c.charIndex,
+                  parsedStatement.totalChars
+                );
+                return (
+                  <span
+                    key={c.charIndex}
+                    ref={c.isPinkDot ? pinkDotRef : undefined}
+                    className="inline-block transition-opacity duration-75"
+                    style={{ opacity }}
+                  >
+                    {c.isPinkDot ? <span className="text-[#FF0099]">.</span> : c.char}
+                  </span>
+                );
+              })}
+            </span>
+          ))}
+        </h2>
+
+        {/* Services List Directly After "That's Cyan's." */}
+        <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 pt-2">
+          {SERVICES.map((service, idx) => (
+            <div
+              key={idx}
+              className="flex flex-col gap-1 text-left bg-white p-4 sm:p-5 rounded-2xl border border-neutral-200/80 shadow-2xs"
+            >
+              <h3 className="font-[family-name:var(--font-heading)] text-base sm:text-lg font-bold text-[#2E2E2E]">
+                {service.title}
+              </h3>
+              <p className="text-xs sm:text-sm text-[#666666] leading-relaxed">
+                {service.description}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -260,8 +323,8 @@ function getLetterOpacity(progress: number, charIndex: number, totalChars: numbe
   const charStart = charIndex * step;
   const charEnd = (charIndex + 1) * step;
 
-  if (progress >= charEnd) return 1;
-  if (progress <= charStart) return 0.15;
+  if (progress <= charStart) return 0.22;
+  if (progress >= charEnd) return 1.0;
   const localFrac = (progress - charStart) / step;
-  return 0.15 + 0.85 * localFrac;
+  return 0.22 + 0.78 * localFrac;
 }
