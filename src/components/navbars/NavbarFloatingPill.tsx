@@ -55,7 +55,7 @@ const NavbarFloatingPill = ({ brand, navItems, cta, menuText = "Menu", closeText
       className="fixed inset-x-0 top-[0.75rem] z-[60]"
     >
       <div
-        className={`relative mx-auto w-[var(--container)] max-w-5xl rounded-full border border-neutral-200/80 bg-white shadow-sm transition-all duration-300 ${solid ? "bg-white/95 backdrop-blur-md shadow-md" : "bg-white/90 backdrop-blur-md"}`}
+        className={`relative mx-auto w-[var(--container)] max-w-5xl rounded-full border border-neutral-200/80 bg-white transition-all duration-300 ${solid ? "bg-white/95 backdrop-blur-md shadow-xl shadow-black/10" : "bg-white/90 backdrop-blur-md shadow-xs"}`}
       >
         <div className="flex h-[3.75rem] items-center justify-between gap-[var(--gap)] pl-6 pr-2 lg:pl-8 lg:pr-3">
           <a href="#" aria-label={brand} className="flex items-center gap-1.5 text-foreground hover:opacity-90 transition-opacity">
@@ -85,10 +85,10 @@ const NavbarFloatingPill = ({ brand, navItems, cta, menuText = "Menu", closeText
                 href={cta.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#FF0099] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:bg-[#E00087] hover:shadow-md active:scale-95"
+                className="btn-pink-shimmer group inline-flex items-center gap-2 rounded-full bg-[#FF0099] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:bg-[#E00087] active:scale-95"
               >
                 <span>{cta.text}</span>
-                <span aria-hidden="true" className="text-xs">↗</span>
+                <span aria-hidden="true" className="text-xs transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
               </a>
             )}
             <button

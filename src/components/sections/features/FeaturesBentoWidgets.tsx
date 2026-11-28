@@ -1,4 +1,3 @@
-import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -34,33 +33,35 @@ type FeaturesBentoWidgetsProps = {
   className?: string;
 };
 
-const reveal = { type: "spring", bounce: 0.2, duration: 1 } as const;
-
 const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, cta, className }: FeaturesBentoWidgetsProps) => {
-  const reduceMotion = useReducedMotion();
-
   if (items.length === 0) return null;
 
   return (
     <section aria-label={ariaLabel ?? title} className={cn("relative bg-[#F7F7F9] py-16 sm:py-24 text-[#2E2E2E]", className)}>
       <div className="mx-auto flex w-[var(--container)] max-w-6xl flex-col items-center text-center mb-12 sm:mb-16">
         {tag && (
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={reveal}
-            className="mb-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#2E2E2E] border border-neutral-200/80 shadow-xs"
+          <div
+            data-reveal
+            style={{ "--reveal-delay": "0ms" } as React.CSSProperties}
+            className="reveal-item mb-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#2E2E2E] border border-neutral-200/80 shadow-xs"
           >
             <span className="size-2 rounded-full bg-[#FF0099]"></span>
             <span>{tag}</span>
-          </motion.div>
+          </div>
         )}
-        <h2 className="font-[family-name:var(--font-heading)] text-4xl sm:text-6xl font-extrabold tracking-tight text-[#2E2E2E] leading-tight max-w-2xl">
+        <h2
+          data-reveal
+          style={{ "--reveal-delay": "70ms" } as React.CSSProperties}
+          className="reveal-item font-[family-name:var(--font-heading)] text-4xl sm:text-6xl font-extrabold tracking-tight text-[#2E2E2E] leading-tight max-w-2xl"
+        >
           {title}
         </h2>
         {description && (
-          <p className="mt-4 max-w-2xl text-lg sm:text-xl text-[#666666] font-medium leading-relaxed">
+          <p
+            data-reveal
+            style={{ "--reveal-delay": "140ms" } as React.CSSProperties}
+            className="reveal-item mt-4 max-w-2xl text-lg sm:text-xl text-[#666666] font-medium leading-relaxed"
+          >
             {description}
           </p>
         )}
@@ -73,12 +74,14 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, cta, 
           return (
             <div
               key={index}
+              data-reveal
               style={{
                 position: "sticky",
                 top: `${topOffset}px`,
                 zIndex,
-              }}
-              className="group relative flex flex-col justify-between rounded-[28px] bg-white border border-neutral-200/80 shadow-[0_4px_24px_rgba(0,0,0,0.06)] hover:shadow-xl transition-all duration-300 overflow-hidden min-h-[220px]"
+                "--reveal-delay": `${index * 70}ms`,
+              } as React.CSSProperties}
+              className="group reveal-item relative flex flex-col justify-between rounded-[28px] bg-white border border-neutral-200/80 shadow-[0_4px_24px_rgba(0,0,0,0.06)] hover:shadow-xl hover:-translate-y-1 hover:border-[#FF0099]/30 transition-all duration-300 overflow-hidden min-h-[220px]"
             >
               {/* Distinct top strip containing pill tag on left and round pink arrow button on right */}
               <div className="flex h-[65px] shrink-0 items-center justify-between px-6 sm:px-8 border-b border-neutral-100/80 bg-white">
@@ -92,7 +95,7 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, cta, 
                   </span>
                 )}
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#FF0099] text-white font-extrabold text-base transition-all duration-300 shadow-xs group-hover:scale-105">
-                  ↗
+                  <span className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
                 </span>
               </div>
 
@@ -127,15 +130,15 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, cta, 
       </div>
 
       {cta && (
-        <div className="mt-8 sm:mt-12 flex justify-center relative z-20">
+        <div data-reveal style={{ "--reveal-delay": "200ms" } as React.CSSProperties} className="reveal-item mt-8 sm:mt-12 flex justify-center relative z-20">
           <a
             href={cta.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 rounded-full bg-[#FF0099] px-8 py-4 text-base sm:text-lg font-bold text-white shadow-md transition-all duration-200 hover:bg-[#E00087] hover:shadow-xl active:scale-95"
+            className="btn-pink-shimmer group inline-flex items-center gap-3 rounded-full bg-[#FF0099] px-8 py-4 text-base sm:text-lg font-bold text-white shadow-md transition-all duration-200 hover:bg-[#E00087] active:scale-95"
           >
             <span>{cta.text}</span>
-            <span className="text-xl font-bold">↗</span>
+            <span className="text-xl font-bold transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
           </a>
         </div>
       )}

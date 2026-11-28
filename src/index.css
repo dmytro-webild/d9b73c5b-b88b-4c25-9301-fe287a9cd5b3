@@ -474,3 +474,90 @@
     transition: none;
   }
 }
+
+/* ==========================================================================
+   Scroll-Reveal & Hover Animations (leadly.co.uk style)
+   ========================================================================== */
+
+.reveal-item,
+[data-reveal],
+.reveal-word {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js-ready .reveal-item:not(.is-revealed),
+  html.js-ready [data-reveal]:not(.is-revealed) {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(4px);
+    will-change: opacity, transform, filter;
+  }
+
+  html.js-ready .reveal-item.is-revealed,
+  html.js-ready [data-reveal].is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+    transition:
+      opacity 560ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 560ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 560ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  html.js-ready .reveal-word:not(.is-revealed) {
+    opacity: 0;
+    transform: translateY(100%);
+    filter: blur(4px);
+    will-change: opacity, transform, filter;
+  }
+
+  html.js-ready .reveal-word.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+    transition:
+      opacity 560ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 560ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 560ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .btn-pink-shimmer {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-pink-shimmer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.35) 50%,
+      transparent 100%
+    );
+    transform: skewX(-20deg);
+    pointer-events: none;
+    transition: none;
+  }
+
+  .btn-pink-shimmer:hover::before {
+    left: 180%;
+    transition: left 0.75s ease-in-out;
+  }
+
+  .btn-pink-shimmer:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(255, 0, 153, 0.4);
+  }
+}
+

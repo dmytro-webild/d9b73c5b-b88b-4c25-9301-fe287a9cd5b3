@@ -1,4 +1,3 @@
-import { motion, useReducedMotion } from "motion/react";
 import { Globe, Search, MessageSquare, Zap } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -18,19 +17,15 @@ type HeroBoardFrameProps = {
   className?: string;
 };
 
-const spring = { type: "spring", bounce: 0.2, duration: 1 } as const;
-
 const HeroBoardFrame = ({
   tag,
   title,
   description,
   primaryButton,
   secondaryButton,
-  introDelay = 0,
   ariaLabel,
   className,
 }: HeroBoardFrameProps) => {
-  const reduce = useReducedMotion();
 
   return (
     <section
@@ -42,74 +37,75 @@ const HeroBoardFrame = ({
     >
       <div className="relative mx-auto flex w-[var(--container)] max-w-5xl flex-col items-center text-center">
         {tag && (
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...spring, delay: introDelay }}
-            className="mb-6 inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#2E2E2E] border border-neutral-200/80 shadow-xs"
+          <div
+            data-reveal
+            style={{ "--reveal-delay": "0ms" } as React.CSSProperties}
+            className="reveal-item mb-6 inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#2E2E2E] border border-neutral-200/80 shadow-xs"
           >
             <span className="size-2 rounded-full bg-[#FF0099]"></span>
             <span>{tag}</span>
-          </motion.div>
+          </div>
         )}
 
-        <motion.h1
-          initial={reduce ? false : { opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ ...spring, delay: introDelay + 0.1 }}
-          className="font-[family-name:var(--font-heading)] text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight text-[#2E2E2E] leading-[1.02] max-w-4xl text-balance"
-        >
-          {title}
-        </motion.h1>
+        <h1 className="font-[family-name:var(--font-heading)] text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight text-[#2E2E2E] leading-[1.02] max-w-4xl text-balance">
+          {title.split(" ").map((word, i) => (
+            <span key={i} className="inline-block overflow-hidden py-0.5">
+              <span
+                data-reveal
+                style={{ "--reveal-delay": `${100 + i * 60}ms` } as React.CSSProperties}
+                className="reveal-word inline-block mr-[0.25em]"
+              >
+                {word}
+              </span>
+            </span>
+          ))}
+        </h1>
 
         {description && (
-          <motion.p
-            initial={reduce ? false : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...spring, delay: introDelay + 0.2 }}
-            className="mt-6 text-xl sm:text-2xl font-medium text-[#666666] max-w-2xl text-balance"
+          <p
+            data-reveal
+            style={{ "--reveal-delay": "520ms" } as React.CSSProperties}
+            className="reveal-item mt-6 text-xl sm:text-2xl font-medium text-[#666666] max-w-2xl text-balance"
           >
             {description}
-          </motion.p>
+          </p>
         )}
 
         {primaryButton && (
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...spring, delay: introDelay + 0.3 }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-4"
+          <div
+            data-reveal
+            style={{ "--reveal-delay": "620ms" } as React.CSSProperties}
+            className="reveal-item mt-8 flex flex-wrap items-center justify-center gap-4"
           >
             <a
               href={primaryButton.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 rounded-full bg-[#FF0099] px-8 py-4 text-base sm:text-lg font-bold text-white shadow-md transition-all duration-200 hover:bg-[#E00087] hover:shadow-xl active:scale-95"
+              className="btn-pink-shimmer group inline-flex items-center gap-3 rounded-full bg-[#FF0099] px-8 py-4 text-base sm:text-lg font-bold text-white shadow-md transition-all duration-200 hover:bg-[#E00087] active:scale-95"
             >
               <span>{primaryButton.text}</span>
-              <span className="text-xl font-bold">↗</span>
+              <span className="text-xl font-bold transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
             </a>
             {secondaryButton && (
               <a
                 href={secondaryButton.href}
-                className="inline-flex items-center gap-2 rounded-full bg-white border border-neutral-200/80 px-7 py-4 text-base font-semibold text-[#2E2E2E] shadow-xs transition-all duration-200 hover:border-neutral-300 hover:bg-neutral-50"
+                className="inline-flex items-center gap-2 rounded-full bg-white border border-neutral-200/80 px-7 py-4 text-base font-semibold text-[#2E2E2E] shadow-xs transition-all duration-200 hover:border-neutral-300 hover:bg-neutral-50 hover:-translate-y-0.5"
               >
                 <span>{secondaryButton.text}</span>
               </a>
             )}
-          </motion.div>
+          </div>
         )}
       </div>
 
       {/* Feature Pills / Cards Row */}
       <div className="relative mx-auto mt-16 sm:mt-20 w-[var(--container)] max-w-6xl">
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 32 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ ...spring, delay: introDelay + 0.4 }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
-        >
-          <div className="flex flex-col justify-between rounded-3xl bg-white p-6 border border-neutral-200/70 shadow-xs hover:border-[#FF0099]/30 transition-colors">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div
+            data-reveal
+            style={{ "--reveal-delay": "720ms" } as React.CSSProperties}
+            className="reveal-item flex flex-col justify-between rounded-3xl bg-white p-6 border border-neutral-200/70 shadow-xs hover:-translate-y-1 hover:shadow-xl hover:border-[#FF0099]/30 transition-all duration-300"
+          >
             <div>
               <div className="flex size-10 items-center justify-center rounded-2xl bg-[#FF0099]/10 text-[#FF0099] mb-4">
                 <Globe className="size-5" />
@@ -119,7 +115,11 @@ const HeroBoardFrame = ({
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-3xl bg-white p-6 border border-neutral-200/70 shadow-xs hover:border-[#FF0099]/30 transition-colors">
+          <div
+            data-reveal
+            style={{ "--reveal-delay": "790ms" } as React.CSSProperties}
+            className="reveal-item flex flex-col justify-between rounded-3xl bg-white p-6 border border-neutral-200/70 shadow-xs hover:-translate-y-1 hover:shadow-xl hover:border-[#FF0099]/30 transition-all duration-300"
+          >
             <div>
               <div className="flex size-10 items-center justify-center rounded-2xl bg-[#FF0099]/10 text-[#FF0099] mb-4">
                 <Search className="size-5" />
@@ -129,7 +129,11 @@ const HeroBoardFrame = ({
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-3xl bg-white p-6 border border-neutral-200/70 shadow-xs hover:border-[#FF0099]/30 transition-colors">
+          <div
+            data-reveal
+            style={{ "--reveal-delay": "860ms" } as React.CSSProperties}
+            className="reveal-item flex flex-col justify-between rounded-3xl bg-white p-6 border border-neutral-200/70 shadow-xs hover:-translate-y-1 hover:shadow-xl hover:border-[#FF0099]/30 transition-all duration-300"
+          >
             <div>
               <div className="flex size-10 items-center justify-center rounded-2xl bg-[#FF0099]/10 text-[#FF0099] mb-4">
                 <MessageSquare className="size-5" />
@@ -139,7 +143,11 @@ const HeroBoardFrame = ({
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-3xl bg-white p-6 border border-neutral-200/70 shadow-xs hover:border-[#FF0099]/30 transition-colors">
+          <div
+            data-reveal
+            style={{ "--reveal-delay": "930ms" } as React.CSSProperties}
+            className="reveal-item flex flex-col justify-between rounded-3xl bg-white p-6 border border-neutral-200/70 shadow-xs hover:-translate-y-1 hover:shadow-xl hover:border-[#FF0099]/30 transition-all duration-300"
+          >
             <div>
               <div className="flex size-10 items-center justify-center rounded-2xl bg-[#FF0099]/10 text-[#FF0099] mb-4">
                 <Zap className="size-5" />
@@ -148,7 +156,7 @@ const HeroBoardFrame = ({
               <p className="mt-2 text-sm text-[#666666] leading-relaxed">Lead routing, CRM integrations, and Google review collection.</p>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

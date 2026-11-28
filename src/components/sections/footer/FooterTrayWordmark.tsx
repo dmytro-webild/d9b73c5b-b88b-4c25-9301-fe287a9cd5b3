@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -20,10 +19,7 @@ type FooterTrayWordmarkProps = {
   className?: string;
 };
 
-const spring = { type: "spring", bounce: 0.2, duration: 1 } as const;
-
 const FooterTrayWordmark = ({ brand, wordmark, columns = [], copyright, topText = "Back to top", ariaLabel, className }: FooterTrayWordmarkProps) => {
-  const reduce = useReducedMotion();
   const boxRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLParagraphElement>(null);
   const [scale, setScale] = useState(1);
@@ -49,28 +45,25 @@ const FooterTrayWordmark = ({ brand, wordmark, columns = [], copyright, topText 
     return () => observer.disconnect();
   }, [mark]);
 
-  const rise = (delay: number) =>
-    reduce ? {} : { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.3 }, transition: { ...spring, delay } };
-
   const shown = columns.slice(0, 4);
 
   return (
     <footer aria-label={ariaLabel ?? `${brand} footer`} className={cn("relative bg-[#F7F7F9] pt-8 text-[#2E2E2E]", className)}>
       <div className="relative isolate mx-auto w-[var(--container)] max-w-6xl mb-8 overflow-hidden rounded-3xl bg-white border border-neutral-200/80 pt-10 sm:pt-16 pb-6 text-[#2E2E2E] shadow-xs">
         <div className="mx-auto grid w-full px-8 sm:px-12 grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          <motion.a {...rise(0)} href="#" aria-label={brand} className="flex w-fit min-w-0 flex-col items-start leading-none">
+          <a data-reveal style={{ "--reveal-delay": "0ms" } as React.CSSProperties} href="#" aria-label={brand} className="reveal-item flex w-fit min-w-0 flex-col items-start leading-none">
             <span className="font-[family-name:var(--font-heading)] font-extrabold text-2xl sm:text-3xl tracking-tight text-[#2E2E2E]">
               cyans<span className="text-[#FF0099]">.</span>
             </span>
             <span className="font-[family-name:var(--font-heading)] text-xs tracking-[0.25em] text-[#666666] uppercase font-bold mt-1">
               AGENCY
             </span>
-          </motion.a>
+          </a>
 
           {shown.length > 0 && (
             <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-4">
               {shown.map((column, i) => (
-                <motion.div key={`${i}-${column.title}`} {...rise(0.1 + i * 0.08)} className="flex min-w-0 flex-col gap-3">
+                <div key={`${i}-${column.title}`} data-reveal style={{ "--reveal-delay": `${70 + i * 70}ms` } as React.CSSProperties} className="reveal-item flex min-w-0 flex-col gap-3">
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-[#666666]">{column.title}</h3>
                   <div className="flex flex-col gap-2">
                     {column.links.slice(0, 8).map((link, j) => (
@@ -85,7 +78,7 @@ const FooterTrayWordmark = ({ brand, wordmark, columns = [], copyright, topText 
                       </a>
                     ))}
                   </div>
-                </motion.div>
+                </div>
               ))}
             </nav>
           )}
@@ -108,15 +101,13 @@ const FooterTrayWordmark = ({ brand, wordmark, columns = [], copyright, topText 
             {mark}
           </p>
           <div style={{ fontSize: `calc(var(--text-display) * ${scale})` }} className="flex items-center justify-center py-2 overflow-visible min-h-[1.15em]">
-            <motion.p
-              initial={reduce ? false : { y: "0.3em" }}
-              whileInView={{ y: "0em" }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={spring}
-              className="whitespace-pre bg-linear-to-b from-[#2E2E2E] to-[#2E2E2E]/20 bg-clip-text font-[family-name:var(--font-heading)] font-extrabold leading-normal tracking-[-0.05em] text-transparent py-1"
+            <p
+              data-reveal
+              style={{ "--reveal-delay": "150ms" } as React.CSSProperties}
+              className="reveal-item whitespace-pre bg-linear-to-b from-[#2E2E2E] to-[#2E2E2E]/20 bg-clip-text font-[family-name:var(--font-heading)] font-extrabold leading-normal tracking-[-0.05em] text-transparent py-1"
             >
               {mark}
-            </motion.p>
+            </p>
           </div>
         </div>
       </div>

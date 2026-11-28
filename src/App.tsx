@@ -3,6 +3,7 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 import { ReactLenis } from 'lenis/react'
 import { routes } from './routes'
 import Layout from './components/Layout'
+import { initScrollReveal } from './utils/initScrollReveal'
 
 const pages = import.meta.glob('./pages/*.tsx')
 
@@ -214,6 +215,10 @@ function App() {
   useWebildSelectionBridge()
   useExternalLinksNewTab()
   useRenderProbe()
+
+  useEffect(() => {
+    initScrollReveal()
+  }, [])
   return (
     <ReactLenis root options={{ naiveDimensions: true }}>
       <RenderErrorBoundary>
