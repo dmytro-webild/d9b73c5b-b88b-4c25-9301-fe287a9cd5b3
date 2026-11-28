@@ -18,7 +18,7 @@ type Work = {
   bullets?: string[];
   href?: string;
   linkLabel?: string;
-  imageSrc: string;
+  imageSrc?: string;
   imageAlt?: string;
 };
 
@@ -96,18 +96,28 @@ const GalleryTiltCards = ({ tag, title, description, items, linkLabel = "Read ca
             {items.map((work, index) => {
               const body = (go: boolean) => (
                 <>
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-image)]">
-                    <MotionMedia
-                      src={work.imageSrc}
-                      alt={work.imageAlt ?? ""}
-                      loading="lazy"
-                      decoding="async"
-                      initial={reduce ? false : { scale: 1.18 }}
-                      animate={go ? { scale: 1 } : undefined}
-                      transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1], delay: (index % 3) * 0.1 }}
-                      className="absolute inset-0 size-full object-cover"
-                    />
-                  </div>
+                  {work.imageSrc ? (
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-image)]">
+                      <MotionMedia
+                        src={work.imageSrc}
+                        alt={work.imageAlt ?? ""}
+                        loading="lazy"
+                        decoding="async"
+                        initial={reduce ? false : { scale: 1.18 }}
+                        animate={go ? { scale: 1 } : undefined}
+                        transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1], delay: (index % 3) * 0.1 }}
+                        className="absolute inset-0 size-full object-cover"
+                      />
+                    </div>
+                  ) : (
+                    <div className="relative flex flex-col items-center justify-center p-8 sm:p-10 rounded-[var(--radius-image)] bg-secondary/70 border border-border/40 text-center">
+                      <div className="flex flex-col items-center leading-none mb-3">
+                        <span className="font-[family-name:var(--font-heading)] font-black text-2xl tracking-tight text-foreground lowercase">cyans</span>
+                        <span className="font-[family-name:var(--font-heading)] text-[0.65rem] tracking-[0.25em] text-muted-foreground uppercase font-bold -mt-0.5">agency</span>
+                      </div>
+                      <span className="text-[length:var(--text-small)] font-medium text-muted-foreground">Live Website Showcase</span>
+                    </div>
+                  )}
                   <div className="flex flex-1 flex-col px-[clamp(0.75rem,1.4vw,1rem)] pb-[clamp(0.75rem,1.4vw,1rem)] pt-[clamp(1.25rem,2vw,1.5rem)]">
                     {(work.badge || work.tag || work.date) && (
                       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-1">

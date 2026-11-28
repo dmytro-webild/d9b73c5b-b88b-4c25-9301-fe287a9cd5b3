@@ -28,8 +28,6 @@ export default function HomePage() {
             text: "Explore services",
             href: "#services"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/top-view-laptop-table-glowing-screen-dark_169016-53642.jpg?_wi=1"
-          imageAlt="laptop on desk in dark room"
           introDelay={1.2}
           kpis={[]}
         />
@@ -121,27 +119,19 @@ export default function HomePage() {
           items={[
             {
               title: "1. Discovery call",
-              description: "We learn your goals, target market, and competitive landscape during an initial conversation.",
-              imageSrc: "https://img.b2bpic.net/free-photo/young-women-browsing-tablet_23-2148407583.jpg",
-              imageAlt: "Young women browsing on a tablet"
+              description: "We learn your goals, target market, and competitive landscape during an initial conversation."
             },
             {
               title: "2. Strategy & design",
-              description: "Custom wireframes and design concepts tailored to represent your brand and convert visitors.",
-              imageSrc: "https://img.b2bpic.net/free-photo/stylish-busy-worker-watching-computer_23-2147670288.jpg",
-              imageAlt: "Stylish busy worker watching computer"
+              description: "Custom wireframes and design concepts tailored to represent your brand and convert visitors."
             },
             {
               title: "3. Build & optimise",
-              description: "Clean, fast website development with mobile-first responsiveness and built-in SEO optimisation.",
-              imageSrc: "https://img.b2bpic.net/free-photo/green-screen-mockup-laptop-accountant-working-office_482257-126537.jpg",
-              imageAlt: "Green screen mockup laptop next to accountant working in office"
+              description: "Clean, fast website development with mobile-first responsiveness and built-in SEO optimisation."
             },
             {
               title: "4. Launch & support",
-              description: "Go live with confidence, followed by managed Australian hosting, ongoing maintenance, and lead systems.",
-              imageSrc: "https://img.b2bpic.net/free-photo/female-analyst-reviewing-business-data-pc-copy-space-screen_482257-118632.jpg",
-              imageAlt: "Female analyst reviewing business data on pc next to copy space screen"
+              description: "Go live with confidence, followed by managed Australian hosting, ongoing maintenance, and lead systems."
             }
           ]}
           cta={{
@@ -171,9 +161,7 @@ export default function HomePage() {
                 "Lead Automation"
               ],
               href: "https://cyansagency.com.au",
-              linkLabel: "cyansagency.com.au",
-              imageSrc: "https://img.b2bpic.net/free-photo/top-view-laptop-table-glowing-screen-dark_169016-53642.jpg?_wi=2",
-              imageAlt: "Cyans Agency Website Showcase"
+              linkLabel: "cyansagency.com.au"
             }
           ]}
         />
@@ -241,8 +229,6 @@ export default function HomePage() {
             location: "Melbourne, VIC, Australia",
             address: "Templestowe Lower, VIC 3107"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/job-occupation-overwork-close-up-tired-young-good-looking-engineer-girl-with-dark-hair-striped-clothes-lying-hands-office-suffering-from-headache-after-long-work-day_176420-8545.jpg"
-          imageAlt="Cyan's Agency consultation"
         />
       </div>
     </>
