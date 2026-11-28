@@ -26,7 +26,7 @@ export default function HomePage() {
 
       {/* (2) BOLD STATEMENT BAND */}
       <div id="statement" data-webild-section="StatementBand" data-webild-section-id="StatementBand-1" data-section="statement">
-        <StatementBand statement="Websites that rank. Systems that follow up. Work that grows." />
+        <StatementBand />
       </div>
 
       {/* (3) THE WORK / SERVICES GRID */}
