@@ -50,7 +50,7 @@ export default function HomePage() {
             {
               tag: "Hosting",
               title: "Hosting",
-              description: "Ultra-fast Australian high-performance hosting with 99.9% uptime and daily automated backups.",
+              description: "Ultra-fast Australian high-performance hosting with reliable uptime and daily automated backups.",
               bullets: [
                 "Australian servers",
                 "SSL certificate included",
@@ -62,7 +62,7 @@ export default function HomePage() {
               title: "SEO & Google Business Profile",
               description: "Complete Google Business Profile setup, verification, and local map pack optimisation to get you found on Google.",
               bullets: [
-                "Top 3 local map rankings",
+                "Local map pack optimisation",
                 "Suburb targeting strategy",
                 "On-page technical SEO"
               ]
@@ -99,12 +99,12 @@ export default function HomePage() {
       <div id="process" data-webild-section="FeaturesStepWashCards" data-webild-section-id="FeaturesStepWashCards-1" data-section="process">
         <FeaturesStepWashCards
           tag="How We Work"
-          title="Our proven 4-step system"
+          title="Our 4-step process"
           description="A clear, transparent process built for speed, quality, and measurable business results."
           items={[
             {
               title: "Discovery & Strategy",
-              description: "We analyze your business goals, target audience, and local Melbourne competitors to build a clear roadmap."
+              description: "We analyse your business goals, target audience, and local Melbourne competitors to build a clear roadmap."
             },
             {
               title: "Custom Web Design & Build",
@@ -116,7 +116,7 @@ export default function HomePage() {
             },
             {
               title: "Launch & Ongoing Growth",
-              description: "Seamless site launch with managed Australian hosting, maintenance, and continuous optimization."
+              description: "Seamless site launch with managed Australian hosting, maintenance, and continuous optimisation."
             }
           ]}
           cta={{
@@ -142,7 +142,7 @@ export default function HomePage() {
             },
             {
               title: "What is missed-call text-back?",
-              description: "Missed-call text-back automatically sends an instant, personalized text message to any customer who calls your business phone when you can't answer."
+              description: "Missed-call text-back automatically sends an instant, personalised text message to any customer who calls your business phone when you can't answer."
             },
             {
               title: "How do automations work for my business?",
@@ -153,7 +153,7 @@ export default function HomePage() {
       </div>
 
       {/* (6) CLOSING STATEMENT & CONTACT DETAILS */}
-      <div id="contact-dark-form-card" data-webild-section="ContactDarkFormCard" data-webild-section-id="ContactDarkFormCard-1" data-section="contact-dark-form-card">
+      <div id="contact" data-webild-section="ContactDarkFormCard" data-webild-section-id="ContactDarkFormCard-1" data-section="contact-dark-form-card">
         <ContactDarkFormCard
           title="That's Cyan's."
           description="Book a free 1-on-1 consultation to discuss your business goals and website strategy."

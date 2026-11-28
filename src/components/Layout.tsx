@@ -23,7 +23,7 @@ export default function Layout() {
             },
             {
               name: "Contact",
-              href: "#contact-dark-form-card"
+              href: "#contact"
             }
           ]}
           cta={{
@@ -53,12 +53,8 @@ export default function Layout() {
                   href: "#process"
                 },
                 {
-                  text: "Work",
-                  href: "#work"
-                },
-                {
-                  text: "About",
-                  href: "#about"
+                  text: "Contact",
+                  href: "#contact"
                 }
               ]
             },
@@ -66,12 +62,8 @@ export default function Layout() {
               title: "Connect",
               links: [
                 {
-                  text: "Contact",
-                  href: "#contact-dark-form-card"
-                },
-                {
                   text: "Instagram",
-                  href: "https://instagram.com"
+                  href: "https://www.instagram.com/cyans.agency/"
                 }
               ]
             }
