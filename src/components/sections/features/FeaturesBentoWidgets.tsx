@@ -33,6 +33,14 @@ type FeaturesBentoWidgetsProps = {
   className?: string;
 };
 
+const tagColors = [
+  { bg: "#FFD9EF", text: "#C2187A" },
+  { bg: "#E0D7FF", text: "#5B3FC4" },
+  { bg: "#FFE7AD", text: "#8A5A00" },
+  { bg: "#D6E2FF", text: "#2F55C9" },
+  { bg: "#FFDCD0", text: "#C2462A" },
+];
+
 const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, cta, className }: FeaturesBentoWidgetsProps) => {
   if (items.length === 0) return null;
 
@@ -71,6 +79,7 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, cta, 
         {items.map((item, index) => {
           const topOffset = 80 + index * 65;
           const zIndex = index + 1;
+          const tagColor = tagColors[index % tagColors.length];
           return (
             <div
               key={index}
@@ -85,15 +94,12 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, cta, 
             >
               {/* Distinct top strip containing pill tag on left and round pink arrow button on right */}
               <div className="flex h-[65px] shrink-0 items-center justify-between px-6 sm:px-8 border-b border-neutral-100/80 bg-white">
-                {item.tag ? (
-                  <span className="inline-block rounded-full bg-[#FF0099]/10 text-[#FF0099] px-3.5 py-1 text-xs font-extrabold tracking-wide uppercase">
-                    {item.tag}
-                  </span>
-                ) : (
-                  <span className="inline-block rounded-full bg-[#FF0099]/10 text-[#FF0099] px-3.5 py-1 text-xs font-extrabold tracking-wide uppercase">
-                    Service
-                  </span>
-                )}
+                <span
+                  style={{ backgroundColor: tagColor.bg, color: tagColor.text }}
+                  className="inline-block rounded-full px-3.5 py-1 text-xs font-extrabold tracking-wide uppercase"
+                >
+                  {item.tag || "Service"}
+                </span>
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#FF0099] text-white font-extrabold text-base transition-all duration-300 shadow-xs group-hover:scale-105">
                   <span className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
                 </span>

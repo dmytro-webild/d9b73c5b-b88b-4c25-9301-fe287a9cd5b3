@@ -85,7 +85,7 @@ const NavbarFloatingPill = ({ brand, navItems, cta, menuText = "Menu", closeText
                 href={cta.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-pink-shimmer group inline-flex items-center gap-2 rounded-full bg-[#FF0099] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:bg-[#E00087] active:scale-95"
+                className="btn-pink-shimmer group hidden md:inline-flex items-center gap-2 rounded-full bg-[#FF0099] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:bg-[#E00087] active:scale-95"
               >
                 <span>{cta.text}</span>
                 <span aria-hidden="true" className="text-xs transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
