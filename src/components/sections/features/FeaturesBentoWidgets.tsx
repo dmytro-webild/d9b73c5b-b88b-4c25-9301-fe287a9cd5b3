@@ -124,7 +124,7 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, secon
                 <ul className="mt-4 flex w-full flex-col gap-2 text-left">
                   {item.bullets.map((bullet, bIdx) => (
                     <li key={bIdx} className="flex items-start gap-2.5 text-[length:var(--text-body)] text-foreground">
-                      <span className="mt-1.5 flex size-2 shrink-0 rounded-full bg-[#EE3678]" />
+                      <span className="mt-1.5 flex size-2 shrink-0 rounded-full bg-[#6D8C8F]" />
                       <span>{bullet}</span>
                     </li>
                   ))}
@@ -132,7 +132,7 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, secon
               )}
               {item.cta && (
                 <div className="mt-auto pt-6">
-                  <a href={item.cta.href} className="inline-flex items-center gap-1.5 text-[length:var(--text-body)] font-semibold text-[#EE3678] hover:text-foreground transition-colors duration-200">
+                  <a href={item.cta.href} className="inline-flex items-center gap-1.5 text-[length:var(--text-body)] font-semibold text-[#6D8C8F] hover:text-foreground transition-colors duration-200">
                     {item.cta.text} &rarr;
                   </a>
                 </div>

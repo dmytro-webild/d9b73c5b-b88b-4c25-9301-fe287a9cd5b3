@@ -122,7 +122,7 @@ const GalleryTiltCards = ({ tag, title, description, items, linkLabel = "Read ca
                     {(work.badge || work.tag || work.date) && (
                       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-1">
                         {work.badge ? (
-                          <span className="inline-flex items-center rounded-full bg-[#EE3678]/10 text-[#EE3678] border border-[#EE3678]/20 px-3 py-1 text-[length:var(--text-small)] font-semibold">
+                          <span className="inline-flex items-center rounded-full bg-[#6D8C8F]/10 text-[#6D8C8F] border border-[#6D8C8F]/20 px-3 py-1 text-[length:var(--text-small)] font-semibold">
                             {work.badge}
                           </span>
                         ) : null}
@@ -138,14 +138,14 @@ const GalleryTiltCards = ({ tag, title, description, items, linkLabel = "Read ca
                       <ul className="mt-4 flex flex-col gap-2">
                         {work.bullets.map((bullet, bIdx) => (
                           <li key={bIdx} className="flex items-center gap-2 text-[length:var(--text-body)] text-foreground font-medium">
-                            <span className="size-1.5 shrink-0 rounded-full bg-[#EE3678]" />
+                            <span className="size-1.5 shrink-0 rounded-full bg-[#6D8C8F]" />
                             <span>{bullet}</span>
                           </li>
                         ))}
                       </ul>
                     )}
                     {work.href && (
-                      <p className="mt-auto pr-[60px] pt-8 text-[length:var(--text-body)] font-semibold text-[#EE3678] transition-colors duration-500 group-hover:text-foreground">
+                      <p className="mt-auto pr-[60px] pt-8 text-[length:var(--text-body)] font-semibold text-[#6D8C8F] transition-colors duration-500 group-hover:text-foreground">
                         {work.linkLabel || linkLabel}
                       </p>
                     )}

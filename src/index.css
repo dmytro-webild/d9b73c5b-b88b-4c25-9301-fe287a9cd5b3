@@ -9,33 +9,33 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #ee3678;
-  --primary-cta-text: #ffffff;
-  --secondary-cta: #18181b;
-  --secondary-cta-text: #ffffff;
-  --background-accent: #ee3678;
+  --primary-cta: #2B211C;
+  --primary-cta-text: #FBF9F4;
+  --secondary-cta: #88623E;
+  --secondary-cta-text: #FBF9F4;
+  --background-accent: #88623E;
 
-  --background: #ffffff;
-  --foreground: #09090b;
-  --card: #f7f7f7;
-  --card-foreground: #09090b;
-  --popover: #ffffff;
-  --popover-foreground: #09090b;
+  --background: #FBF9F4;
+  --foreground: #2B211C;
+  --card: #FEFCF9;
+  --card-foreground: #2B211C;
+  --popover: #FEFCF9;
+  --popover-foreground: #2B211C;
   --primary: var(--primary-cta);
   --primary-foreground: var(--primary-cta-text);
-  --secondary: #f4f4f5;
-  --secondary-foreground: #09090b;
-  --muted: #f4f4f5;
-  --muted-foreground: #52525b;
+  --secondary: #ECE6DD;
+  --secondary-foreground: #2B211C;
+  --muted: #ECE6DD;
+  --muted-foreground: #6F5C52;
   --accent: var(--background-accent);
-  --accent-foreground: #ffffff;
-  --deep: #f7f7f7;
-  --deep-foreground: #09090b;
+  --accent-foreground: #FBF9F4;
+  --deep: #ECE6DD;
+  --deep-foreground: #2B211C;
   --destructive: #e5484d;
   --destructive-foreground: #ffffff;
-  --border: #e4e4e7;
-  --input: #e4e4e7;
-  --ring: var(--primary-cta);
+  --border: #D6C8BA;
+  --input: #D6C8BA;
+  --ring: #6D8C8F;
 
   --font-heading: "Syne", "Inter Display", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Inter", "Inter Display", ui-sans-serif, system-ui, sans-serif;
@@ -257,7 +257,7 @@
   }
 
   .btn-primary::before {
-    background: #d62565;
+    background: var(--accent);
   }
 
   .btn-primary::after {
@@ -269,21 +269,21 @@
   }
 
   .btn-secondary {
-    background: var(--card);
-    color: var(--foreground);
-    border: 1px solid var(--border);
+    background: var(--secondary-cta);
+    color: var(--secondary-cta-text);
+    border: 1px solid var(--secondary-cta);
   }
 
   .btn-secondary::before {
-    background: var(--secondary);
+    background: var(--primary-cta);
   }
 
   .btn-secondary::after {
-    background: var(--foreground);
+    background: var(--secondary-cta-text);
   }
 
   .btn-secondary:hover {
-    color: var(--foreground);
+    color: var(--secondary-cta-text);
   }
 
   .btn-primary.btn-lime,
@@ -294,62 +294,62 @@
 
   .btn-primary.btn-lime::before,
   [data-button="lime"] .btn-primary::before {
-    background: var(--deep);
+    background: var(--primary);
   }
 
   .btn-primary.btn-lime::after,
   [data-button="lime"] .btn-primary::after {
-    background: var(--accent);
+    background: var(--accent-foreground);
   }
 
   .btn-primary.btn-lime:hover,
   [data-button="lime"] .btn-primary:hover {
-    color: var(--deep-foreground);
+    color: var(--accent-foreground);
   }
 
   .btn-secondary.btn-nav {
-    background: var(--card);
-    color: var(--card-foreground);
-    border: 1px solid var(--border);
+    background: var(--secondary-cta);
+    color: var(--secondary-cta-text);
+    border: 1px solid var(--secondary-cta);
   }
 
   .btn-secondary.btn-nav::before {
-    background: var(--secondary);
+    background: var(--primary-cta);
   }
 
   .btn-secondary.btn-nav::after {
-    background: var(--card-foreground);
+    background: var(--secondary-cta-text);
   }
 
   .btn-secondary.btn-nav:hover {
-    color: var(--card-foreground);
+    color: var(--secondary-cta-text);
   }
 
   [data-tone="deep"] {
     --foreground: var(--deep-foreground);
-    --muted-foreground: #52525b;
+    --muted-foreground: #6F5C52;
   }
 
   [data-tone="deep"] :is(.bg-card, .kit-card) {
     --foreground: var(--card-foreground);
-    --muted-foreground: #52525b;
+    --muted-foreground: #6F5C52;
   }
 
   [data-tone="deep"] .btn-primary {
-    background: var(--accent);
-    color: var(--accent-foreground);
+    background: var(--primary);
+    color: var(--primary-foreground);
   }
 
   [data-tone="deep"] .btn-primary::before {
-    background: #d62565;
+    background: var(--accent);
   }
 
   [data-tone="deep"] .btn-primary::after {
-    background: var(--accent-foreground);
+    background: var(--primary-foreground);
   }
 
   [data-tone="deep"] .btn-primary:hover {
-    color: var(--accent-foreground);
+    color: var(--primary-foreground);
   }
 
   .btn-link {
@@ -360,10 +360,10 @@
     font-size: var(--text-body);
     font-weight: 400;
     line-height: 1.5;
-    color: var(--foreground);
+    color: #6D8C8F;
     text-decoration: underline;
     text-decoration-thickness: 1px;
-    text-decoration-color: color-mix(in srgb, var(--foreground) 30%, transparent);
+    text-decoration-color: color-mix(in srgb, #6D8C8F 40%, transparent);
     text-underline-offset: 0.25em;
     transition:
       color var(--dur-fast) var(--ease-out),
@@ -371,7 +371,7 @@
   }
 
   .btn-link:hover {
-    color: var(--muted-foreground);
+    color: var(--foreground);
     text-decoration-color: currentColor;
   }
 

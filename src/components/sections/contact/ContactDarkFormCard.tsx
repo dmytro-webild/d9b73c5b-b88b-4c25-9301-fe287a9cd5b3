@@ -118,7 +118,7 @@ const ContactDarkFormCard = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {contactInfo.agency && (
                   <div className="flex items-start gap-3.5">
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-secondary-foreground">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-[#6D8C8F] border border-border/40">
                       <Building2 className="size-5" />
                     </div>
                     <div>
@@ -130,12 +130,12 @@ const ContactDarkFormCard = ({
 
                 {contactInfo.email && (
                   <div className="flex items-start gap-3.5">
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-secondary-foreground">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-[#6D8C8F] border border-border/40">
                       <Mail className="size-5" />
                     </div>
                     <div>
                       <span className="text-[length:var(--text-small)] text-muted-foreground block font-medium">Direct Email</span>
-                      <a href={`mailto:${contactInfo.email}`} className="text-[length:var(--text-body)] font-medium text-foreground hover:underline transition-colors">
+                      <a href={`mailto:${contactInfo.email}`} className="text-[length:var(--text-body)] font-medium text-foreground hover:text-[#6D8C8F] hover:underline transition-colors">
                         {contactInfo.email}
                       </a>
                     </div>
@@ -144,12 +144,12 @@ const ContactDarkFormCard = ({
 
                 {contactInfo.phone && (
                   <div className="flex items-start gap-3.5">
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-secondary-foreground">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-[#6D8C8F] border border-border/40">
                       <Phone className="size-5" />
                     </div>
                     <div>
                       <span className="text-[length:var(--text-small)] text-muted-foreground block font-medium">Phone</span>
-                      <a href={`tel:${contactInfo.phone.replace(/\s+/g, '')}`} className="text-[length:var(--text-body)] font-medium text-foreground hover:underline transition-colors">
+                      <a href={`tel:${contactInfo.phone.replace(/\s+/g, '')}`} className="text-[length:var(--text-body)] font-medium text-foreground hover:text-[#6D8C8F] hover:underline transition-colors">
                         {contactInfo.phone}
                       </a>
                     </div>
@@ -158,7 +158,7 @@ const ContactDarkFormCard = ({
 
                 {contactInfo.location && (
                   <div className="flex items-start gap-3.5">
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-secondary-foreground">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-[#6D8C8F] border border-border/40">
                       <MapPin className="size-5" />
                     </div>
                     <div>
@@ -170,7 +170,7 @@ const ContactDarkFormCard = ({
 
                 {contactInfo.address && (
                   <div className="flex items-start gap-3.5 sm:col-span-2">
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-secondary-foreground">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-[#6D8C8F] border border-border/40">
                       <MapPin className="size-5" />
                     </div>
                     <div>

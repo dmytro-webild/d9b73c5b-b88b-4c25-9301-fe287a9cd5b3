@@ -173,7 +173,7 @@ const HeroBoardFrame = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 py-4">
               <div className="flex flex-col items-start rounded-[var(--radius-image)] bg-background p-5 border border-border/40 text-left">
                 <div className="flex size-10 items-center justify-center rounded-xl bg-secondary text-foreground mb-4 border border-border/40">
-                  <Globe className="size-5 text-[#EE3678]" />
+                  <Globe className="size-5 text-[#6D8C8F]" />
                 </div>
                 <h4 className="font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] font-bold mb-1.5 text-foreground">Bespoke Web Design</h4>
                 <p className="text-[length:var(--text-small)] text-muted-foreground leading-relaxed">Fast, mobile-first websites tailored to convert visitors into clients.</p>
@@ -181,7 +181,7 @@ const HeroBoardFrame = ({
 
               <div className="flex flex-col items-start rounded-[var(--radius-image)] bg-background p-5 border border-border/40 text-left">
                 <div className="flex size-10 items-center justify-center rounded-xl bg-secondary text-foreground mb-4 border border-border/40">
-                  <Search className="size-5 text-[#EE3678]" />
+                  <Search className="size-5 text-[#6D8C8F]" />
                 </div>
                 <h4 className="font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] font-bold mb-1.5 text-foreground">Google Map Pack</h4>
                 <p className="text-[length:var(--text-small)] text-muted-foreground leading-relaxed">Local SEO & Google Business Profile optimization to rank in top 3.</p>
@@ -189,7 +189,7 @@ const HeroBoardFrame = ({
 
               <div className="flex flex-col items-start rounded-[var(--radius-image)] bg-background p-5 border border-border/40 text-left">
                 <div className="flex size-10 items-center justify-center rounded-xl bg-secondary text-foreground mb-4 border border-border/40">
-                  <MessageSquare className="size-5 text-[#EE3678]" />
+                  <MessageSquare className="size-5 text-[#6D8C8F]" />
                 </div>
                 <h4 className="font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] font-bold mb-1.5 text-foreground">Missed-Call Text-Back</h4>
                 <p className="text-[length:var(--text-small)] text-muted-foreground leading-relaxed">Instant automated SMS response sent in sub-5s whenever you're busy.</p>
@@ -197,7 +197,7 @@ const HeroBoardFrame = ({
 
               <div className="flex flex-col items-start rounded-[var(--radius-image)] bg-background p-5 border border-border/40 text-left">
                 <div className="flex size-10 items-center justify-center rounded-xl bg-secondary text-foreground mb-4 border border-border/40">
-                  <Zap className="size-5 text-[#EE3678]" />
+                  <Zap className="size-5 text-[#6D8C8F]" />
                 </div>
                 <h4 className="font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] font-bold mb-1.5 text-foreground">Workflow Automations</h4>
                 <p className="text-[length:var(--text-small)] text-muted-foreground leading-relaxed">Automated review generation, lead routing, and CRM integrations.</p>

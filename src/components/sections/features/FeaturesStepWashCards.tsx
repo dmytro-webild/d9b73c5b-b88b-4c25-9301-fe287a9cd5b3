@@ -80,7 +80,7 @@ const StepCard = ({ item, index }: { item: Step; index: number }) => {
         <div className="flex flex-col gap-4">
           <div className="flex items-center justify-between w-full">
             <div className="flex size-11 items-center justify-center rounded-xl bg-secondary text-foreground border border-border/40">
-              <StepIcon className="size-5 text-[#EE3678]" />
+              <StepIcon className="size-5 text-[#6D8C8F]" />
             </div>
             <span className="flex size-8 items-center justify-center rounded-full bg-accent text-[length:var(--text-small)] font-bold text-accent-foreground">
               {String(index + 1).padStart(2, "0")}

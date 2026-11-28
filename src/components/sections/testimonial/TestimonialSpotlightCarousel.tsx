@@ -76,7 +76,7 @@ const TestimonialSpotlightCarousel = ({ tag, title, description, items, backgrou
 
   return (
     <section ref={sectionRef} aria-label={ariaLabel ?? title} className={cn("relative bg-background py-[calc(var(--section-space)/2)]", className)}>
-      <div className="relative isolate mx-[var(--panel-inset)] overflow-hidden rounded-[var(--radius-card)] bg-deep py-[var(--section-space)] text-white">
+      <div className="relative isolate mx-[var(--panel-inset)] overflow-hidden rounded-[var(--radius-card)] bg-deep py-[var(--section-space)] text-deep-foreground border border-border/60">
         {wash && (
           <>
             <Media
@@ -99,7 +99,7 @@ const TestimonialSpotlightCarousel = ({ tag, title, description, items, backgrou
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={HEADER_VIEW}
                 transition={SPRING}
-                className="mb-[20px] whitespace-nowrap rounded-full bg-white/10 px-[14px] py-[6px] text-[length:var(--text-label)] leading-[1.5] text-white"
+                className="mb-[20px] whitespace-nowrap rounded-full bg-secondary px-[14px] py-[6px] text-[length:var(--text-label)] leading-[1.5] text-secondary-foreground border border-border/40"
               >
                 {tag}
               </motion.p>
@@ -111,7 +111,7 @@ const TestimonialSpotlightCarousel = ({ tag, title, description, items, backgrou
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={HEADER_VIEW}
                 transition={{ ...SPRING, delay: 0.15 }}
-                className="mt-[16px] max-w-[36rem] text-[length:var(--text-body-lg)] leading-[1.5] text-balance text-white/70"
+                className="mt-[16px] max-w-[36rem] text-[length:var(--text-body-lg)] leading-[1.5] text-balance text-muted-foreground"
               >
                 {description}
               </motion.p>
@@ -207,7 +207,7 @@ const TestimonialSpotlightCarousel = ({ tag, title, description, items, backgrou
                     <ArrowRight aria-hidden="true" className="size-5" strokeWidth={1.5} />
                   </button>
                 </div>
-                <div aria-hidden="true" className="h-1 w-[clamp(3rem,8vw,6rem)] overflow-hidden rounded-full bg-white/15">
+                <div aria-hidden="true" className="h-1 w-[clamp(3rem,8vw,6rem)] overflow-hidden rounded-full bg-border">
                   <div className="h-full origin-left rounded-full bg-accent" style={{ transform: `scaleX(${Math.max(0.15, progress)})` }} />
                 </div>
               </div>
