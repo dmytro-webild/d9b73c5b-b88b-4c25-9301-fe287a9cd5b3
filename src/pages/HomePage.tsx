@@ -2,7 +2,6 @@ import HeroBoardFrame from "@/components/sections/hero/HeroBoardFrame";
 import FeaturesBentoWidgets from "@/components/sections/features/FeaturesBentoWidgets";
 import GalleryTiltCards from "@/components/sections/gallery/GalleryTiltCards";
 import FeaturesStepWashCards from "@/components/sections/features/FeaturesStepWashCards";
-import TestimonialSpotlightCarousel from "@/components/sections/testimonial/TestimonialSpotlightCarousel";
 import FaqTrayAccordion from "@/components/sections/faq/FaqTrayAccordion";
 import ContactDarkFormCard from "@/components/sections/contact/ContactDarkFormCard";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
@@ -11,59 +10,28 @@ import LoaderChipFill from "@/components/loaders/LoaderChipFill";
 export default function HomePage() {
   return (
     <>
-      <ScrollToneBackdrop
+      <ScrollToneBackdrop />
 
-      />
-
-      <LoaderChipFill
-        label="cyans agency"
-      />
+      <LoaderChipFill label="cyans agency" />
 
       <div id="home" data-webild-section="HeroBoardFrame" data-webild-section-id="HeroBoardFrame-1" data-section="home">
         <HeroBoardFrame
           className="bg-transparent"
-          tag="Melbourne Web Design"
-          title="SEO websites that rank higher and get leads"
-          description="I build custom websites for Melbourne businesses that rank on Google and turn visitors into paying clients."
+          tag="Melbourne · Web Design & Hosting"
+          title="SEO websites that rank higher and get you more leads"
+          description="I build custom websites for Melbourne and Australian businesses that help you show up on Google and turn visitors into clients."
           primaryButton={{
-            text: "Book Consultation",
+            text: "Book a free consultation",
             href: "https://calendly.com/josiabatoni/30min"
+          }}
+          secondaryButton={{
+            text: "Explore services",
+            href: "#services"
           }}
           imageSrc="https://img.b2bpic.net/free-photo/top-view-laptop-table-glowing-screen-dark_169016-53642.jpg"
           imageAlt="laptop on desk in dark room"
           introDelay={1.2}
-          kpis={[
-            {
-              label: "Google Map Rank",
-              value: "Top 3",
-              delta: "+12 pts",
-              trend: [
-                2,
-                4,
-                5,
-                7,
-                8,
-                10
-              ]
-            },
-            {
-              label: "Page Load Speed",
-              value: "99/100",
-              delta: "+45%"
-            },
-            {
-              label: "Lead Conversion",
-              value: "3.8x",
-              trend: [
-                1,
-                2,
-                2,
-                3,
-                4,
-                5
-              ]
-            }
-          ]}
+          kpis={[]}
         />
       </div>
 
@@ -76,122 +44,66 @@ export default function HomePage() {
           backgroundImageSrc="https://img.b2bpic.net/free-photo/high-angle-desk-concept-with-copy-space_23-2148459647.jpg"
           items={[
             {
-              tag: "Web Sites",
-              title: "Conversion Web Design",
-              description: "Bespoke fast sites built to turn visitors into paying clients.",
-              tags: [
-                "Custom UX",
-                "Fast Load",
-                "Local SEO"
-              ]
+              title: "Websites",
+              description: "Bespoke, conversion-focused websites built to turn visitors into paying clients.",
+              bullets: [
+                "Custom responsive design & UX",
+                "Fast load speeds (Core Web Vitals)",
+                "Built-in on-page SEO"
+              ],
+              cta: {
+                text: "Learn more",
+                href: "#contact-dark-form-card"
+              }
             },
             {
-              title: "Google Map Rankings",
-              description: "Complete business profile optimization for local map pack ranking.",
-              value: "#1",
-              valueLabel: "local search objective"
+              title: "Google Business Profile setup",
+              description: "Complete Google Business Profile setup, verification, and local map pack optimization.",
+              bullets: [
+                "Top 3 local map pack ranking",
+                "Review generation funnels",
+                "Local suburb & category setup"
+              ],
+              cta: {
+                text: "Learn more",
+                href: "#contact-dark-form-card"
+              }
             },
             {
-              title: "Missed Call Text Back",
-              description: "Instant automated SMS sent to callers when you cannot answer.",
-              imageSrc: "https://img.b2bpic.net/free-photo/incoming-call-screen-from-happy-new-year-close-up_169016-41502.jpg",
-              imageAlt: "Incoming call screen from happy new year close up"
+              title: "Missed-call text-back",
+              description: "Instant SMS response system so you never lose a job when you can't answer the phone.",
+              bullets: [
+                "Instant automated SMS response",
+                "24/7 lead capture while working",
+                "Custom reply message per service"
+              ],
+              cta: {
+                text: "Learn more",
+                href: "#contact-dark-form-card"
+              }
             },
             {
-              title: "Workflow Automations",
-              description: "Connect lead capture CRM sync and automated review funnels.",
-              rows: [
-                {
-                  label: "Instant Lead Alerts",
-                  value: "<5 sec"
-                },
-                {
-                  label: "Automated Reviews",
-                  value: "Active"
-                },
-                {
-                  label: "CRM Booking Sync",
-                  value: "Live"
-                }
-              ]
-            },
-            {
-              title: "Business Systems",
-              description: "Custom digital workflows that save manual admin hours every week.",
-              imageSrc: "https://img.b2bpic.net/free-photo/businessman-presenting-invisible-hologram-projecting-from-tablet-advanced-technology_53876-105191.jpg",
-              imageAlt: "Businessman presenting invisible hologram projecting from tablet advanced technology"
-            },
-            {
-              title: "Core Vitals Speed",
-              description: "Optimized mobile performance and clean development for fast loading.",
-              value: "100%",
-              valueLabel: "performance focus"
+              title: "Automations",
+              description: "Workflow automations that connect your forms, CRM, booking apps, and client follow-ups.",
+              bullets: [
+                "Automated lead routing & alerts",
+                "Calendar booking integrations",
+                "Review collection on autopilot"
+              ],
+              cta: {
+                text: "Learn more",
+                href: "#contact-dark-form-card"
+              }
             }
           ]}
-        />
-      </div>
-
-      <div id="gallery-tilt-cards" data-webild-section="GalleryTiltCards" data-webild-section-id="GalleryTiltCards-1" data-section="gallery-tilt-cards">
-        <GalleryTiltCards
-          tag="Efficiency"
-          title="Built for backend speed"
-          description="Never lose a client again with custom workflows and intelligent lead capture systems."
-          linkLabel="Explore all services"
-          ariaLabel="Backend automation and lead capture showcase"
-          items={[
+          secondaryItems={[
             {
               title: "Business Automation",
-              tag: "Workflow",
-              date: "2026",
-              description: "Streamline operations with custom workflows, from lead capture to automatic CRM entry.",
-              href: "#services",
-              imageSrc: "https://img.b2bpic.net/free-photo/hand-menu-augmented-reality_1134-209.jpg",
-              imageAlt: "Hand menu  augmented reality"
+              description: "Streamline operations with custom workflows, from lead capture to automatic CRM entry."
             },
             {
-              title: "Missed Call Text Back",
-              tag: "SMS System",
-              date: "2026",
-              description: "Implement automated text-back systems to engage callers instantly 24/7 when busy.",
-              href: "#services",
-              imageSrc: "https://img.b2bpic.net/free-photo/high-angle-hands-holding-smartphone_23-2150671593.jpg",
-              imageAlt: "High angle hands holding smartphone"
-            },
-            {
-              title: "CRM Data Sync",
-              tag: "Integration",
-              date: "2026",
-              description: "Keep client details flowing smoothly between website leads and your business management tools.",
-              href: "#services",
-              imageSrc: "https://img.b2bpic.net/free-photo/company-administrator-doing-presentation-shareholders-using-finance-graphs-digital-dashboard_482257-136398.jpg",
-              imageAlt: "Company administrator doing presentation to shareholders using finance graphs digital dashboard on"
-            },
-            {
-              title: "Map Optimization",
-              tag: "Local SEO",
-              date: "2026",
-              description: "Stay visible in the Melbourne local map pack with targeted suburb optimization.",
-              href: "#services",
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-computer-scientist-data-center-uses-ai-tablet_482257-121074.jpg",
-              imageAlt: "Close up of computer scientist in data center uses AI on tablet"
-            },
-            {
-              title: "Review Generation",
-              tag: "Reviews",
-              date: "2026",
-              description: "Automatically gather positive Google reviews from satisfied clients right after service delivery.",
-              href: "#services",
-              imageSrc: "https://img.b2bpic.net/free-photo/senior-woman-working-her-tablet-cafe_23-2149260271.jpg",
-              imageAlt: "Senior woman working on her tablet at a cafe"
-            },
-            {
-              title: "Instant Lead Alerts",
-              tag: "Alerts",
-              date: "2026",
-              description: "Receive immediate SMS notifications whenever a potential customer fills out an inquiry form.",
-              href: "#services",
-              imageSrc: "https://img.b2bpic.net/free-photo/adult-person-working-home-late-night_23-2150064922.jpg",
-              imageAlt: "Adult person working at home late at night"
+              title: "Missed Call Text Back & Chatbots",
+              description: "Implement automated text-back systems to engage callers instantly 24/7 when busy."
             }
           ]}
         />
@@ -206,7 +118,7 @@ export default function HomePage() {
           items={[
             {
               title: "1. Discovery Call",
-              description: "Learn your business goals, target audience, and Melbourne local market competition.",
+              description: "I learn your business goals, target audience, and Melbourne local market competition.",
               imageSrc: "https://img.b2bpic.net/free-photo/young-women-browsing-tablet_23-2148407583.jpg",
               imageAlt: "Young women browsing on a tablet"
             },
@@ -230,80 +142,86 @@ export default function HomePage() {
             }
           ]}
           cta={{
-            text: "Book a Consultation",
-            href: "#contact-dark-form-card"
+            text: "Book a free consultation",
+            href: "https://calendly.com/josiabatoni/30min"
           }}
         />
       </div>
 
-      <div id="customers" data-webild-section="TestimonialSpotlightCarousel" data-webild-section-id="TestimonialSpotlightCarousel-1" data-section="customers">
-        <TestimonialSpotlightCarousel
-          tag="Client Results"
-          title="What Melbourne business owners say"
+      <div id="work" data-webild-section="GalleryTiltCards" data-webild-section-id="GalleryTiltCards-1" data-section="work">
+        <GalleryTiltCards
+          tag="Work"
+          title="Recent Work & Portfolio"
+          description="Selected web design and automation projects built for Melbourne and Australian businesses."
+          linkLabel="Explore project"
+          ariaLabel="Recent work and portfolio showcase"
           items={[
             {
-              company: "Apex Plumbing Vic",
-              quote: "The missed-call text-back system saved three major jobs in our first week. Combined with our new fast website, local inquiries doubled.",
-              name: "Liam Murphy",
-              role: "Owner, Apex Plumbing",
-              imageSrc: "https://img.b2bpic.net/free-photo/food-delivery-application-online-grocery-contactless-shopping-covid-concept-amused-funny-courier_1258-85051.jpg",
-              imageAlt: "Food delivery application online grocery contactless shopping and covid concept amused funny courier...",
-              stats: [
-                {
-                  label: "Lead conversion",
-                  value: "+140%"
-                },
-                {
-                  label: "Missed calls saved",
-                  value: "18 per week"
-                }
-              ]
+              title: "Trades & Services Web Design",
+              tag: "Web Design",
+              description: "Custom, mobile-first website designed for a Melbourne plumbing & trade business to convert local search traffic into direct calls.",
+              href: "#contact-dark-form-card",
+              imageSrc: "https://img.b2bpic.net/free-photo/top-view-laptop-table-glowing-screen-dark_169016-53642.jpg",
+              imageAlt: "Top view laptop table glowing screen dark"
             },
             {
-              company: "Bayside Electrical",
-              quote: "We reached the top 3 Google map pack in Melbourne within two months. The automated review collection brings in fresh client reviews on autopilot.",
-              name: "Rachel Morales",
-              role: "Operations Director",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-young-beautiful-brunette-woman-sitting-kitchen-floor-home-holding-digital-tablet_1258-201718.jpg",
-              imageAlt: "Portrait of young beautiful brunette woman sitting on kitchen floor at home holding digital tablet",
-              stats: [
-                {
-                  label: "Google map rank",
-                  value: "Top 3 local"
-                },
-                {
-                  label: "Monthly leads",
-                  value: "3x increase"
-                }
-              ]
+              title: "Local Suburb Map Pack Setup",
+              tag: "Local SEO",
+              description: "Google Business Profile optimization and suburb targeting helping Melbourne clients rank in top map results.",
+              href: "#contact-dark-form-card",
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-computer-scientist-data-center-uses-ai-tablet_482257-121074.jpg",
+              imageAlt: "Close up computer scientist data center"
             },
             {
-              company: "Metro Roofing Co",
-              quote: "Cyans Agency overhauled our website and set up automatic CRM routing. Our response time went down to seconds and project bookings are up.",
-              name: "Jacob Carter",
-              role: "Managing Director",
-              imageSrc: "https://img.b2bpic.net/free-photo/boring-young-male-journalist-creating-article-web-issue-working-freelance-using-laptop_343059-1262.jpg",
-              imageAlt: "Boring young male journalist creating article for web issue working on freelance using laptop",
-              stats: [
-                {
-                  label: "Response time",
-                  value: "< 5 seconds"
-                },
-                {
-                  label: "Admin hours saved",
-                  value: "10 hrs/week"
-                }
-              ]
+              title: "Automated SMS Lead Capture",
+              tag: "Automations",
+              description: "Missed-call text-back system integrated with website contact forms for instant 24/7 lead responses.",
+              href: "#contact-dark-form-card",
+              imageSrc: "https://img.b2bpic.net/free-photo/high-angle-hands-holding-smartphone_23-2150671593.jpg",
+              imageAlt: "High angle hands holding smartphone"
+            },
+            {
+              title: "Business Workflow Integrations",
+              tag: "Business Systems",
+              description: "Connecting website inquiries directly to CRM and automated booking tools to eliminate manual admin.",
+              href: "#contact-dark-form-card",
+              imageSrc: "https://img.b2bpic.net/free-photo/businessman-presenting-invisible-hologram-projecting-from-tablet-advanced-technology_53876-105191.jpg",
+              imageAlt: "Businessman presenting invisible hologram"
             }
           ]}
         />
       </div>
 
-      <div id="faq-tray-accordion-1" data-webild-section="FaqTrayAccordion" data-webild-section-id="FaqTrayAccordion-1" data-section="faq-tray-accordion-1">
+      <div id="about" data-webild-section="About" data-section="about" className="relative py-[var(--section-space)] text-foreground bg-background">
+        <div className="mx-auto w-[var(--container)]">
+          <div className="rounded-[var(--radius-card)] bg-card border border-border/40 p-[clamp(2rem,5vw,4rem)] text-card-foreground shadow-2xl relative isolate overflow-hidden">
+            <div className="flex flex-col items-center text-center max-w-[42rem] mx-auto">
+              <span className="rounded-full bg-secondary px-4 py-1 text-[length:var(--text-label)] text-secondary-foreground mb-6">
+                About
+              </span>
+              <h2 className="text-[length:var(--text-h1)] font-[family-name:var(--font-heading)] leading-[1.2] tracking-tight mb-6 text-balance">
+                Melbourne Web Designer & Automation Specialist
+              </h2>
+              <p className="text-[length:var(--text-body-lg)] leading-[1.6] text-muted-foreground text-balance">
+                I build custom websites and automated systems for Melbourne and Australian businesses to help them get found on Google, capture more leads, and save time.
+              </p>
+              <div className="mt-8 flex flex-wrap justify-center gap-4">
+                <a href="https://calendly.com/josiabatoni/30min" className="btn-primary">
+                  Book a free consultation
+                </a>
+                <a href="#services" className="btn-secondary bg-background">
+                  Explore services
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="faq" data-webild-section="FaqTrayAccordion" data-webild-section-id="FaqTrayAccordion-1" data-section="faq">
         <FaqTrayAccordion
-          tag="Q&A"
-          title="Clear answers before"
-          highlight="starting"
+          tag="FAQ"
+          title="Frequently Asked Questions"
           items={[
             {
               title: "How long does a website take?",
@@ -324,14 +242,14 @@ export default function HomePage() {
           ]}
           help={{
             label: "Direct Support",
-            title: "Have a custom question?",
-            description: "Speak directly with Chloe Ramirez, Web Lead in Melbourne, about your business goals.",
+            title: "Have a project question?",
+            description: "Speak directly with me about your Melbourne website or automation goals.",
             cta: {
-              text: "Book a call",
-              href: "#contact-dark-form-card"
+              text: "Book a consultation",
+              href: "https://calendly.com/josiabatoni/30min"
             },
-            imageSrc: "https://img.b2bpic.net/free-photo/young-content-creator-filming-video-about-bluetooth-speakers_482257-118788.jpg",
-            imageAlt: "Young content creator filming video about bluetooth speakers"
+            imageSrc: "https://img.b2bpic.net/free-photo/top-view-laptop-table-glowing-screen-dark_169016-53642.jpg",
+            imageAlt: "Melbourne web design consultation"
           }}
         />
       </div>
@@ -339,7 +257,7 @@ export default function HomePage() {
       <div id="contact-dark-form-card" data-webild-section="ContactDarkFormCard" data-webild-section-id="ContactDarkFormCard-1" data-section="contact-dark-form-card">
         <ContactDarkFormCard
           title="Ready to grow your Melbourne business?"
-          formTitle="Send us a message"
+          formTitle="Send a message"
           fields={{
             name: "Full Name",
             email: "Email Address",
@@ -347,15 +265,15 @@ export default function HomePage() {
             message: "Project Details"
           }}
           placeholders={{
-            name: "Chloe Ramirez",
+            name: "Your Name",
             email: "hello@cyansagency.com",
             company: "Melbourne Business Name",
-            message: "Tell us about your website or automation project."
+            message: "Tell me about your website or automation project."
           }}
           submitText="Book Strategy Call"
-          successText="Thank you! We will contact you within 24 hours."
+          successText="Thank you! I will contact you within 24 hours."
           imageSrc="https://img.b2bpic.net/free-photo/job-occupation-overwork-close-up-tired-young-good-looking-engineer-girl-with-dark-hair-striped-clothes-lying-hands-office-suffering-from-headache-after-long-work-day_176420-8545.jpg"
-          imageAlt="Job occupation and overwork. Close up of tired young good-looking engineer girl with dark hair in striped clothes lying on hands in office, suffering from headache after long work day."
+          imageAlt="Tired engineer girl lying on hands in office after long work day"
         />
       </div>
     </>

@@ -62,7 +62,10 @@ const NavbarFloatingPill = ({ brand, logoSrc, navItems, cta, menuText = "Menu", 
             {logoSrc ? (
               <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="h-[2rem] w-auto max-w-[40vw] object-contain" />
             ) : (
-              <p className="truncate font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] leading-none tracking-[var(--heading-tracking)] pb-[0.2em] -mb-[0.2em]">{brand}</p>
+              <div className="flex flex-col leading-none">
+                <span className="font-[family-name:var(--font-heading)] font-black text-xl tracking-tight text-white lowercase">cyans</span>
+                <span className="font-[family-name:var(--font-heading)] text-[0.625rem] tracking-[0.2em] text-muted-foreground uppercase font-bold -mt-0.5">agency</span>
+              </div>
             )}
           </a>
 

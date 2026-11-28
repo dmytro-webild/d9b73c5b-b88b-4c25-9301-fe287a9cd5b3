@@ -19,11 +19,11 @@ export default function Layout() {
             },
             {
               name: "Work",
-              href: "#gallery-tilt-cards"
+              href: "#work"
             },
             {
               name: "About",
-              href: "#home"
+              href: "#about"
             },
             {
               name: "Book",
@@ -49,20 +49,20 @@ export default function Layout() {
               title: "Services",
               links: [
                 {
-                  text: "Web Design",
+                  text: "Websites",
                   href: "#services"
                 },
                 {
-                  text: "Google Map Rankings",
+                  text: "Google Business Profile setup",
                   href: "#services"
                 },
                 {
-                  text: "Missed-Call Text-Back",
+                  text: "Missed-call text-back",
                   href: "#services"
                 },
                 {
-                  text: "Workflow Automations",
-                  href: "#gallery-tilt-cards"
+                  text: "Automations",
+                  href: "#services"
                 }
               ]
             },
@@ -70,16 +70,20 @@ export default function Layout() {
               title: "Agency",
               links: [
                 {
-                  text: "Our Process",
+                  text: "Process",
                   href: "#process"
                 },
                 {
-                  text: "Live Work Showcase",
-                  href: "#home"
+                  text: "Work",
+                  href: "#work"
                 },
                 {
-                  text: "Frequently Asked Questions",
-                  href: "#faq-tray-accordion-1"
+                  text: "About",
+                  href: "#about"
+                },
+                {
+                  text: "FAQ",
+                  href: "#faq"
                 }
               ]
             },
@@ -104,11 +108,7 @@ export default function Layout() {
                   href: "mailto:hello@cyansagency.com"
                 },
                 {
-                  text: "Melbourne VIC, Australia",
-                  href: "#contact-dark-form-card"
-                },
-                {
-                  text: "Mon-Fri: 9:00 AM - 5:00 PM AEST",
+                  text: "Melbourne, Australia",
                   href: "#contact-dark-form-card"
                 }
               ]
