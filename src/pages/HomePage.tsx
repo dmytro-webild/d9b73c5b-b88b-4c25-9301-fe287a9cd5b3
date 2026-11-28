@@ -127,6 +127,7 @@ export default function HomePage() {
       <div id="faq" data-webild-section="FaqTrayAccordion" data-webild-section-id="FaqTrayAccordion-1" data-section="faq">
         <FaqTrayAccordion
           title="Good questions, clearly answered."
+          description="No jargon. No guesswork. Just clear, honest answers to the questions we hear most often."
           items={[
             {
               title: "How much does a website cost?",
