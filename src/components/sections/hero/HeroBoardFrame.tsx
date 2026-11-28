@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
-import { List } from "lucide-react";
+import { List, Globe, Search, MessageSquare, Zap } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import MakroTitle from "@/components/kit/MakroTitle";
@@ -18,7 +18,7 @@ type HeroBoardFrameProps = {
   description?: string;
   primaryButton?: Button;
   secondaryButton?: Button;
-  imageSrc: string;
+  imageSrc?: string;
   imageAlt?: string;
   kpis?: Kpi[];
   introDelay?: number;
@@ -150,24 +150,60 @@ const HeroBoardFrame = ({
           initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.01, delay: introDelay + BOARD_AT }}
-          className="rounded-[var(--radius-card)] bg-card p-[clamp(0.375rem,1vw,0.75rem)]"
+          className="rounded-[var(--radius-card)] bg-card border border-border/60 p-[clamp(1rem,2.5vw,2rem)] text-card-foreground shadow-sm"
         >
-          <motion.div
-            initial={reduce ? false : { opacity: 0, clipPath: "inset(6% 6% 6% 6% round 16px)" }}
-            animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0% round 16px)" }}
-            transition={{ ...calm, delay: introDelay + BOARD_AT }}
-            className="aspect-[4/3] overflow-hidden rounded-[var(--radius-image)] sm:aspect-[16/10] lg:aspect-[16/9]"
-          >
-            <MotionMedia
-              src={imageSrc}
-              alt={imageAlt}
-              loading="eager"
-              decoding="async"
-              fetchPriority="high"
-              style={{ y: imageY, scale: 1.12 }}
-              className="size-full object-cover"
-            />
-          </motion.div>
+          {imageSrc ? (
+            <motion.div
+              initial={reduce ? false : { opacity: 0, clipPath: "inset(6% 6% 6% 6% round 16px)" }}
+              animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0% round 16px)" }}
+              transition={{ ...calm, delay: introDelay + BOARD_AT }}
+              className="aspect-[4/3] overflow-hidden rounded-[var(--radius-image)] sm:aspect-[16/10] lg:aspect-[16/9]"
+            >
+              <MotionMedia
+                src={imageSrc}
+                alt={imageAlt}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+                style={{ y: imageY, scale: 1.12 }}
+                className="size-full object-cover"
+              />
+            </motion.div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 py-4">
+              <div className="flex flex-col items-start rounded-[var(--radius-image)] bg-background p-5 border border-border/40 text-left">
+                <div className="flex size-10 items-center justify-center rounded-xl bg-secondary text-foreground mb-4 border border-border/40">
+                  <Globe className="size-5 text-[#EE3678]" />
+                </div>
+                <h4 className="font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] font-bold mb-1.5 text-foreground">Bespoke Web Design</h4>
+                <p className="text-[length:var(--text-small)] text-muted-foreground leading-relaxed">Fast, mobile-first websites tailored to convert visitors into clients.</p>
+              </div>
+
+              <div className="flex flex-col items-start rounded-[var(--radius-image)] bg-background p-5 border border-border/40 text-left">
+                <div className="flex size-10 items-center justify-center rounded-xl bg-secondary text-foreground mb-4 border border-border/40">
+                  <Search className="size-5 text-[#EE3678]" />
+                </div>
+                <h4 className="font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] font-bold mb-1.5 text-foreground">Google Map Pack</h4>
+                <p className="text-[length:var(--text-small)] text-muted-foreground leading-relaxed">Local SEO & Google Business Profile optimization to rank in top 3.</p>
+              </div>
+
+              <div className="flex flex-col items-start rounded-[var(--radius-image)] bg-background p-5 border border-border/40 text-left">
+                <div className="flex size-10 items-center justify-center rounded-xl bg-secondary text-foreground mb-4 border border-border/40">
+                  <MessageSquare className="size-5 text-[#EE3678]" />
+                </div>
+                <h4 className="font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] font-bold mb-1.5 text-foreground">Missed-Call Text-Back</h4>
+                <p className="text-[length:var(--text-small)] text-muted-foreground leading-relaxed">Instant automated SMS response sent in sub-5s whenever you're busy.</p>
+              </div>
+
+              <div className="flex flex-col items-start rounded-[var(--radius-image)] bg-background p-5 border border-border/40 text-left">
+                <div className="flex size-10 items-center justify-center rounded-xl bg-secondary text-foreground mb-4 border border-border/40">
+                  <Zap className="size-5 text-[#EE3678]" />
+                </div>
+                <h4 className="font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] font-bold mb-1.5 text-foreground">Workflow Automations</h4>
+                <p className="text-[length:var(--text-small)] text-muted-foreground leading-relaxed">Automated review generation, lead routing, and CRM integrations.</p>
+              </div>
+            </div>
+          )}
         </motion.div>
         {kpis.slice(0, 3).map((kpi, i) => (
           <KpiCard key={`${i}-${kpi.label}`} kpi={kpi} index={i} progress={progress} delay={introDelay + BOARD_AT + 0.4 + i * 0.12} />
