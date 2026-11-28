@@ -35,6 +35,7 @@ type FeaturesBentoWidgetsProps = {
   description?: string;
   items: BentoItem[];
   secondaryItems?: BentoItem[];
+  cta?: { text: string; href: string };
   className?: string;
 };
 
@@ -54,7 +55,7 @@ const BentoArticle = ({ reduce, variants, className, children }: { reduce: boole
   );
 };
 
-const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, secondaryItems, className }: FeaturesBentoWidgetsProps) => {
+const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, secondaryItems, cta, className }: FeaturesBentoWidgetsProps) => {
   const reduceMotion = useReducedMotion();
 
   if (items.length === 0) return null;
@@ -203,6 +204,19 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, secon
             </BentoArticle>
           ))}
         </div>
+      )}
+      {cta && (
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+          transition={{ ...reveal, delay: 0.3 }}
+          className="mx-auto mt-[clamp(2rem,4vw,3rem)] flex w-[var(--container)] justify-center"
+        >
+          <a href={cta.href} className="btn-primary">
+            {cta.text}
+          </a>
+        </motion.div>
       )}
       </div>
     </section>

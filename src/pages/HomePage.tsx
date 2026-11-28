@@ -70,11 +70,11 @@ export default function HomePage() {
             },
             {
               title: "Missed-call text-back",
-              description: "Instant SMS response system so you never lose a job when you can't answer the phone.",
+              description: "Instant SMS response sent automatically to any customer who calls when you're busy.",
               bullets: [
-                "Instant automated SMS response",
-                "24/7 lead capture while working",
-                "Custom reply message per service"
+                "Sub-5 second automated SMS",
+                "Never lose a caller lead again",
+                "Custom message & booking links"
               ],
               cta: {
                 text: "Learn more",
@@ -83,11 +83,11 @@ export default function HomePage() {
             },
             {
               title: "Automations",
-              description: "Workflow automations that connect your forms, CRM, booking apps, and client follow-ups.",
+              description: "Streamlined workflow automations for lead generation, CRM sync, and Google reviews.",
               bullets: [
-                "Automated lead routing & alerts",
-                "Calendar booking integrations",
-                "Review collection on autopilot"
+                "Lead routing & SMS alerts",
+                "Automated review collection",
+                "Calendly & CRM integration"
               ],
               cta: {
                 text: "Learn more",
@@ -98,13 +98,17 @@ export default function HomePage() {
           secondaryItems={[
             {
               title: "Business Automation",
-              description: "Streamline operations with custom workflows; we build systems that save you hours from lead capture to automatic CRM entry."
+              description: "Streamline your operations with custom workflows. From lead capture to CRM entry and automated follow-ups, we build systems that save you hours of manual work every week."
             },
             {
               title: "Missed Call Text Back & Chatbots",
-              description: "We implement automated text-back systems to engage callers instantly 24/7 when busy."
+              description: "Never lose a potential client to a missed call. We implement automated text-back systems and intelligent chatbots that engage visitors, answer common questions, and book appointments 24/7."
             }
           ]}
+          cta={{
+            text: "Book a strategy call",
+            href: "https://calendly.com/josiabatoni/30min"
+          }}
         />
       </div>
 
@@ -113,29 +117,29 @@ export default function HomePage() {
           className="bg-transparent"
           tag="Process"
           title="Simple 4-Step Process"
-          description="Collaborative and transparent web design delivery with fixed scope and clear timelines."
+          description="Collaborative and transparent process — clients always know where things are at, with no surprise bills. Delivered on time, on brief, and on budget."
           items={[
             {
-              title: "1. Discovery Call",
-              description: "We learn your business goals, target audience, and Melbourne local market competition.",
+              title: "1. Discovery call",
+              description: "We learn your goals, target market, and competitive landscape during an initial conversation.",
               imageSrc: "https://img.b2bpic.net/free-photo/young-women-browsing-tablet_23-2148407583.jpg",
               imageAlt: "Young women browsing on a tablet"
             },
             {
-              title: "2. Strategy & Design",
-              description: "Custom wireframes and design concepts tailored to convert your website visitors.",
+              title: "2. Strategy & design",
+              description: "Custom wireframes and design concepts tailored to represent your brand and convert visitors.",
               imageSrc: "https://img.b2bpic.net/free-photo/stylish-busy-worker-watching-computer_23-2147670288.jpg",
               imageAlt: "Stylish busy worker watching computer"
             },
             {
-              title: "3. Build & Optimise",
-              description: "Fast, mobile-first web development with clean code and built-in SEO.",
+              title: "3. Build & optimise",
+              description: "Clean, fast website development with mobile-first responsiveness and built-in SEO optimisation.",
               imageSrc: "https://img.b2bpic.net/free-photo/green-screen-mockup-laptop-accountant-working-office_482257-126537.jpg",
               imageAlt: "Green screen mockup laptop next to accountant working in office"
             },
             {
-              title: "4. Launch & Support",
-              description: "Go live with reliable Australian hosting, lead automation systems, and maintenance.",
+              title: "4. Launch & support",
+              description: "Go live with confidence, followed by managed Australian hosting, ongoing maintenance, and lead systems.",
               imageSrc: "https://img.b2bpic.net/free-photo/female-analyst-reviewing-business-data-pc-copy-space-screen_482257-118632.jpg",
               imageAlt: "Female analyst reviewing business data on pc next to copy space screen"
             }
@@ -150,42 +154,26 @@ export default function HomePage() {
       <div id="work" data-webild-section="GalleryTiltCards" data-webild-section-id="GalleryTiltCards-1" data-section="work">
         <GalleryTiltCards
           tag="Work"
-          title="Recent Work & Portfolio"
-          description="Selected web design and automation projects built for Melbourne and Australian businesses. This website is a direct example of our work."
-          linkLabel="Explore project"
-          ariaLabel="Recent work and portfolio showcase"
+          title="Cyans Agency — Built to Perform"
+          description="This website is a direct example of our work — bespoke design, fast loading speeds, mobile-first responsiveness, and built-in SEO."
+          linkLabel="cyansagency.com.au"
+          ariaLabel="Cyans Agency showcase work"
           items={[
             {
-              title: "Trades & Services Web Design",
-              tag: "Web Design",
-              description: "Custom, mobile-first website designed for a Melbourne plumbing & trade business to convert local search traffic into direct calls.",
-              href: "#contact-dark-form-card",
+              badge: "● Live Site",
+              tag: "Live Showcase Site",
+              title: "Cyans Agency Website",
+              description: "Built for Cyan's Agency in Melbourne. Designed to demonstrate fast loading, crisp typography, custom responsive layout, and built-in lead automation.",
+              bullets: [
+                "Custom Responsive Design",
+                "Australian Hosting",
+                "Built-In On-Page SEO",
+                "Lead Automation"
+              ],
+              href: "https://cyansagency.com.au",
+              linkLabel: "cyansagency.com.au",
               imageSrc: "https://img.b2bpic.net/free-photo/top-view-laptop-table-glowing-screen-dark_169016-53642.jpg?_wi=2",
-              imageAlt: "Top view laptop table glowing screen dark"
-            },
-            {
-              title: "Local Suburb Map Pack Setup",
-              tag: "Local SEO",
-              description: "Google Business Profile optimization and suburb targeting helping Melbourne clients rank in top map results.",
-              href: "#contact-dark-form-card",
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-computer-scientist-data-center-uses-ai-tablet_482257-121074.jpg",
-              imageAlt: "Close up computer scientist data center"
-            },
-            {
-              title: "Automated SMS Lead Capture",
-              tag: "Automations",
-              description: "Missed-call text-back system integrated with website contact forms for instant 24/7 lead responses.",
-              href: "#contact-dark-form-card",
-              imageSrc: "https://img.b2bpic.net/free-photo/high-angle-hands-holding-smartphone_23-2150671593.jpg",
-              imageAlt: "High angle hands holding smartphone"
-            },
-            {
-              title: "Business Workflow Integrations",
-              tag: "Business Systems",
-              description: "Connecting website inquiries directly to CRM and automated booking tools to eliminate manual admin.",
-              href: "#contact-dark-form-card",
-              imageSrc: "https://img.b2bpic.net/free-photo/businessman-presenting-invisible-hologram-projecting-from-tablet-advanced-technology_53876-105191.jpg",
-              imageAlt: "Businessman presenting invisible hologram"
+              imageAlt: "Cyans Agency Website Showcase"
             }
           ]}
         />
@@ -195,24 +183,21 @@ export default function HomePage() {
         <div className="mx-auto w-[var(--container)]">
           <div className="rounded-[var(--radius-card)] bg-card border border-border/60 p-[clamp(2rem,5vw,4rem)] text-card-foreground shadow-sm relative isolate overflow-hidden">
             <div className="flex flex-col items-center text-center max-w-[42rem] mx-auto">
-              <span className="rounded-full bg-secondary px-4 py-1 text-[length:var(--text-label)] text-secondary-foreground mb-6">
-                About
+              <span className="rounded-full bg-secondary px-4 py-1 text-[length:var(--text-label)] text-secondary-foreground mb-6 border border-border/40">
+                About Cyan's Agency
               </span>
-              <h2 className="text-[length:var(--text-h1)] font-[family-name:var(--font-heading)] leading-[1.2] tracking-tight mb-6 text-balance">
-                Melbourne Web Design & Automation Agency
+              <h2 className="text-[length:var(--text-h1)] font-[family-name:var(--font-heading)] leading-[1.2] tracking-tight mb-6 text-balance font-bold">
+                Websites built to get Australian businesses found
               </h2>
               <p className="text-[length:var(--text-body-lg)] leading-[1.6] text-muted-foreground text-balance">
-                We build custom websites and automated systems for Melbourne and Australian businesses to help them get found on Google, capture more leads, and save time.
+                Cyan's Agency is a Melbourne web studio that builds fast, SEO-optimised websites that help businesses rank higher on Google and turn visitors into enquiries. Every site comes with reliable Australian hosting, ongoing support and growth tools like lead capture and missed-call text-back, so the site keeps working after launch.
               </p>
-              <div className="mt-4 text-[length:var(--text-small)] font-medium text-foreground/80">
+              <div className="mt-6 text-[length:var(--text-small)] font-medium text-foreground/80">
                 Josia Batoni · Founder · Melbourne, Australia
               </div>
               <div className="mt-8 flex flex-wrap justify-center gap-4">
-                <a href="https://calendly.com/josiabatoni/30min" className="btn-primary">
-                  Book a free consultation
-                </a>
-                <a href="#services" className="btn-secondary bg-background">
-                  Explore services
+                <a href="#contact-dark-form-card" className="btn-primary">
+                  Start a conversation
                 </a>
               </div>
             </div>
@@ -226,20 +211,16 @@ export default function HomePage() {
           title="Frequently Asked Questions"
           items={[
             {
-              title: "How long does a website take?",
-              description: "Most projects are completed within 4 to 6 weeks depending on your requirements and custom features."
+              title: "How much does a website cost?",
+              description: "Pricing for custom website builds depends on your project's scope, requirements, and functionality. All projects are transparently quoted upfront after a discovery call with no hidden fees or surprise costs."
             },
             {
-              title: "What is included in hosting?",
-              description: "We provide high-performance, managed Australian hosting to keep your website fast, secure, and online."
+              title: "How long does it take?",
+              description: "Most website projects take between 2 to 4 weeks depending on complexity, initial requirements, and feedback turnaround. We provide a clear timeline before starting every project."
             },
             {
-              title: "Can I update the content myself?",
-              description: "Yes, every website is built so you can easily manage and update text, photos, and project details."
-            },
-            {
-              title: "Do you offer ongoing local SEO?",
-              description: "Yes, we offer local SEO packages and Google Business Profile optimization to keep your business ranking high."
+              title: "What is missed-call text-back?",
+              description: "Missed-call text-back automatically sends an instant, personalized text message to any customer who calls your business phone when you can't answer."
             }
           ]}
           help={{
