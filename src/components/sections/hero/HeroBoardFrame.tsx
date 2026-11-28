@@ -1,4 +1,4 @@
-import { Globe, Search, MessageSquare, Zap } from "lucide-react";
+import { useEffect, useState } from "react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -20,130 +20,86 @@ type HeroBoardFrameProps = {
 const HeroBoardFrame = ({
   title,
   description,
-  primaryButton,
-  secondaryButton,
   ariaLabel,
   className,
 }: HeroBoardFrameProps) => {
+  const [transformState, setTransformState] = useState({ scale: 1, opacity: 1 });
+  const [isInteractive, setIsInteractive] = useState(false);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!prefersReduced) {
+      setIsInteractive(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!isInteractive) return;
+
+    let rafId: number;
+
+    const handleScroll = () => {
+      const scrollY = window.scrollY || window.pageYOffset;
+      const vh = window.innerHeight;
+
+      // Distance over which hero headline scales down & fades out
+      const fadeDistance = vh * 0.7;
+      const progress = Math.min(1, Math.max(0, scrollY / fadeDistance));
+
+      const scale = 1 - 0.72 * progress; // 1.0 -> 0.28
+      const opacity = 1 - progress; // 1.0 -> 0.0
+
+      setTransformState({ scale, opacity });
+    };
+
+    const onScrollOrResize = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(handleScroll);
+    };
+
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize);
+    handleScroll();
+
+    return () => {
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
+      cancelAnimationFrame(rafId);
+    };
+  }, [isInteractive]);
 
   return (
     <section
+      id="home-hero-section"
       aria-label={ariaLabel ?? "Hero"}
       className={cn(
-        "relative isolate overflow-hidden bg-[#F7F7F9] pb-16 pt-28 sm:pt-36 lg:pt-40 text-[#2E2E2E]",
+        "relative isolate bg-[#F7F7F9] text-[#2E2E2E] min-h-[140vh] sm:min-h-[150vh]",
         className
       )}
     >
-      <div className="relative mx-auto flex w-[var(--container)] max-w-5xl flex-col items-center text-center">
-        <h1 className="font-[family-name:var(--font-heading)] text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight text-[#2E2E2E] leading-[1.02] max-w-4xl text-balance">
-          {title.split(" ").map((word, i) => (
-            <span key={i} className="inline-block overflow-hidden py-0.5">
-              <span
-                style={{ "--reveal-delay": `${100 + i * 60}ms` } as React.CSSProperties}
-                className="reveal-word inline-block mr-[0.25em]"
-              >
-                {word}
-              </span>
-            </span>
-          ))}
-        </h1>
+      <div className="sticky top-0 flex min-h-screen w-full flex-col items-center justify-center px-4 sm:px-6 text-center overflow-hidden">
+        <div
+          style={
+            isInteractive
+              ? {
+                  transform: `scale(${transformState.scale})`,
+                  opacity: transformState.opacity,
+                  transformOrigin: "center center",
+                  willChange: "transform, opacity",
+                }
+              : undefined
+          }
+          className="flex flex-col items-center text-center max-w-5xl mx-auto"
+        >
+          <h1 className="font-[family-name:var(--font-heading)] text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight text-[#2E2E2E] leading-[0.98] sm:leading-[0.95] max-w-4xl text-balance">
+            {title}
+          </h1>
 
-        {description && (
-          <p
-            data-reveal
-            style={{ "--reveal-delay": "520ms" } as React.CSSProperties}
-            className="reveal-item mt-6 text-xl sm:text-2xl font-medium text-[#666666] max-w-2xl text-balance"
-          >
-            {description}
-          </p>
-        )}
-
-        {primaryButton && (
-          <div
-            data-reveal
-            style={{ "--reveal-delay": "620ms" } as React.CSSProperties}
-            className="reveal-item mt-8 flex flex-wrap items-center justify-center gap-4 relative z-10"
-          >
-            <a
-              id="hero-lets-build-btn"
-              href={primaryButton.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-pink-shimmer group relative z-10 inline-flex items-center gap-3 rounded-full bg-[#FF0099] px-8 py-4 text-base sm:text-lg font-bold text-white shadow-md transition-all duration-200 hover:bg-[#E00087] active:scale-95 overflow-hidden"
-            >
-              <span className="relative z-10">{primaryButton.text}</span>
-              <span className="relative z-10 text-xl font-bold transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
-            </a>
-            {secondaryButton && (
-              <a
-                href={secondaryButton.href}
-                className="inline-flex items-center gap-2 rounded-full bg-white border border-neutral-200/80 px-7 py-4 text-base font-semibold text-[#2E2E2E] shadow-xs transition-all duration-200 hover:border-neutral-300 hover:bg-neutral-50 hover:-translate-y-0.5"
-              >
-                <span>{secondaryButton.text}</span>
-              </a>
-            )}
-          </div>
-        )}
-      </div>
-
-      {/* Feature Pills / Cards Row */}
-      <div className="hidden sm:block relative mx-auto mt-16 sm:mt-20 w-[var(--container)] max-w-6xl">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div
-            data-reveal
-            style={{ "--reveal-delay": "720ms" } as React.CSSProperties}
-            className="reveal-item flex flex-col justify-between rounded-3xl bg-white p-6 border border-neutral-200/70 shadow-xs hover:-translate-y-1 hover:shadow-xl hover:border-[#FF0099]/30 transition-all duration-300"
-          >
-            <div>
-              <div className="flex size-10 items-center justify-center rounded-2xl bg-[#FF0099]/10 text-[#FF0099] mb-4">
-                <Globe className="size-5" />
-              </div>
-              <h3 className="font-[family-name:var(--font-heading)] text-lg font-bold text-[#2E2E2E]">Website Design</h3>
-              <p className="mt-2 text-sm text-[#666666] leading-relaxed">High-converting bespoke websites built to turn visitors into enquiries.</p>
-            </div>
-          </div>
-
-          <div
-            data-reveal
-            style={{ "--reveal-delay": "790ms" } as React.CSSProperties}
-            className="reveal-item flex flex-col justify-between rounded-3xl bg-white p-6 border border-neutral-200/70 shadow-xs hover:-translate-y-1 hover:shadow-xl hover:border-[#FF0099]/30 transition-all duration-300"
-          >
-            <div>
-              <div className="flex size-10 items-center justify-center rounded-2xl bg-[#FF0099]/10 text-[#FF0099] mb-4">
-                <Search className="size-5" />
-              </div>
-              <h3 className="font-[family-name:var(--font-heading)] text-lg font-bold text-[#2E2E2E]">Local SEO</h3>
-              <p className="mt-2 text-sm text-[#666666] leading-relaxed">Google Business Profile setup and local map pack optimisation.</p>
-            </div>
-          </div>
-
-          <div
-            data-reveal
-            style={{ "--reveal-delay": "860ms" } as React.CSSProperties}
-            className="reveal-item flex flex-col justify-between rounded-3xl bg-white p-6 border border-neutral-200/70 shadow-xs hover:-translate-y-1 hover:shadow-xl hover:border-[#FF0099]/30 transition-all duration-300"
-          >
-            <div>
-              <div className="flex size-10 items-center justify-center rounded-2xl bg-[#FF0099]/10 text-[#FF0099] mb-4">
-                <MessageSquare className="size-5" />
-              </div>
-              <h3 className="font-[family-name:var(--font-heading)] text-lg font-bold text-[#2E2E2E]">Missed-Call Text-Back</h3>
-              <p className="mt-2 text-sm text-[#666666] leading-relaxed">Instant automated SMS sent to callers whenever you can't pick up.</p>
-            </div>
-          </div>
-
-          <div
-            data-reveal
-            style={{ "--reveal-delay": "930ms" } as React.CSSProperties}
-            className="reveal-item flex flex-col justify-between rounded-3xl bg-white p-6 border border-neutral-200/70 shadow-xs hover:-translate-y-1 hover:shadow-xl hover:border-[#FF0099]/30 transition-all duration-300"
-          >
-            <div>
-              <div className="flex size-10 items-center justify-center rounded-2xl bg-[#FF0099]/10 text-[#FF0099] mb-4">
-                <Zap className="size-5" />
-              </div>
-              <h3 className="font-[family-name:var(--font-heading)] text-lg font-bold text-[#2E2E2E]">Automations</h3>
-              <p className="mt-2 text-sm text-[#666666] leading-relaxed">Lead routing, CRM integrations, and Google review collection.</p>
-            </div>
-          </div>
+          {description && (
+            <p className="mt-6 text-xl sm:text-2xl font-medium text-[#666666] max-w-2xl text-balance">
+              {description}
+            </p>
+          )}
         </div>
       </div>
     </section>
