@@ -139,6 +139,7 @@ export default function StatementBand({ className }: StatementBandProps) {
       const rect = sectionRef.current.getBoundingClientRect();
       const vh = window.innerHeight;
       const vw = window.innerWidth;
+      const scrollY = window.scrollY || window.pageYOffset;
 
       // Transition starts as section enters bottom of viewport (rect.top == vh)
       // and completes as it reaches the top third (rect.top == vh / 3)
@@ -152,8 +153,8 @@ export default function StatementBand({ className }: StatementBandProps) {
       }
       setRevealProgress(rProgress);
 
-      // Hero Let's Build button starting position
-      let heroPos = { x: vw * 0.5, y: vh * 0.25 };
+      // Hero Let's Build button starting position (hidden behind/within hero button at top of page)
+      let heroPos = { x: vw * 0.5, y: vh * 0.35 };
       const heroEl = document.getElementById("hero-lets-build-btn");
       if (heroEl) {
         const hRect = heroEl.getBoundingClientRect();
@@ -173,34 +174,34 @@ export default function StatementBand({ className }: StatementBandProps) {
         };
       }
 
-      // Calculate overall ball journey progress t from 0 (Hero button) to 1 (Pink full stop)
-      const sectionDocTop = window.scrollY + rect.top;
-      let ballProgress = 0;
+      // Calculate total scroll progress t for the ball's ricochet journey (0 at top of page to 1 at pink dot)
+      const sectionDocTop = scrollY + rect.top;
+      const distanceToStatement = Math.max(1, sectionDocTop - startY);
 
+      let ballProgress = 0;
       if (rect.top > startY) {
-        const scrollDistanceToSection = Math.max(1, sectionDocTop - startY);
-        const currentScroll = Math.max(0, window.scrollY);
-        const frac = Math.min(1, currentScroll / scrollDistanceToSection);
-        ballProgress = frac * 0.35;
+        const frac = Math.max(0, Math.min(1, scrollY / distanceToStatement));
+        ballProgress = frac * 0.38;
       } else {
-        ballProgress = 0.35 + rProgress * 0.65;
+        ballProgress = 0.38 + rProgress * 0.62;
       }
 
-      // Define free-drifting ricochet waypoints across viewport
+      // Ricochet waypoints bouncing freely across viewport
       const splinePoints = [
         heroPos,
-        { x: Math.min(vw - 30, Math.max(30, vw * 0.85)), y: vh * 0.72 },
-        { x: Math.max(30, Math.min(vw - 30, vw * 0.15)), y: vh * 0.28 },
-        { x: Math.min(vw - 30, Math.max(30, vw * 0.82)), y: vh * 0.58 },
+        { x: Math.min(vw - 20, Math.max(20, vw * 0.85)), y: vh * 0.22 },
+        { x: Math.max(20, Math.min(vw - 20, vw * 0.12)), y: vh * 0.72 },
+        { x: Math.min(vw - 20, Math.max(20, vw * 0.88)), y: vh * 0.42 },
+        { x: Math.max(20, Math.min(vw - 20, vw * 0.16)), y: vh * 0.78 },
         pinkDotPos,
       ];
 
       const pos = getSplinePoint(splinePoints, ballProgress);
       setBallPos(pos);
 
-      // Show ball while user is scrolling from top of page through section
-      const inViewRange = rect.top < vh + 300 && rect.bottom > -100;
-      setIsBallVisible(inViewRange);
+      // Show ball from top of page down until statement section completes
+      const isVisible = scrollY >= 0 && rect.bottom > -100;
+      setIsBallVisible(isVisible);
     };
 
     const onScrollOrResize = () => {
@@ -261,7 +262,7 @@ export default function StatementBand({ className }: StatementBandProps) {
       {ballPos && isBallVisible && (
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed z-10 rounded-full bg-[#FF0099] shadow-md w-4 h-4 sm:w-7 sm:h-7 transition-transform duration-75 ease-out"
+          className="pointer-events-none fixed z-[5] rounded-full bg-[#FF0099] shadow-md w-3.5 h-3.5 sm:w-6 sm:h-6 transition-transform duration-75 ease-out"
           style={{
             left: 0,
             top: 0,

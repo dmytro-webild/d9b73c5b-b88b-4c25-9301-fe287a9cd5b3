@@ -62,17 +62,17 @@ const HeroBoardFrame = ({
           <div
             data-reveal
             style={{ "--reveal-delay": "620ms" } as React.CSSProperties}
-            className="reveal-item mt-8 flex flex-wrap items-center justify-center gap-4"
+            className="reveal-item mt-8 flex flex-wrap items-center justify-center gap-4 relative z-10"
           >
             <a
               id="hero-lets-build-btn"
               href={primaryButton.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-pink-shimmer group inline-flex items-center gap-3 rounded-full bg-[#FF0099] px-8 py-4 text-base sm:text-lg font-bold text-white shadow-md transition-all duration-200 hover:bg-[#E00087] active:scale-95"
+              className="btn-pink-shimmer group relative z-10 inline-flex items-center gap-3 rounded-full bg-[#FF0099] px-8 py-4 text-base sm:text-lg font-bold text-white shadow-md transition-all duration-200 hover:bg-[#E00087] active:scale-95 overflow-hidden"
             >
-              <span>{primaryButton.text}</span>
-              <span className="text-xl font-bold transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
+              <span className="relative z-10">{primaryButton.text}</span>
+              <span className="relative z-10 text-xl font-bold transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
             </a>
             {secondaryButton && (
               <a
