@@ -11,10 +11,13 @@ const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type Work = {
   title: string;
+  badge?: string;
   tag?: string;
   date?: string;
   description?: string;
+  bullets?: string[];
   href?: string;
+  linkLabel?: string;
   imageSrc: string;
   imageAlt?: string;
 };
@@ -106,18 +109,35 @@ const GalleryTiltCards = ({ tag, title, description, items, linkLabel = "Read ca
                     />
                   </div>
                   <div className="flex flex-1 flex-col px-[clamp(0.75rem,1.4vw,1rem)] pb-[clamp(0.75rem,1.4vw,1rem)] pt-[clamp(1.25rem,2vw,1.5rem)]">
-                    {(work.tag || work.date) && (
-                      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                    {(work.badge || work.tag || work.date) && (
+                      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-1">
+                        {work.badge ? (
+                          <span className="inline-flex items-center rounded-full bg-[#EE3678]/10 text-[#EE3678] border border-[#EE3678]/20 px-3 py-1 text-[length:var(--text-small)] font-semibold">
+                            {work.badge}
+                          </span>
+                        ) : null}
                         {work.tag && <p className="min-w-0 rounded-full bg-background px-4 py-1 text-[length:var(--text-small)] leading-[1.5] [overflow-wrap:anywhere]">{work.tag}</p>}
                         {work.date && <p className="whitespace-nowrap text-[length:var(--text-small)] leading-[1.5] text-muted-foreground">{work.date}</p>}
                       </div>
                     )}
-                    <h3 className="mt-4 text-pretty text-[length:calc(var(--text-h3)*0.75)] leading-[1.4] tracking-[-0.02em] [overflow-wrap:anywhere]">
+                    <h3 className="mt-3 text-pretty text-[length:calc(var(--text-h3)*0.8)] leading-[1.35] tracking-[-0.02em] font-bold [overflow-wrap:anywhere]">
                       {work.title}
                     </h3>
-                    {work.description && <p className="mt-3 text-pretty text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">{work.description}</p>}
+                    {work.description && <p className="mt-2.5 text-pretty text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">{work.description}</p>}
+                    {work.bullets && work.bullets.length > 0 && (
+                      <ul className="mt-4 flex flex-col gap-2">
+                        {work.bullets.map((bullet, bIdx) => (
+                          <li key={bIdx} className="flex items-center gap-2 text-[length:var(--text-body)] text-foreground font-medium">
+                            <span className="size-1.5 shrink-0 rounded-full bg-[#EE3678]" />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                     {work.href && (
-                      <p className="mt-auto pr-[60px] pt-10 text-[length:var(--text-body)] leading-[1.5] text-muted-foreground transition-colors duration-500 group-hover:text-card-foreground">{linkLabel}</p>
+                      <p className="mt-auto pr-[60px] pt-8 text-[length:var(--text-body)] font-semibold text-[#EE3678] transition-colors duration-500 group-hover:text-foreground">
+                        {work.linkLabel || linkLabel}
+                      </p>
                     )}
                   </div>
                   {work.href && <MakroNotchArrow />}
