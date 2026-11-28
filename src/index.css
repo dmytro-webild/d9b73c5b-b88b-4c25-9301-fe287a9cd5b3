@@ -9,39 +9,39 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #2B211C;
-  --primary-cta-text: #FBF9F4;
-  --secondary-cta: #88623E;
-  --secondary-cta-text: #2B211C;
-  --background-accent: #88623E;
+  --primary-cta: #FF0099;
+  --primary-cta-text: #FFFFFF;
+  --secondary-cta: #FFFFFF;
+  --secondary-cta-text: #2E2E2E;
+  --background-accent: #FF0099;
 
-  --background: #FBF9F4;
-  --foreground: #2B211C;
-  --card: #FEFCF9;
-  --card-foreground: #2B211C;
-  --popover: #FEFCF9;
-  --popover-foreground: #2B211C;
-  --primary: var(--primary-cta);
-  --primary-foreground: var(--primary-cta-text);
-  --secondary: #ECE6DD;
-  --secondary-foreground: #2B211C;
-  --muted: #ECE6DD;
-  --muted-foreground: #6F5C52;
-  --accent: var(--background-accent);
-  --accent-foreground: #FBF9F4;
-  --deep: #ECE6DD;
-  --deep-foreground: #2B211C;
+  --background: #F7F7F9;
+  --foreground: #2E2E2E;
+  --card: #FFFFFF;
+  --card-foreground: #2E2E2E;
+  --popover: #FFFFFF;
+  --popover-foreground: #2E2E2E;
+  --primary: #FF0099;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F0F0F3;
+  --secondary-foreground: #2E2E2E;
+  --muted: #F0F0F3;
+  --muted-foreground: #666666;
+  --accent: #FF0099;
+  --accent-foreground: #FFFFFF;
+  --deep: #F7F7F9;
+  --deep-foreground: #2E2E2E;
   --destructive: #e5484d;
   --destructive-foreground: #ffffff;
-  --border: #D6C8BA;
-  --input: #D6C8BA;
-  --ring: #6D8C8F;
+  --border: #E5E5EA;
+  --input: #E5E5EA;
+  --ring: #FF0099;
 
   --font-heading: "Syne", "Inter Display", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Inter", "Inter Display", ui-sans-serif, system-ui, sans-serif;
-  --heading-weight: 400;
+  --heading-weight: 700;
   --heading-tracking: -0.04em;
-  --heading-leading: 1.2;
+  --heading-leading: 1.1;
   --text-display: clamp(2.75rem, 1.729rem + 4.19vw, 5.5rem);
   --text-h1: clamp(2.25rem, 1.786rem + 1.905vw, 3.5rem);
   --text-h2: clamp(1.625rem, 1.393rem + 0.952vw, 2.25rem);
@@ -57,14 +57,14 @@
   --max-w: 1280px;
   --container: min(100% - 2 * var(--gutter), var(--max-w));
   --panel-inset: clamp(0.5rem, 0.314rem + 0.762vw, 1rem);
-  --section-space: clamp(5rem, 4.071rem + 3.81vw, 7.5rem);
+  --section-space: clamp(4.5rem, 3.5rem + 3.5vw, 7rem);
   --gap: clamp(1rem, 0.814rem + 0.762vw, 1.5rem);
   --grid-columns: 12;
 
   --radius: 1.5rem;
   --radius-card: 1.5rem;
-  --radius-button: 1rem;
-  --radius-image: 1rem;
+  --radius-button: 9999px;
+  --radius-image: 1.5rem;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -73,7 +73,7 @@
   --dur-slow: 1s;
   --reveal-distance: 3rem;
 
-  --chip-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7'/%3E%3C/svg%3E");
+  --chip-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M17 7H7M17 7V17'/%3E%3C/svg%3E");
 
 }
 
@@ -335,12 +335,12 @@
 
   [data-tone="deep"] {
     --foreground: var(--deep-foreground);
-    --muted-foreground: #6F5C52;
+    --muted-foreground: #666666;
   }
 
   [data-tone="deep"] :is(.bg-card, .kit-card) {
     --foreground: var(--card-foreground);
-    --muted-foreground: #6F5C52;
+    --muted-foreground: #666666;
   }
 
   [data-tone="deep"] .btn-primary {

@@ -1,16 +1,11 @@
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
-import { List, Globe, Search, MessageSquare, Zap } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { Globe, Search, MessageSquare, Zap } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import MakroTitle from "@/components/kit/MakroTitle";
-import { MotionMedia } from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type Button = { text: string; href: string };
-
-type Kpi = { label: string; value: string; delta?: string; trend?: number[] };
 
 type HeroBoardFrameProps = {
   tag?: string;
@@ -18,58 +13,12 @@ type HeroBoardFrameProps = {
   description?: string;
   primaryButton?: Button;
   secondaryButton?: Button;
-  imageSrc?: string;
-  imageAlt?: string;
-  kpis?: Kpi[];
   introDelay?: number;
   ariaLabel?: string;
   className?: string;
 };
 
 const spring = { type: "spring", bounce: 0.2, duration: 1 } as const;
-const calm = { duration: 1.4, ease: [0.22, 1, 0.36, 1] } as const;
-const BOARD_AT = 0.8;
-
-const SLOTS = [
-  { place: "left-[-1.5%] top-[10%]", depth: -140 },
-  { place: "right-[-1.5%] top-[34%]", depth: -70 },
-  { place: "left-[14%] bottom-[-5%] hidden sm:block", depth: -200 },
-];
-
-const Spark = ({ points }: { points: number[] }) => {
-  const min = Math.min(...points);
-  const span = Math.max(...points) - min || 1;
-  const d = points.map((p, i) => `${i ? "L" : "M"}${((i / (points.length - 1)) * 100).toFixed(1)} ${(28 - ((p - min) / span) * 24).toFixed(1)}`).join(" ");
-  return (
-    <svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true" className="h-[1.75rem] w-full overflow-visible">
-      <path d={`${d} L100 30 L0 30 Z`} className="fill-accent/40" />
-      <path d={d} fill="none" strokeWidth={1.5} vectorEffect="non-scaling-stroke" className="stroke-foreground" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-};
-
-const KpiCard = ({ kpi, index, progress, delay }: { kpi: Kpi; index: number; progress: MotionValue<number>; delay: number }) => {
-  const reduce = useReducedMotion();
-  const slot = SLOTS[index];
-  const y = useTransform(progress, [0, 1], [0, reduce ? 0 : slot.depth]);
-  return (
-    <motion.div style={{ y }} className={cn("absolute z-10 w-[clamp(8.5rem,17vw,13.5rem)]", slot.place)}>
-      <motion.div
-        initial={reduce ? false : { opacity: 0, y: 32, scale: 0.94 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ ...spring, delay }}
-        className="flex flex-col gap-[clamp(0.375rem,0.8vw,0.625rem)] rounded-[var(--radius-image)] bg-card/85 p-[clamp(0.75rem,1.2vw,1.125rem)] text-card-foreground shadow-[0_1.5rem_3rem_-1.25rem_color-mix(in_srgb,var(--deep)_40%,transparent)] ring-1 ring-card/60 backdrop-blur-xl"
-      >
-        <p className="text-[length:var(--text-small)] leading-[1.3] text-muted-foreground [overflow-wrap:anywhere]">{kpi.label}</p>
-        <div className="flex flex-wrap items-center gap-x-[0.5rem] gap-y-[0.25rem]">
-          <p className="whitespace-nowrap font-[family-name:var(--font-heading)] text-[length:clamp(1.25rem,2.4vw,2rem)] leading-[1.1] tracking-[var(--heading-tracking)]">{kpi.value}</p>
-          {kpi.delta && <p className="shrink-0 rounded-full bg-accent px-[0.5rem] py-[0.0625rem] text-[length:0.75rem] leading-[1.5] text-accent-foreground">{kpi.delta}</p>}
-        </div>
-        {kpi.trend && kpi.trend.length > 1 && <Spark points={kpi.trend} />}
-      </motion.div>
-    </motion.div>
-  );
-};
 
 const HeroBoardFrame = ({
   tag,
@@ -77,137 +26,129 @@ const HeroBoardFrame = ({
   description,
   primaryButton,
   secondaryButton,
-  imageSrc,
-  imageAlt = "",
-  kpis = [],
   introDelay = 0,
   ariaLabel,
   className,
 }: HeroBoardFrameProps) => {
   const reduce = useReducedMotion();
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.6 });
-  const imageY = useTransform(progress, [0, 1], ["0%", reduce ? "0%" : "5%"]);
-
-  const appear = (y: number, delay: number) =>
-    reduce ? {} : { initial: { opacity: 0, y }, animate: { opacity: 1, y: 0 }, transition: { ...spring, delay: delay + introDelay } };
 
   return (
     <section
-      ref={sectionRef}
-      data-scene
       aria-label={ariaLabel ?? "Hero"}
-      className={cn("relative isolate overflow-hidden bg-background pb-[var(--section-space)] pt-[clamp(6.5rem,9vw,8.5rem)] text-foreground", className)}
+      className={cn(
+        "relative isolate overflow-hidden bg-[#F7F7F9] pb-16 pt-28 sm:pt-36 lg:pt-40 text-[#2E2E2E]",
+        className
+      )}
     >
-      <div className="relative mx-auto flex w-[var(--container)] flex-col items-center text-center">
-        <motion.div {...appear(24, 0)} className="mb-4 flex flex-col items-center justify-center leading-none">
-          <span className="font-[family-name:var(--font-heading)] font-black text-2xl sm:text-3xl tracking-tight text-foreground lowercase">cyans</span>
-          <span className="font-[family-name:var(--font-heading)] text-[0.7rem] sm:text-[0.75rem] tracking-[0.25em] text-muted-foreground uppercase font-bold -mt-0.5">agency</span>
-        </motion.div>
-
+      <div className="relative mx-auto flex w-[var(--container)] max-w-5xl flex-col items-center text-center">
         {tag && (
-          <motion.div {...appear(24, 0.1)} className="flex max-w-full items-center gap-[0.5rem] rounded-full bg-card px-[0.875rem] py-[0.375rem] text-card-foreground border border-border/60 shadow-xs">
-            <List aria-hidden="true" className="size-4 shrink-0 opacity-75" strokeWidth={1.5} />
-            <p className="truncate text-[length:var(--text-label)] leading-[1.5]">{tag}</p>
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ ...spring, delay: introDelay }}
+            className="mb-6 inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#2E2E2E] border border-neutral-200/80 shadow-xs"
+          >
+            <span className="size-2 rounded-full bg-[#FF0099]"></span>
+            <span>{tag}</span>
           </motion.div>
         )}
 
-        <MakroTitle
-          tag="h1"
-          text={title}
-          immediate
-          byLine
-          delay={introDelay + 0.12}
-          className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[12em] text-[length:var(--text-display)] leading-[1.25] tracking-[var(--heading-tracking)]"
-        />
+        <motion.h1
+          initial={reduce ? false : { opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ ...spring, delay: introDelay + 0.1 }}
+          className="font-[family-name:var(--font-heading)] text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight text-[#2E2E2E] leading-[1.02] max-w-4xl text-balance"
+        >
+          {title}
+        </motion.h1>
 
         {description && (
-          <motion.p {...appear(48, 0.45)} className="mt-[clamp(1rem,2vw,1.5rem)] max-w-[30rem] text-balance text-[length:var(--text-body-lg)] leading-[1.5] text-muted-foreground">
+          <motion.p
+            initial={reduce ? false : { opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ ...spring, delay: introDelay + 0.2 }}
+            className="mt-6 text-xl sm:text-2xl font-medium text-[#666666] max-w-2xl text-balance"
+          >
             {description}
           </motion.p>
         )}
 
-        {(primaryButton || secondaryButton) && (
-          <motion.div {...appear(48, 0.6)} className="mt-[clamp(1.75rem,3.4vw,3rem)] flex flex-wrap items-center justify-center gap-x-[1rem] gap-y-[1.25rem]">
-            {primaryButton && (
-              <a href={primaryButton.href} className="btn-primary btn-lg">
-                {primaryButton.text}
-              </a>
-            )}
+        {primaryButton && (
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ ...spring, delay: introDelay + 0.3 }}
+            className="mt-8 flex flex-wrap items-center justify-center gap-4"
+          >
+            <a
+              href={primaryButton.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 rounded-full bg-[#FF0099] px-8 py-4 text-base sm:text-lg font-bold text-white shadow-md transition-all duration-200 hover:bg-[#E00087] hover:shadow-xl active:scale-95"
+            >
+              <span>{primaryButton.text}</span>
+              <span className="text-xl font-bold">↗</span>
+            </a>
             {secondaryButton && (
-              <a href={secondaryButton.href} className="btn-secondary btn-lg bg-card">
-                {secondaryButton.text}
+              <a
+                href={secondaryButton.href}
+                className="inline-flex items-center gap-2 rounded-full bg-white border border-neutral-200/80 px-7 py-4 text-base font-semibold text-[#2E2E2E] shadow-xs transition-all duration-200 hover:border-neutral-300 hover:bg-neutral-50"
+              >
+                <span>{secondaryButton.text}</span>
               </a>
             )}
           </motion.div>
         )}
       </div>
 
-      <div className="relative mx-auto mt-[clamp(3rem,6vw,5.5rem)] w-[var(--container)]">
+      {/* Feature Pills / Cards Row */}
+      <div className="relative mx-auto mt-16 sm:mt-20 w-[var(--container)] max-w-6xl">
         <motion.div
-          data-hero-board
-          initial={reduce ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.01, delay: introDelay + BOARD_AT }}
-          className="rounded-[var(--radius-card)] bg-card border border-border/60 p-[clamp(1rem,2.5vw,2rem)] text-card-foreground shadow-sm"
+          initial={reduce ? false : { opacity: 0, y: 32 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ ...spring, delay: introDelay + 0.4 }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
         >
-          {imageSrc ? (
-            <motion.div
-              initial={reduce ? false : { opacity: 0, clipPath: "inset(6% 6% 6% 6% round 16px)" }}
-              animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0% round 16px)" }}
-              transition={{ ...calm, delay: introDelay + BOARD_AT }}
-              className="aspect-[4/3] overflow-hidden rounded-[var(--radius-image)] sm:aspect-[16/10] lg:aspect-[16/9]"
-            >
-              <MotionMedia
-                src={imageSrc}
-                alt={imageAlt}
-                loading="eager"
-                decoding="async"
-                fetchPriority="high"
-                style={{ y: imageY, scale: 1.12 }}
-                className="size-full object-cover"
-              />
-            </motion.div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 py-4">
-              <div className="flex flex-col items-start rounded-[var(--radius-image)] bg-background p-5 border border-border/40 text-left">
-                <div className="flex size-10 items-center justify-center rounded-xl bg-secondary text-foreground mb-4 border border-border/40">
-                  <Globe className="size-5 text-[#6D8C8F]" />
-                </div>
-                <h4 className="font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] font-bold mb-1.5 text-foreground">Bespoke Web Design</h4>
-                <p className="text-[length:var(--text-small)] text-muted-foreground leading-relaxed">Fast, mobile-first websites tailored to convert visitors into clients.</p>
+          <div className="flex flex-col justify-between rounded-3xl bg-white p-6 border border-neutral-200/70 shadow-xs hover:border-[#FF0099]/30 transition-colors">
+            <div>
+              <div className="flex size-10 items-center justify-center rounded-2xl bg-[#FF0099]/10 text-[#FF0099] mb-4">
+                <Globe className="size-5" />
               </div>
-
-              <div className="flex flex-col items-start rounded-[var(--radius-image)] bg-background p-5 border border-border/40 text-left">
-                <div className="flex size-10 items-center justify-center rounded-xl bg-secondary text-foreground mb-4 border border-border/40">
-                  <Search className="size-5 text-[#6D8C8F]" />
-                </div>
-                <h4 className="font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] font-bold mb-1.5 text-foreground">Google Map Pack</h4>
-                <p className="text-[length:var(--text-small)] text-muted-foreground leading-relaxed">Local SEO & Google Business Profile optimization to rank in top 3.</p>
-              </div>
-
-              <div className="flex flex-col items-start rounded-[var(--radius-image)] bg-background p-5 border border-border/40 text-left">
-                <div className="flex size-10 items-center justify-center rounded-xl bg-secondary text-foreground mb-4 border border-border/40">
-                  <MessageSquare className="size-5 text-[#6D8C8F]" />
-                </div>
-                <h4 className="font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] font-bold mb-1.5 text-foreground">Missed-Call Text-Back</h4>
-                <p className="text-[length:var(--text-small)] text-muted-foreground leading-relaxed">Instant automated SMS response sent in sub-5s whenever you're busy.</p>
-              </div>
-
-              <div className="flex flex-col items-start rounded-[var(--radius-image)] bg-background p-5 border border-border/40 text-left">
-                <div className="flex size-10 items-center justify-center rounded-xl bg-secondary text-foreground mb-4 border border-border/40">
-                  <Zap className="size-5 text-[#6D8C8F]" />
-                </div>
-                <h4 className="font-[family-name:var(--font-heading)] text-[length:var(--text-body-lg)] font-bold mb-1.5 text-foreground">Workflow Automations</h4>
-                <p className="text-[length:var(--text-small)] text-muted-foreground leading-relaxed">Automated review generation, lead routing, and CRM integrations.</p>
-              </div>
+              <h3 className="font-[family-name:var(--font-heading)] text-lg font-bold text-[#2E2E2E]">Website Design</h3>
+              <p className="mt-2 text-sm text-[#666666] leading-relaxed">High-converting bespoke websites built to turn visitors into enquiries.</p>
             </div>
-          )}
+          </div>
+
+          <div className="flex flex-col justify-between rounded-3xl bg-white p-6 border border-neutral-200/70 shadow-xs hover:border-[#FF0099]/30 transition-colors">
+            <div>
+              <div className="flex size-10 items-center justify-center rounded-2xl bg-[#FF0099]/10 text-[#FF0099] mb-4">
+                <Search className="size-5" />
+              </div>
+              <h3 className="font-[family-name:var(--font-heading)] text-lg font-bold text-[#2E2E2E]">Local SEO</h3>
+              <p className="mt-2 text-sm text-[#666666] leading-relaxed">Google Business Profile setup and top-3 local map rankings.</p>
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between rounded-3xl bg-white p-6 border border-neutral-200/70 shadow-xs hover:border-[#FF0099]/30 transition-colors">
+            <div>
+              <div className="flex size-10 items-center justify-center rounded-2xl bg-[#FF0099]/10 text-[#FF0099] mb-4">
+                <MessageSquare className="size-5" />
+              </div>
+              <h3 className="font-[family-name:var(--font-heading)] text-lg font-bold text-[#2E2E2E]">Missed-Call Text-Back</h3>
+              <p className="mt-2 text-sm text-[#666666] leading-relaxed">Instant automated SMS sent to callers whenever you can't pick up.</p>
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between rounded-3xl bg-white p-6 border border-neutral-200/70 shadow-xs hover:border-[#FF0099]/30 transition-colors">
+            <div>
+              <div className="flex size-10 items-center justify-center rounded-2xl bg-[#FF0099]/10 text-[#FF0099] mb-4">
+                <Zap className="size-5" />
+              </div>
+              <h3 className="font-[family-name:var(--font-heading)] text-lg font-bold text-[#2E2E2E]">Automations</h3>
+              <p className="mt-2 text-sm text-[#666666] leading-relaxed">Lead routing, CRM integrations, and Google review collection.</p>
+            </div>
+          </div>
         </motion.div>
-        {kpis.slice(0, 3).map((kpi, i) => (
-          <KpiCard key={`${i}-${kpi.label}`} kpi={kpi} index={i} progress={progress} delay={introDelay + BOARD_AT + 0.4 + i * 0.12} />
-        ))}
       </div>
     </section>
   );
