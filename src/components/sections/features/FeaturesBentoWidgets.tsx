@@ -24,6 +24,8 @@ type BentoItem = {
   valueLabel?: string;
   rows?: BentoRow[];
   tags?: string[];
+  bullets?: string[];
+  cta?: { text: string; href: string };
 };
 
 type FeaturesBentoWidgetsProps = {
@@ -32,6 +34,7 @@ type FeaturesBentoWidgetsProps = {
   title: string;
   description?: string;
   items: BentoItem[];
+  secondaryItems?: BentoItem[];
   backgroundImageSrc?: string;
   className?: string;
 };
@@ -39,8 +42,6 @@ type FeaturesBentoWidgetsProps = {
 const reveal = { type: "spring", bounce: 0.2, duration: 1 } as const;
 const small = { type: "spring", bounce: 0.2, duration: 0.4 } as const;
 
-const lgSpan = ["lg:row-span-3", "lg:row-span-2", "lg:row-span-2", "lg:row-span-3"];
-const xlSpan = ["xl:row-span-3", "xl:row-span-2", "xl:row-span-3", "xl:row-span-3", "xl:row-span-2", "xl:row-span-2"];
 const tilts = [-14, 6, -4, 10, -8, 3, 12, -10];
 
 const BentoArticle = ({ reduce, variants, className, children }: { reduce: boolean | null; variants: Variants; className: string; children: ReactNode }) => {
@@ -54,7 +55,7 @@ const BentoArticle = ({ reduce, variants, className, children }: { reduce: boole
   );
 };
 
-const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, backgroundImageSrc, className }: FeaturesBentoWidgetsProps) => {
+const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, secondaryItems, backgroundImageSrc, className }: FeaturesBentoWidgetsProps) => {
   const reduceMotion = useReducedMotion();
 
   if (items.length === 0) return null;
@@ -103,7 +104,7 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, backg
           </motion.p>
         )}
       </div>
-      <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-[var(--gap)] lg:auto-rows-[minmax(8.5rem,auto)] lg:grid-cols-2 xl:grid-cols-3">
+      <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-[var(--gap)] sm:grid-cols-2">
         {items.map((item, index) => {
           const photo = Boolean(item.imageSrc);
           const rows = (item.rows ?? []).slice(0, 4);
@@ -112,12 +113,10 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, backg
             <BentoArticle
               key={index}
               reduce={reduceMotion}
-              variants={{ hidden: { opacity: 0, y: 72 }, shown: { opacity: 1, y: 0, transition: { ...reveal, delay: (index % 3) * 0.1 } } }}
+              variants={{ hidden: { opacity: 0, y: 72 }, shown: { opacity: 1, y: 0, transition: { ...reveal, delay: (index % 2) * 0.1 } } }}
               className={cn(
-                "relative isolate flex min-h-[22rem] flex-col items-center overflow-hidden rounded-[var(--radius-card)] bg-deep/45 p-[clamp(24px,3vw,36px)] text-center ring-1 ring-inset backdrop-blur-xl lg:min-h-0",
-                photo ? "text-white ring-white/10" : "text-deep-foreground ring-deep-foreground/10",
-                lgSpan[index % 4],
-                xlSpan[index % 6],
+                "relative isolate flex min-h-[20rem] flex-col items-start overflow-hidden rounded-[var(--radius-card)] bg-deep/60 p-[clamp(24px,3vw,36px)] text-left ring-1 ring-inset ring-white/10 backdrop-blur-xl",
+                photo ? "text-white" : "text-white",
               )}
             >
               {item.imageSrc && (
@@ -127,27 +126,39 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, backg
                     alt={item.imageAlt ?? ""}
                     loading="lazy"
                     decoding="async"
-                    variants={{ hidden: { scale: 1.18 }, shown: { scale: 1, transition: { duration: 1.4, ease: [0.22, 1, 0.36, 1], delay: (index % 3) * 0.1 } } }}
+                    variants={{ hidden: { scale: 1.18 }, shown: { scale: 1, transition: { duration: 1.4, ease: [0.22, 1, 0.36, 1], delay: (index % 2) * 0.1 } } }}
                     className="absolute inset-0 -z-2 size-full object-cover"
                   />
-                  <div aria-hidden="true" className="absolute inset-0 -z-1 bg-linear-to-b from-black/70 via-black/25 to-black/10" />
+                  <div aria-hidden="true" className="absolute inset-0 -z-1 bg-linear-to-b from-black/70 via-black/40 to-black/80" />
                 </>
               )}
               {item.tag && (
-                <p
-                  className={cn(
-                    "mb-[16px] w-fit max-w-full rounded-full px-[12px] py-[4px] text-[length:var(--text-label)] leading-[1.5]",
-                    photo ? "bg-white/15 text-white backdrop-blur-md" : "bg-accent text-accent-foreground",
-                  )}
-                >
+                <p className="mb-[16px] w-fit max-w-full rounded-full bg-accent px-[12px] py-[4px] text-[length:var(--text-label)] leading-[1.5] text-accent-foreground font-semibold">
                   {item.tag}
                 </p>
               )}
-              <h3 className="max-w-[16ch] text-[length:var(--text-h3)] leading-[1.3] tracking-[-0.03em] text-balance [overflow-wrap:anywhere]">{item.title}</h3>
+              <h3 className="text-[length:var(--text-h3)] leading-[1.3] tracking-[-0.03em] font-[family-name:var(--font-heading)] font-bold text-white">{item.title}</h3>
               {item.description && (
-                <p className={cn("mt-[10px] max-w-[22rem] text-[length:var(--text-body)] leading-[1.5] text-balance", photo ? "text-white/85" : "text-deep-foreground/65")}>
+                <p className="mt-[10px] text-[length:var(--text-body)] leading-[1.5] text-white/80">
                   {item.description}
                 </p>
+              )}
+              {item.bullets && item.bullets.length > 0 && (
+                <ul className="mt-4 flex w-full flex-col gap-2 text-left">
+                  {item.bullets.map((bullet, bIdx) => (
+                    <li key={bIdx} className="flex items-start gap-2.5 text-[length:var(--text-body)] text-white/90">
+                      <span className="mt-1.5 flex size-2 shrink-0 rounded-full bg-[#EE3678]" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {item.cta && (
+                <div className="mt-auto pt-6">
+                  <a href={item.cta.href} className="inline-flex items-center gap-1.5 text-[length:var(--text-body)] font-semibold text-[#EE3678] hover:text-white transition-colors duration-200">
+                    {item.cta.text} &rarr;
+                  </a>
+                </div>
               )}
               {item.value ? (
                 <motion.div
@@ -200,6 +211,23 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, backg
           );
         })}
       </div>
+      {secondaryItems && secondaryItems.length > 0 && (
+        <div className="mx-auto mt-[var(--gap)] grid w-[var(--container)] grid-cols-1 gap-[var(--gap)] sm:grid-cols-2">
+          {secondaryItems.map((sItem, sIdx) => (
+            <BentoArticle
+              key={sIdx}
+              reduce={reduceMotion}
+              variants={{ hidden: { opacity: 0, y: 72 }, shown: { opacity: 1, y: 0, transition: { ...reveal, delay: sIdx * 0.1 } } }}
+              className="relative isolate flex flex-col items-start overflow-hidden rounded-[var(--radius-card)] bg-deep/60 p-[clamp(24px,3vw,36px)] text-left ring-1 ring-inset ring-white/10 backdrop-blur-xl"
+            >
+              <h3 className="text-[length:var(--text-h3)] leading-[1.3] tracking-[-0.03em] font-[family-name:var(--font-heading)] font-bold text-white">{sItem.title}</h3>
+              {sItem.description && (
+                <p className="mt-[10px] text-[length:var(--text-body)] leading-[1.5] text-white/80">{sItem.description}</p>
+              )}
+            </BentoArticle>
+          ))}
+        </div>
+      )}
       </div>
     </section>
   );
