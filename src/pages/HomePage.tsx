@@ -152,7 +152,7 @@ export default function HomePage() {
       {/* (6) CLOSING STATEMENT & CONTACT DETAILS */}
       <div id="contact" data-webild-section="ContactDarkFormCard" data-webild-section-id="ContactDarkFormCard-1" data-section="contact-dark-form-card">
         <ContactDarkFormCard
-          description="Book a free 1-on-1 consultation to discuss your business goals and website strategy."
+          description="Let's Build something that wins you work. Book a free 1-on-1 consultation and discuss your business goals and website strategy."
           cta={{
             text: "Let's Build",
             href: "https://calendly.com/josiabatoni/30min"
