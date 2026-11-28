@@ -87,7 +87,7 @@ const HeroBoardFrame = ({
       </div>
 
       {/* Feature Pills / Cards Row */}
-      <div className="relative mx-auto mt-16 sm:mt-20 w-[var(--container)] max-w-6xl">
+      <div className="hidden sm:block relative mx-auto mt-16 sm:mt-20 w-[var(--container)] max-w-6xl">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div
             data-reveal

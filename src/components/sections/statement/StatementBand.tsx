@@ -115,6 +115,7 @@ export default function StatementBand({ className }: StatementBandProps) {
   const [isInteractive, setIsInteractive] = useState(false);
   const [revealProgress, setRevealProgress] = useState(0);
   const [ballPos, setBallPos] = useState<{ x: number; y: number } | null>(null);
+  const [ballSize, setBallSize] = useState<number>(14);
   const [isBallVisible, setIsBallVisible] = useState(false);
 
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -141,10 +142,10 @@ export default function StatementBand({ className }: StatementBandProps) {
       const vw = window.innerWidth;
       const scrollY = window.scrollY || window.pageYOffset;
 
-      // Transition starts as section enters bottom of viewport (rect.top == vh)
-      // and completes as it reaches the top third (rect.top == vh / 3)
-      const startY = vh;
-      const endY = vh / 3;
+      // Transition starts as section top enters lower viewport (rect.top == vh * 0.9)
+      // and completes as it reaches upper section (rect.top == vh * 0.35)
+      const startY = vh * 0.9;
+      const endY = vh * 0.35;
 
       let rProgress = 0;
       if (rect.top <= startY) {
@@ -153,7 +154,7 @@ export default function StatementBand({ className }: StatementBandProps) {
       }
       setRevealProgress(rProgress);
 
-      // Hero Let's Build button starting position (hidden behind/within hero button at top of page)
+      // Hero Let's Build button starting position (center of hero button)
       let heroPos = { x: vw * 0.5, y: vh * 0.35 };
       const heroEl = document.getElementById("hero-lets-build-btn");
       if (heroEl) {
@@ -166,42 +167,50 @@ export default function StatementBand({ className }: StatementBandProps) {
 
       // Target pink dot position at end of statement
       let pinkDotPos = { x: vw * 0.5, y: vh * 0.4 };
+      let targetDotWidth = 10;
       if (pinkDotRef.current) {
         const dRect = pinkDotRef.current.getBoundingClientRect();
         pinkDotPos = {
           x: dRect.left + dRect.width / 2,
           y: dRect.top + dRect.height / 2,
         };
+        if (dRect.width > 0) {
+          targetDotWidth = dRect.width;
+        }
       }
 
-      // Calculate total scroll progress t for the ball's ricochet journey (0 at top of page to 1 at pink dot)
+      // Calculate ball scroll progress t (0 at top of page to 1 at statement reveal completion)
       const sectionDocTop = scrollY + rect.top;
-      const distanceToStatement = Math.max(1, sectionDocTop - startY);
+      const endScrollY = Math.max(1, sectionDocTop - vh * 0.35);
 
       let ballProgress = 0;
-      if (rect.top > startY) {
-        const frac = Math.max(0, Math.min(1, scrollY / distanceToStatement));
-        ballProgress = frac * 0.38;
-      } else {
-        ballProgress = 0.38 + rProgress * 0.62;
+      if (endScrollY > 0) {
+        ballProgress = Math.max(0, Math.min(1, scrollY / endScrollY));
       }
 
-      // Ricochet waypoints bouncing freely across viewport
+      // Viewport margin waypoints for empty space ricochet path
+      const isMobile = vw < 640;
+      const rightMarginX = isMobile ? vw - 24 : vw * 0.88;
+      const leftMarginX = isMobile ? 24 : vw * 0.12;
+
       const splinePoints = [
         heroPos,
-        { x: Math.min(vw - 20, Math.max(20, vw * 0.85)), y: vh * 0.22 },
-        { x: Math.max(20, Math.min(vw - 20, vw * 0.12)), y: vh * 0.72 },
-        { x: Math.min(vw - 20, Math.max(20, vw * 0.88)), y: vh * 0.42 },
-        { x: Math.max(20, Math.min(vw - 20, vw * 0.16)), y: vh * 0.78 },
+        { x: rightMarginX, y: vh * 0.3 },
+        { x: leftMarginX, y: vh * 0.65 },
+        { x: rightMarginX, y: vh * 0.45 },
         pinkDotPos,
       ];
 
       const pos = getSplinePoint(splinePoints, ballProgress);
       setBallPos(pos);
 
-      // Show ball from top of page down until statement section completes
-      const isVisible = scrollY >= 0 && rect.bottom > -100;
-      setIsBallVisible(isVisible);
+      // Interpolate ball size down to the target full stop dot size at baseline
+      const startBallSize = isMobile ? 12 : 20;
+      const currentBallSize = startBallSize + (targetDotWidth - startBallSize) * ballProgress;
+      setBallSize(currentBallSize);
+
+      // Visibility: ball is visible from top of page until section passes above viewport
+      setIsBallVisible(scrollY >= 0 && rect.bottom > -100);
     };
 
     const onScrollOrResize = () => {
@@ -262,10 +271,12 @@ export default function StatementBand({ className }: StatementBandProps) {
       {ballPos && isBallVisible && (
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed z-[5] rounded-full bg-[#FF0099] shadow-md w-3.5 h-3.5 sm:w-6 sm:h-6 transition-transform duration-75 ease-out"
+          className="pointer-events-none fixed z-[5] rounded-full bg-[#FF0099] shadow-md transition-transform duration-75 ease-out"
           style={{
             left: 0,
             top: 0,
+            width: `${ballSize}px`,
+            height: `${ballSize}px`,
             transform: `translate3d(${ballPos.x}px, ${ballPos.y}px, 0) translate(-50%, -50%)`,
           }}
         />
@@ -282,14 +293,27 @@ export default function StatementBand({ className }: StatementBandProps) {
                   c.charIndex,
                   parsedStatement.totalChars
                 );
+                if (c.isPinkDot) {
+                  return (
+                    <span
+                      key={c.charIndex}
+                      ref={pinkDotRef}
+                      className="inline-block rounded-full bg-[#FF0099] align-baseline ml-[0.06em] mb-[0.1em] pointer-events-none transition-opacity duration-75"
+                      style={{
+                        width: "0.22em",
+                        height: "0.22em",
+                        opacity: revealProgress >= 0.98 ? 1 : opacity * 0.5,
+                      }}
+                    />
+                  );
+                }
                 return (
                   <span
                     key={c.charIndex}
-                    ref={c.isPinkDot ? pinkDotRef : undefined}
                     className="inline-block transition-opacity duration-75"
                     style={{ opacity }}
                   >
-                    {c.isPinkDot ? <span className="text-[#FF0099]">.</span> : c.char}
+                    {c.char}
                   </span>
                 );
               })}
