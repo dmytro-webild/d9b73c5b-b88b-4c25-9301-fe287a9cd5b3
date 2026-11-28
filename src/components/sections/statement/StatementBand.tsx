@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Globe, Search, MessageSquare, Zap } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -9,18 +10,22 @@ const STATEMENT_PARAGRAPH =
 
 const SERVICES = [
   {
+    icon: Globe,
     title: "Website Design",
     description: "High-converting bespoke websites built to turn visitors into enquiries.",
   },
   {
+    icon: Search,
     title: "Local SEO",
     description: "Google Business Profile setup and local map pack optimisation.",
   },
   {
+    icon: MessageSquare,
     title: "Missed-Call Text-Back",
     description: "Instant automated SMS sent to callers whenever you can't pick up.",
   },
   {
+    icon: Zap,
     title: "Automations",
     description: "Lead routing, CRM integrations, and Google review collection.",
   },
@@ -73,7 +78,6 @@ type StatementBandProps = {
 
 export default function StatementBand({ className }: StatementBandProps) {
   const [isInteractive, setIsInteractive] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
 
   const [elemState, setElemState] = useState<{
     x: number;
@@ -89,14 +93,14 @@ export default function StatementBand({ className }: StatementBandProps) {
   }>({
     x: 0,
     y: 0,
-    width: 176,
+    width: 220,
     height: 52,
     textOpacity: 1,
     paraProgress: 0,
     titleProgress: 0,
     landProgress: 0,
     pointerEvents: "auto",
-    isVisible: false,
+    isVisible: true,
   });
 
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -109,15 +113,6 @@ export default function StatementBand({ className }: StatementBandProps) {
     if (!prefersReduced) {
       setIsInteractive(true);
     }
-  }, []);
-
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 640);
-    };
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
   useEffect(() => {
@@ -134,10 +129,12 @@ export default function StatementBand({ className }: StatementBandProps) {
 
       const secRect = sectionRef.current.getBoundingClientRect();
       const paraRect = paraRef.current.getBoundingClientRect();
+      const isMob = vw < 640;
 
+      // Target position of baseline pink dot next to "That's Cyan's"
       let dotX = vw * 0.5;
       let dotY = vh * 0.5;
-      let targetDotW = vw < 640 ? 16 : 22;
+      let targetDotW = isMob ? 16 : 22;
 
       if (pinkDotRef.current) {
         const dRect = pinkDotRef.current.getBoundingClientRect();
@@ -148,31 +145,21 @@ export default function StatementBand({ className }: StatementBandProps) {
         }
       }
 
-      let heroX = vw * 0.5;
-      let heroY = vh * 0.75;
-      let heroW = vw < 640 ? 150 : 176;
-      let heroH = 52;
+      // Timeline configuration
+      const fadeDistance = vh * 0.7; // phase 1: hero text shrink & fade
+      const morphDistance = vh * 0.35; // phase 2: pill morphs into circle
+      const floatDistance = vh * 0.75; // phase 3: circle floats through statement
+      const landDistance = vh * 0.35; // phase 4: dot lands on baseline
 
-      const heroEl = document.getElementById("hero-lets-build-btn");
-      if (heroEl) {
-        const hRect = heroEl.getBoundingClientRect();
-        if (hRect.width > 0 && hRect.height > 0) {
-          heroX = hRect.left + hRect.width / 2;
-          heroY = hRect.top + hRect.height / 2;
-          heroW = hRect.width;
-          heroH = hRect.height;
-        }
-      }
-
+      const initialPillWidth = isMob ? Math.min(vw - 32, 340) : 220;
+      const initialPillHeight = 52;
       const stickyX = vw * 0.5;
-      const stickyY = vh - 64;
+      const stickyY = vh - (isMob ? 24 : 36);
 
-      const sectionDocTop = scrollY + secRect.top;
-
-      let curX = heroX;
-      let curY = heroY;
-      let curW = heroW;
-      let curH = heroH;
+      let curX = stickyX;
+      let curY = stickyY;
+      let curW = initialPillWidth;
+      let curH = initialPillHeight;
       let textOpacity = 1;
       let paraProgress = 0;
       let titleProgress = 0;
@@ -180,57 +167,64 @@ export default function StatementBand({ className }: StatementBandProps) {
       let pointerEvents: "auto" | "none" = "auto";
       let isVisible = true;
 
-      if (secRect.top > vh * 0.85) {
-        const t = Math.min(1, Math.max(0, scrollY / Math.max(1, sectionDocTop - vh * 0.85)));
-        curX = heroX + (stickyX - heroX) * t;
-        curY = heroY + (stickyY - heroY) * t;
-        curW = heroW;
-        curH = heroH;
-        textOpacity = 1;
-        pointerEvents = t > 0.8 ? "none" : "auto";
-        paraProgress = 0;
-        titleProgress = 0;
-        landProgress = 0;
-      } else if (secRect.top > vh * 0.60) {
-        const morphT = Math.min(1, Math.max(0, (vh * 0.85 - secRect.top) / (vh * 0.85 - vh * 0.60)));
+      if (scrollY < fadeDistance) {
+        // Step 1: Hero fade phase - Pill sits sticky at bottom center
         curX = stickyX;
         curY = stickyY;
-        curW = heroW - (heroW - heroH) * morphT;
-        curH = heroH;
-        textOpacity = 1 - morphT;
-        pointerEvents = "none";
+        curW = initialPillWidth;
+        curH = initialPillHeight;
+        textOpacity = 1;
+        pointerEvents = "auto";
         paraProgress = 0;
         titleProgress = 0;
         landProgress = 0;
-      } else if (secRect.top > vh * 0.25) {
-        const floatT = Math.min(1, Math.max(0, (vh * 0.60 - secRect.top) / (vh * 0.60 - vh * 0.25)));
+      } else if (scrollY < fadeDistance + morphDistance) {
+        // Step 2: Morph phase - Pill shrinks width to circle, text fades
+        const morphT = (scrollY - fadeDistance) / morphDistance;
+        curX = stickyX;
+        curY = stickyY;
+        curW = initialPillWidth - (initialPillWidth - initialPillHeight) * morphT;
+        curH = initialPillHeight;
+        textOpacity = 1 - morphT;
+        pointerEvents = morphT > 0.5 ? "none" : "auto";
+        paraProgress = 0;
+        titleProgress = 0;
+        landProgress = 0;
+      } else if (scrollY < fadeDistance + morphDistance + floatDistance) {
+        // Step 3: Floating phase - Circle detaches & weaves through statement
+        const floatT = (scrollY - (fadeDistance + morphDistance)) / floatDistance;
         paraProgress = floatT;
         titleProgress = 0;
         landProgress = 0;
         textOpacity = 0;
-        curW = heroH;
-        curH = heroH;
         pointerEvents = "none";
+
+        const circleStartSize = initialPillHeight;
+        const curSize = circleStartSize - (circleStartSize - targetDotW) * floatT * 0.7;
+        curW = curSize;
+        curH = curSize;
 
         const pLeft = paraRect.left;
         const pWidth = paraRect.width;
         const pTop = paraRect.top;
         const pHeight = paraRect.height;
-        const isMob = vw < 640;
 
         const splinePoints = [
           { x: stickyX, y: stickyY },
-          { x: pLeft + pWidth * (isMob ? 0.85 : 0.78), y: pTop + pHeight * 0.20 },
-          { x: pLeft + pWidth * (isMob ? 0.15 : 0.22), y: pTop + pHeight * 0.50 },
-          { x: pLeft + pWidth * (isMob ? 0.82 : 0.75), y: pTop + pHeight * 0.78 },
-          { x: pLeft + pWidth * 0.45, y: pTop + pHeight + (isMob ? 16 : 28) },
+          { x: pLeft + pWidth * (isMob ? 0.88 : 0.80), y: pTop + pHeight * 0.18 },
+          { x: pLeft + pWidth * (isMob ? 0.12 : 0.20), y: pTop + pHeight * 0.50 },
+          { x: pLeft + pWidth * (isMob ? 0.85 : 0.78), y: pTop + pHeight * 0.82 },
+          { x: pLeft + pWidth * 0.50, y: pTop + pHeight + (isMob ? 20 : 32) },
         ];
 
         const pos = getSplinePoint(splinePoints, floatT);
         curX = pos.x;
         curY = pos.y;
       } else {
-        const landT = Math.min(1, Math.max(0, (vh * 0.25 - secRect.top) / (vh * 0.25 - vh * 0.10)));
+        // Step 4: Landing phase - Dot lands on baseline after "That's Cyan's"
+        const landStartScroll = fadeDistance + morphDistance + floatDistance;
+        const landT = Math.min(1, Math.max(0, (scrollY - landStartScroll) / landDistance));
+
         paraProgress = 1;
         titleProgress = landT;
         landProgress = landT;
@@ -241,19 +235,18 @@ export default function StatementBand({ className }: StatementBandProps) {
         const pWidth = paraRect.width;
         const pTop = paraRect.top;
         const pHeight = paraRect.height;
-        const isMob = vw < 640;
 
-        const startPt = { x: pLeft + pWidth * 0.45, y: pTop + pHeight + (isMob ? 16 : 28) };
+        const startPt = { x: pLeft + pWidth * 0.50, y: pTop + pHeight + (isMob ? 20 : 32) };
 
         curX = startPt.x + (dotX - startPt.x) * landT;
         curY = startPt.y + (dotY - startPt.y) * landT;
 
-        const size = heroH - (heroH - targetDotW) * landT;
-        curW = size;
-        curH = size;
+        const endSize = initialPillHeight - (initialPillHeight - targetDotW) * (0.7 + 0.3 * landT);
+        curW = endSize;
+        curH = endSize;
       }
 
-      if (secRect.bottom < -100) {
+      if (secRect.bottom < -150) {
         isVisible = false;
       }
 
@@ -306,23 +299,31 @@ export default function StatementBand({ className }: StatementBandProps) {
 
           <h2 className="font-[family-name:var(--font-heading)] text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight text-[#2E2E2E] leading-[1.02] inline-flex items-baseline justify-center">
             <span>That's Cyan's</span>
-            <span className="inline-block rounded-full bg-[#FF0099] align-baseline ml-[0.05em] mb-[0.08em] w-[0.2em] h-[0.2em]" />
+            <span className="inline-block rounded-full bg-[#EE3678] align-baseline ml-[0.05em] mb-[0.08em] w-[0.2em] h-[0.2em]" />
           </h2>
 
-          <div className="w-full max-w-4xl hidden md:grid md:grid-cols-2 gap-4 sm:gap-6 text-left">
-            {SERVICES.map((service, idx) => (
-              <div
-                key={idx}
-                className="flex flex-col gap-1 text-left bg-white p-4 sm:p-5 rounded-2xl border border-neutral-200/80 shadow-2xs"
-              >
-                <h3 className="font-[family-name:var(--font-heading)] text-base sm:text-lg font-bold text-[#2E2E2E]">
-                  {service.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-[#666666] leading-relaxed">
-                  {service.description}
-                </p>
-              </div>
-            ))}
+          <div className="w-full max-w-5xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 pt-6 sm:pt-8 text-left">
+            {SERVICES.map((service, idx) => {
+              const IconComp = service.icon;
+              return (
+                <div
+                  key={idx}
+                  className="flex flex-col justify-between rounded-3xl bg-white p-6 border border-neutral-200/70 shadow-xs hover:-translate-y-1 hover:shadow-xl hover:border-[#EE3678]/30 transition-all duration-300"
+                >
+                  <div>
+                    <div className="flex size-10 items-center justify-center rounded-2xl bg-[#EE3678]/10 text-[#EE3678] mb-4">
+                      <IconComp className="size-5" />
+                    </div>
+                    <h3 className="font-[family-name:var(--font-heading)] text-lg font-bold text-[#2E2E2E]">
+                      {service.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-[#666666] leading-relaxed">
+                      {service.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -341,7 +342,7 @@ export default function StatementBand({ className }: StatementBandProps) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Let's Build"
-          className="fixed z-40 flex items-center justify-center rounded-full bg-[#FF0099] text-white shadow-lg transition-colors duration-200 hover:bg-[#E00087] overflow-hidden"
+          className="fixed z-50 flex items-center justify-center rounded-full bg-[#EE3678] text-white shadow-lg transition-colors duration-200 hover:bg-[#d62b69] overflow-hidden"
           style={{
             left: 0,
             top: 0,
@@ -378,7 +379,7 @@ export default function StatementBand({ className }: StatementBandProps) {
 
         <h2
           ref={titleRef}
-          className="font-[family-name:var(--font-heading)] font-extrabold tracking-tight text-center leading-[1.02] text-5xl sm:text-7xl lg:text-8xl mt-2 sm:mt-4 inline-flex items-baseline justify-center flex-wrap"
+          className="font-[family-name:var(--font-heading)] font-extrabold tracking-tight text-center leading-[0.98] sm:leading-[0.95] text-5xl sm:text-7xl lg:text-8xl mt-2 sm:mt-4 inline-flex items-baseline justify-center flex-wrap"
         >
           <span
             style={{
@@ -393,29 +394,38 @@ export default function StatementBand({ className }: StatementBandProps) {
           </span>
           <span
             ref={pinkDotRef}
-            className="inline-block rounded-full bg-[#FF0099] align-baseline ml-[0.05em] mb-[0.08em] pointer-events-none transition-opacity duration-75"
+            className="inline-block rounded-full bg-[#EE3678] align-baseline ml-[0.05em] mb-[0.08em] pointer-events-none transition-opacity duration-75"
             style={{
-              width: isMobile ? "0.18em" : "0.2em",
-              height: isMobile ? "0.18em" : "0.2em",
+              width: "0.2em",
+              height: "0.2em",
               opacity: elemState.landProgress >= 0.98 ? 1 : 0,
             }}
           />
         </h2>
 
-        <div className="w-full max-w-4xl hidden md:grid md:grid-cols-2 gap-4 sm:gap-6 pt-6 sm:pt-8">
-          {SERVICES.map((service, idx) => (
-            <div
-              key={idx}
-              className="flex flex-col gap-1 text-left bg-white p-4 sm:p-5 rounded-2xl border border-neutral-200/80 shadow-2xs"
-            >
-              <h3 className="font-[family-name:var(--font-heading)] text-base sm:text-lg font-bold text-[#2E2E2E]">
-                {service.title}
-              </h3>
-              <p className="text-xs sm:text-sm text-[#666666] leading-relaxed">
-                {service.description}
-              </p>
-            </div>
-          ))}
+        {/* Single set of 4 service cards below the scroll statement */}
+        <div className="w-full max-w-5xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 pt-10 sm:pt-14 text-left">
+          {SERVICES.map((service, idx) => {
+            const IconComp = service.icon;
+            return (
+              <div
+                key={idx}
+                className="flex flex-col justify-between rounded-3xl bg-white p-6 border border-neutral-200/70 shadow-xs hover:-translate-y-1 hover:shadow-xl hover:border-[#EE3678]/30 transition-all duration-300"
+              >
+                <div>
+                  <div className="flex size-10 items-center justify-center rounded-2xl bg-[#EE3678]/10 text-[#EE3678] mb-4">
+                    <IconComp className="size-5" />
+                  </div>
+                  <h3 className="font-[family-name:var(--font-heading)] text-lg font-bold text-[#2E2E2E]">
+                    {service.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-[#666666] leading-relaxed">
+                    {service.description}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
