@@ -10,31 +10,31 @@
 /* webild:theme-ai */
 :root {
   --primary-cta: #ee3678;
-  --primary-cta-text: #171717;
-  --secondary-cta: #171717;
+  --primary-cta-text: #ffffff;
+  --secondary-cta: #18181b;
   --secondary-cta-text: #ffffff;
   --background-accent: #ee3678;
 
-  --background: #0a0a0a;
-  --foreground: #ffffff;
-  --card: #171717;
-  --card-foreground: var(--foreground);
-  --popover: var(--card);
-  --popover-foreground: var(--foreground);
+  --background: #ffffff;
+  --foreground: #09090b;
+  --card: #f7f7f7;
+  --card-foreground: #09090b;
+  --popover: #ffffff;
+  --popover-foreground: #09090b;
   --primary: var(--primary-cta);
   --primary-foreground: var(--primary-cta-text);
-  --secondary: var(--secondary-cta);
-  --secondary-foreground: var(--secondary-cta-text);
-  --muted: #050505;
-  --muted-foreground: #aaaaaa;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #09090b;
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
   --accent: var(--background-accent);
-  --accent-foreground: #161616;
-  --deep: #121212;
-  --deep-foreground: #a1a1a1;
+  --accent-foreground: #ffffff;
+  --deep: #f7f7f7;
+  --deep-foreground: #09090b;
   --destructive: #e5484d;
-  --destructive-foreground: #161616;
-  --border: #191919;
-  --input: #191919;
+  --destructive-foreground: #ffffff;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
   --ring: var(--primary-cta);
 
   --font-heading: "Syne", "Inter Display", ui-sans-serif, system-ui, sans-serif;
@@ -251,29 +251,31 @@
   }
 
   .btn-primary {
-    background: color-mix(in srgb, var(--primary) 88%, var(--primary-foreground));
+    background: var(--primary);
     color: var(--primary-foreground);
+    border: 1px solid var(--primary);
   }
 
   .btn-primary::before {
-    background: var(--accent);
+    background: #d62565;
   }
 
   .btn-primary::after {
-    background: var(--accent-foreground);
+    background: var(--primary-foreground);
   }
 
   .btn-primary:hover {
-    color: var(--primary);
+    color: var(--primary-foreground);
   }
 
   .btn-secondary {
-    background: var(--background);
-    color: color-mix(in srgb, var(--foreground) 75%, transparent);
+    background: var(--card);
+    color: var(--foreground);
+    border: 1px solid var(--border);
   }
 
   .btn-secondary::before {
-    background: var(--card);
+    background: var(--secondary);
   }
 
   .btn-secondary::after {
@@ -308,10 +310,11 @@
   .btn-secondary.btn-nav {
     background: var(--card);
     color: var(--card-foreground);
+    border: 1px solid var(--border);
   }
 
   .btn-secondary.btn-nav::before {
-    background: var(--background);
+    background: var(--secondary);
   }
 
   .btn-secondary.btn-nav::after {
@@ -324,12 +327,12 @@
 
   [data-tone="deep"] {
     --foreground: var(--deep-foreground);
-    --muted-foreground: #aaaaaa;
+    --muted-foreground: #52525b;
   }
 
   [data-tone="deep"] :is(.bg-card, .kit-card) {
     --foreground: var(--card-foreground);
-    --muted-foreground: #aaaaaa;
+    --muted-foreground: #52525b;
   }
 
   [data-tone="deep"] .btn-primary {
@@ -338,7 +341,7 @@
   }
 
   [data-tone="deep"] .btn-primary::before {
-    background: var(--deep-foreground);
+    background: #d62565;
   }
 
   [data-tone="deep"] .btn-primary::after {
@@ -346,7 +349,7 @@
   }
 
   [data-tone="deep"] .btn-primary:hover {
-    color: var(--deep);
+    color: var(--accent-foreground);
   }
 
   .btn-link {

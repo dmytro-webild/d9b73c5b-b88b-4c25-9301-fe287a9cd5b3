@@ -101,8 +101,13 @@ const HeroBoardFrame = ({
       className={cn("relative isolate overflow-hidden bg-background pb-[var(--section-space)] pt-[clamp(6.5rem,9vw,8.5rem)] text-foreground", className)}
     >
       <div className="relative mx-auto flex w-[var(--container)] flex-col items-center text-center">
+        <motion.div {...appear(24, 0)} className="mb-4 flex flex-col items-center justify-center leading-none">
+          <span className="font-[family-name:var(--font-heading)] font-black text-2xl sm:text-3xl tracking-tight text-foreground lowercase">cyans</span>
+          <span className="font-[family-name:var(--font-heading)] text-[0.7rem] sm:text-[0.75rem] tracking-[0.25em] text-muted-foreground uppercase font-bold -mt-0.5">agency</span>
+        </motion.div>
+
         {tag && (
-          <motion.div {...appear(24, 0)} className="flex max-w-full items-center gap-[0.5rem] rounded-full bg-card px-[0.875rem] py-[0.375rem] text-card-foreground">
+          <motion.div {...appear(24, 0.1)} className="flex max-w-full items-center gap-[0.5rem] rounded-full bg-card px-[0.875rem] py-[0.375rem] text-card-foreground border border-border/60 shadow-xs">
             <List aria-hidden="true" className="size-4 shrink-0 opacity-75" strokeWidth={1.5} />
             <p className="truncate text-[length:var(--text-label)] leading-[1.5]">{tag}</p>
           </motion.div>

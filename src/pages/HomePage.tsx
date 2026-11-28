@@ -41,7 +41,6 @@ export default function HomePage() {
           tag="Services"
           title="Web Design, Map Rankings & Automations"
           description="Tailored web design, local SEO, and lead automation solutions for Melbourne tradies and local businesses."
-          backgroundImageSrc="https://img.b2bpic.net/free-photo/high-angle-desk-concept-with-copy-space_23-2148459647.jpg"
           items={[
             {
               title: "Websites",
@@ -194,7 +193,7 @@ export default function HomePage() {
 
       <div id="about" data-webild-section="About" data-section="about" className="relative py-[var(--section-space)] text-foreground bg-background">
         <div className="mx-auto w-[var(--container)]">
-          <div className="rounded-[var(--radius-card)] bg-card border border-border/40 p-[clamp(2rem,5vw,4rem)] text-card-foreground shadow-2xl relative isolate overflow-hidden">
+          <div className="rounded-[var(--radius-card)] bg-card border border-border/60 p-[clamp(2rem,5vw,4rem)] text-card-foreground shadow-sm relative isolate overflow-hidden">
             <div className="flex flex-col items-center text-center max-w-[42rem] mx-auto">
               <span className="rounded-full bg-secondary px-4 py-1 text-[length:var(--text-label)] text-secondary-foreground mb-6">
                 About
