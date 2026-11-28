@@ -19,7 +19,7 @@ export default function HomePage() {
           className="bg-transparent"
           tag="Melbourne · Web Design & Hosting"
           title="SEO websites that rank higher and get you more leads"
-          description="I build custom websites for Melbourne and Australian businesses that help you show up on Google and turn visitors into clients."
+          description="We build custom websites for Melbourne and Australian businesses that help you show up on Google and turn visitors into clients."
           primaryButton={{
             text: "Book a free consultation",
             href: "https://calendly.com/josiabatoni/30min"
@@ -98,11 +98,11 @@ export default function HomePage() {
           secondaryItems={[
             {
               title: "Business Automation",
-              description: "Streamline operations with custom workflows, from lead capture to automatic CRM entry."
+              description: "Streamline operations with custom workflows; we build systems that save you hours from lead capture to automatic CRM entry."
             },
             {
               title: "Missed Call Text Back & Chatbots",
-              description: "Implement automated text-back systems to engage callers instantly 24/7 when busy."
+              description: "We implement automated text-back systems to engage callers instantly 24/7 when busy."
             }
           ]}
         />
@@ -117,7 +117,7 @@ export default function HomePage() {
           items={[
             {
               title: "1. Discovery Call",
-              description: "I learn your business goals, target audience, and Melbourne local market competition.",
+              description: "We learn your business goals, target audience, and Melbourne local market competition.",
               imageSrc: "https://img.b2bpic.net/free-photo/young-women-browsing-tablet_23-2148407583.jpg",
               imageAlt: "Young women browsing on a tablet"
             },
@@ -151,7 +151,7 @@ export default function HomePage() {
         <GalleryTiltCards
           tag="Work"
           title="Recent Work & Portfolio"
-          description="Selected web design and automation projects built for Melbourne and Australian businesses."
+          description="Selected web design and automation projects built for Melbourne and Australian businesses. This website is a direct example of our work."
           linkLabel="Explore project"
           ariaLabel="Recent work and portfolio showcase"
           items={[
@@ -199,11 +199,14 @@ export default function HomePage() {
                 About
               </span>
               <h2 className="text-[length:var(--text-h1)] font-[family-name:var(--font-heading)] leading-[1.2] tracking-tight mb-6 text-balance">
-                Melbourne Web Designer & Automation Specialist
+                Melbourne Web Design & Automation Agency
               </h2>
               <p className="text-[length:var(--text-body-lg)] leading-[1.6] text-muted-foreground text-balance">
-                I build custom websites and automated systems for Melbourne and Australian businesses to help them get found on Google, capture more leads, and save time.
+                We build custom websites and automated systems for Melbourne and Australian businesses to help them get found on Google, capture more leads, and save time.
               </p>
+              <div className="mt-4 text-[length:var(--text-small)] font-medium text-foreground/80">
+                Josia Batoni · Founder · Melbourne, Australia
+              </div>
               <div className="mt-8 flex flex-wrap justify-center gap-4">
                 <a href="https://calendly.com/josiabatoni/30min" className="btn-primary">
                   Book a free consultation
@@ -228,7 +231,7 @@ export default function HomePage() {
             },
             {
               title: "What is included in hosting?",
-              description: "I provide high-performance, managed Australian hosting to keep your website fast, secure, and online."
+              description: "We provide high-performance, managed Australian hosting to keep your website fast, secure, and online."
             },
             {
               title: "Can I update the content myself?",
@@ -236,13 +239,13 @@ export default function HomePage() {
             },
             {
               title: "Do you offer ongoing local SEO?",
-              description: "Yes, I offer local SEO packages and Google Business Profile optimization to keep your business ranking high."
+              description: "Yes, we offer local SEO packages and Google Business Profile optimization to keep your business ranking high."
             }
           ]}
           help={{
             label: "Direct Support",
             title: "Have a project question?",
-            description: "Speak directly with me about your Melbourne website or automation goals.",
+            description: "Speak directly with our team about your Melbourne website or automation goals.",
             cta: {
               text: "Book a consultation",
               href: "https://calendly.com/josiabatoni/30min"
@@ -267,10 +270,10 @@ export default function HomePage() {
             name: "Your Name",
             email: "hello@cyansagency.com",
             company: "Melbourne Business Name",
-            message: "Tell me about your website or automation project."
+            message: "Tell us about your website or automation project."
           }}
           submitText="Book Strategy Call"
-          successText="Thank you! I will contact you within 24 hours."
+          successText="Thank you! We will contact you within 24 hours."
           imageSrc="https://img.b2bpic.net/free-photo/job-occupation-overwork-close-up-tired-young-good-looking-engineer-girl-with-dark-hair-striped-clothes-lying-hands-office-suffering-from-headache-after-long-work-day_176420-8545.jpg"
           imageAlt="Tired engineer girl lying on hands in office after long work day"
         />
