@@ -14,11 +14,10 @@ export default function HomePage() {
       {/* (1) HERO */}
       <div id="home" data-webild-section="HeroBoardFrame" data-webild-section-id="HeroBoardFrame-1" data-section="home">
         <HeroBoardFrame
-          tag="Melbourne · Web Design & Automations"
           title="We build websites. We build businesses."
-          description="For Melbourne businesses that want more."
+          description="Melbourne-based, working with businesses across Australia."
           primaryButton={{
-            text: "Book a free consultation",
+            text: "Let's Build",
             href: "https://calendly.com/josiabatoni/30min"
           }}
           introDelay={0}
@@ -33,7 +32,6 @@ export default function HomePage() {
       {/* (3) THE WORK / SERVICES GRID */}
       <div id="services" data-webild-section="FeaturesBentoWidgets" data-webild-section-id="FeaturesBentoWidgets-1" data-section="services">
         <FeaturesBentoWidgets
-          tag="Services"
           title="The work."
           description="Everything your business needs to show up, win trust, and convert leads online."
           items={[
@@ -89,7 +87,7 @@ export default function HomePage() {
             }
           ]}
           cta={{
-            text: "Book a free consultation",
+            text: "Let's Build",
             href: "https://calendly.com/josiabatoni/30min"
           }}
         />
@@ -98,7 +96,6 @@ export default function HomePage() {
       {/* (4) NUMBERED SERVICE / PROCESS LIST */}
       <div id="process" data-webild-section="FeaturesStepWashCards" data-webild-section-id="FeaturesStepWashCards-1" data-section="process">
         <FeaturesStepWashCards
-          tag="How We Work"
           title="Our 4-step process"
           description="A clear, transparent process built for speed, quality, and measurable business results."
           items={[
@@ -120,7 +117,7 @@ export default function HomePage() {
             }
           ]}
           cta={{
-            text: "Book a free consultation",
+            text: "Let's Build",
             href: "https://calendly.com/josiabatoni/30min"
           }}
         />
@@ -129,7 +126,6 @@ export default function HomePage() {
       {/* (5) FAQ */}
       <div id="faq" data-webild-section="FaqTrayAccordion" data-webild-section-id="FaqTrayAccordion-1" data-section="faq">
         <FaqTrayAccordion
-          tag="FAQ"
           title="Good questions, clearly answered."
           items={[
             {
@@ -158,7 +154,7 @@ export default function HomePage() {
           title="That's Cyan's."
           description="Book a free 1-on-1 consultation to discuss your business goals and website strategy."
           cta={{
-            text: "Book a free consultation",
+            text: "Let's Build",
             href: "https://calendly.com/josiabatoni/30min"
           }}
           contactInfo={{
