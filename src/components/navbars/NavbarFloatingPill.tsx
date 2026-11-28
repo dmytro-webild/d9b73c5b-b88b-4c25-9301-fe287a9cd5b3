@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
+import Media from "@/components/kit/Media";
 
 type NavItem = { name: string; href: string };
 
@@ -19,7 +20,15 @@ interface NavbarFloatingPillProps {
 const spring = { type: "spring", bounce: 0.2, duration: 1 } as const;
 const variantSpring = { type: "spring", bounce: 0, duration: 0.8 } as const;
 
-const NavbarFloatingPill = ({ brand, navItems, cta, menuText = "Menu", closeText = "Close", introDelay = 0 }: NavbarFloatingPillProps) => {
+const NavbarFloatingPill = ({
+  brand,
+  logoSrc = "https://storage.googleapis.com/webild/users/user_3FwL5pfkeyOX14T98rYzVwLBGK9/uploaded-1795842963244-8hqpryel.png",
+  navItems,
+  cta,
+  menuText = "Menu",
+  closeText = "Close",
+  introDelay = 0
+}: NavbarFloatingPillProps) => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const reduce = useReducedMotion();
@@ -58,13 +67,18 @@ const NavbarFloatingPill = ({ brand, navItems, cta, menuText = "Menu", closeText
         className={`relative mx-auto w-[var(--container)] max-w-5xl rounded-full border border-neutral-200/80 bg-white transition-all duration-300 ${solid ? "bg-white/95 backdrop-blur-md shadow-xl shadow-black/10" : "bg-white/90 backdrop-blur-md shadow-xs"}`}
       >
         <div className="flex h-[3.75rem] items-center justify-between gap-[var(--gap)] pl-6 pr-2 lg:pl-8 lg:pr-3">
-          <a href="#" aria-label={brand} className="flex items-center gap-1.5 text-foreground hover:opacity-90 transition-opacity">
-            <span className="font-[family-name:var(--font-heading)] font-extrabold text-xl tracking-tight text-[#2E2E2E]">
-              cyans<span className="text-[#FF0099]">.</span>
-            </span>
-            <span className="font-[family-name:var(--font-heading)] text-[0.7rem] tracking-[0.2em] text-[#666666] uppercase font-bold self-end mb-1">
-              agency
-            </span>
+          <a href="#" aria-label={brand} className="flex items-center text-foreground hover:opacity-90 transition-opacity">
+            {logoSrc ? (
+              <Media
+                src={logoSrc}
+                alt={brand}
+                className="h-[24px] md:h-[28px] w-auto object-contain"
+              />
+            ) : (
+              <span className="font-[family-name:var(--font-heading)] font-extrabold text-xl tracking-tight text-[#2E2E2E]">
+                cyans<span className="text-[#FF0099]">.</span>
+              </span>
+            )}
           </a>
 
           <div className="hidden min-w-0 items-center gap-8 lg:flex">
