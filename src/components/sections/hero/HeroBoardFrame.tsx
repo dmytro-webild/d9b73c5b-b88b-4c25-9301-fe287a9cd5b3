@@ -125,7 +125,7 @@ const HeroBoardFrame = ({
                 <Search className="size-5" />
               </div>
               <h3 className="font-[family-name:var(--font-heading)] text-lg font-bold text-[#2E2E2E]">Local SEO</h3>
-              <p className="mt-2 text-sm text-[#666666] leading-relaxed">Google Business Profile setup and top-3 local map rankings.</p>
+              <p className="mt-2 text-sm text-[#666666] leading-relaxed">Google Business Profile setup and local map pack optimisation.</p>
             </div>
           </div>
 

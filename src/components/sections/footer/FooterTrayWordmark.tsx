@@ -35,7 +35,12 @@ const FooterTrayWordmark = ({ brand, wordmark, columns = [], copyright, topText 
     if (!box || !text) return;
     const fit = () => {
       const width = text.scrollWidth;
-      if (width > 0) setScale(box.clientWidth / width);
+      const boxWidth = box.clientWidth;
+      if (width > 0 && boxWidth > 0) {
+        const padding = boxWidth > 640 ? 120 : 72;
+        const availableWidth = Math.max(100, boxWidth - padding);
+        setScale(availableWidth / width);
+      }
     };
     fit();
     document.fonts?.ready.then(fit);
@@ -53,12 +58,12 @@ const FooterTrayWordmark = ({ brand, wordmark, columns = [], copyright, topText 
     <footer aria-label={ariaLabel ?? `${brand} footer`} className={cn("relative bg-[#F7F7F9] pt-8 text-[#2E2E2E]", className)}>
       <div className="relative isolate mx-auto w-[var(--container)] max-w-6xl mb-8 overflow-hidden rounded-3xl bg-white border border-neutral-200/80 pt-10 sm:pt-16 pb-6 text-[#2E2E2E] shadow-xs">
         <div className="mx-auto grid w-full px-8 sm:px-12 grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          <motion.a {...rise(0)} href="#" aria-label={brand} className="flex w-fit min-w-0 items-start gap-1">
-            <span className="font-[family-name:var(--font-heading)] font-extrabold text-2xl tracking-tight text-[#2E2E2E]">
+          <motion.a {...rise(0)} href="#" aria-label={brand} className="flex w-fit min-w-0 flex-col items-start leading-none">
+            <span className="font-[family-name:var(--font-heading)] font-extrabold text-2xl sm:text-3xl tracking-tight text-[#2E2E2E]">
               cyans<span className="text-[#FF0099]">.</span>
             </span>
-            <span className="font-[family-name:var(--font-heading)] text-xs tracking-[0.2em] text-[#666666] uppercase font-bold self-end mb-1">
-              agency
+            <span className="font-[family-name:var(--font-heading)] text-xs tracking-[0.25em] text-[#666666] uppercase font-bold mt-1">
+              AGENCY
             </span>
           </motion.a>
 
@@ -72,6 +77,8 @@ const FooterTrayWordmark = ({ brand, wordmark, columns = [], copyright, topText 
                       <a
                         key={`${j}-${link.text}`}
                         href={link.href}
+                        target={link.href.startsWith("http") ? "_blank" : undefined}
+                        rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
                         className="w-fit text-sm font-medium text-[#2E2E2E] transition-colors hover:text-[#FF0099]"
                       >
                         {link.text}
@@ -96,17 +103,17 @@ const FooterTrayWordmark = ({ brand, wordmark, columns = [], copyright, topText 
           </a>
         </div>
 
-        <div ref={boxRef} aria-hidden="true" className="relative mx-auto mt-8 w-full px-8 sm:px-12 min-w-0">
-          <p ref={measureRef} className="invisible absolute left-0 top-0 w-max whitespace-pre font-[family-name:var(--font-heading)] text-[length:var(--text-display)] font-black leading-none tracking-[-0.07em]">
+        <div ref={boxRef} aria-hidden="true" className="relative mx-auto mt-8 w-full px-8 sm:px-12 min-w-0 pb-4 overflow-visible">
+          <p ref={measureRef} className="invisible absolute left-8 top-0 w-max whitespace-pre font-[family-name:var(--font-heading)] text-[length:var(--text-display)] font-black leading-normal tracking-[-0.05em]">
             {mark}
           </p>
-          <div style={{ fontSize: `calc(var(--text-display) * ${scale})` }} className="h-[0.78em] overflow-hidden">
+          <div style={{ fontSize: `calc(var(--text-display) * ${scale})` }} className="flex items-center justify-center py-2 overflow-visible min-h-[1.15em]">
             <motion.p
               initial={reduce ? false : { y: "0.3em" }}
               whileInView={{ y: "0em" }}
               viewport={{ once: true, amount: 0.2 }}
               transition={spring}
-              className="whitespace-pre bg-linear-to-b from-[#2E2E2E] to-[#2E2E2E]/20 bg-clip-text font-[family-name:var(--font-heading)] font-extrabold leading-none tracking-[-0.07em] text-transparent"
+              className="whitespace-pre bg-linear-to-b from-[#2E2E2E] to-[#2E2E2E]/20 bg-clip-text font-[family-name:var(--font-heading)] font-extrabold leading-normal tracking-[-0.05em] text-transparent py-1"
             >
               {mark}
             </motion.p>
