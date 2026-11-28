@@ -28,7 +28,7 @@ export default function HomePage() {
             text: "Explore services",
             href: "#services"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/top-view-laptop-table-glowing-screen-dark_169016-53642.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/top-view-laptop-table-glowing-screen-dark_169016-53642.jpg?_wi=1"
           imageAlt="laptop on desk in dark room"
           introDelay={1.2}
           kpis={[]}
@@ -161,7 +161,7 @@ export default function HomePage() {
               tag: "Web Design",
               description: "Custom, mobile-first website designed for a Melbourne plumbing & trade business to convert local search traffic into direct calls.",
               href: "#contact-dark-form-card",
-              imageSrc: "https://img.b2bpic.net/free-photo/top-view-laptop-table-glowing-screen-dark_169016-53642.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/top-view-laptop-table-glowing-screen-dark_169016-53642.jpg?_wi=2",
               imageAlt: "Top view laptop table glowing screen dark"
             },
             {
@@ -248,7 +248,7 @@ export default function HomePage() {
               text: "Book a consultation",
               href: "https://calendly.com/josiabatoni/30min"
             },
-            imageSrc: "https://img.b2bpic.net/free-photo/top-view-laptop-table-glowing-screen-dark_169016-53642.jpg",
+            imageSrc: "https://img.b2bpic.net/free-photo/top-view-laptop-table-glowing-screen-dark_169016-53642.jpg?_wi=3",
             imageAlt: "Melbourne web design consultation"
           }}
         />
