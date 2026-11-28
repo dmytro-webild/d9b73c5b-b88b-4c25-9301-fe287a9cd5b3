@@ -223,40 +223,26 @@ export default function HomePage() {
               description: "Missed-call text-back automatically sends an instant, personalized text message to any customer who calls your business phone when you can't answer."
             }
           ]}
-          help={{
-            label: "Direct Support",
-            title: "Have a project question?",
-            description: "Speak directly with our team about your Melbourne website or automation goals.",
-            cta: {
-              text: "Book a consultation",
-              href: "https://calendly.com/josiabatoni/30min"
-            },
-            imageSrc: "https://img.b2bpic.net/free-photo/top-view-laptop-table-glowing-screen-dark_169016-53642.jpg?_wi=3",
-            imageAlt: "Melbourne web design consultation"
-          }}
         />
       </div>
 
       <div id="contact-dark-form-card" data-webild-section="ContactDarkFormCard" data-webild-section-id="ContactDarkFormCard-1" data-section="contact-dark-form-card">
         <ContactDarkFormCard
-          title="Ready to grow your Melbourne business?"
-          formTitle="Send a message"
-          fields={{
-            name: "Full Name",
-            email: "Email Address",
-            company: "Business Name",
-            message: "Project Details"
+          title="Let's chat about your website"
+          description="Book a free 1-on-1 consultation to discuss your business goals and website strategy."
+          cta={{
+            text: "Book a free consultation",
+            href: "https://calendly.com/josiabatoni/30min"
           }}
-          placeholders={{
-            name: "Your Name",
-            email: "hello@cyansagency.com",
-            company: "Melbourne Business Name",
-            message: "Tell us about your website or automation project."
+          contactInfo={{
+            agency: "Cyan's Agency",
+            email: "hello@cyansagency.com.au",
+            phone: "0410 904 201",
+            location: "Melbourne, VIC, Australia",
+            address: "Templestowe Lower, VIC 3107"
           }}
-          submitText="Book Strategy Call"
-          successText="Thank you! We will contact you within 24 hours."
           imageSrc="https://img.b2bpic.net/free-photo/job-occupation-overwork-close-up-tired-young-good-looking-engineer-girl-with-dark-hair-striped-clothes-lying-hands-office-suffering-from-headache-after-long-work-day_176420-8545.jpg"
-          imageAlt="Tired engineer girl lying on hands in office after long work day"
+          imageAlt="Cyan's Agency consultation"
         />
       </div>
     </>

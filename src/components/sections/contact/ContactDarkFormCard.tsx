@@ -1,31 +1,38 @@
-import { useId, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { useRef } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { Building2, Mail, MapPin, Phone } from "lucide-react";
 import { useImageReady, usePreloadImages } from "@/components/kit/kitMotion";
 import MakroTitle from "@/components/kit/MakroTitle";
 import { MotionMedia } from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type ContactData = { name: string; email: string; company: string; message: string };
+type ContactInfo = {
+  agency?: string;
+  email?: string;
+  phone?: string;
+  location?: string;
+  address?: string;
+};
 
 type ContactDarkFormCardProps = {
   title: string;
+  description?: string;
+  cta?: { text: string; href: string };
+  contactInfo?: ContactInfo;
   formTitle?: string;
   fields?: Partial<{ name: string; email: string; company: string; message: string }>;
   placeholders?: Partial<{ name: string; email: string; company: string; message: string }>;
   submitText?: string;
   successText?: string;
-  onSubmit?: (data: ContactData) => void;
+  onSubmit?: (data: { name: string; email: string; company: string; message: string }) => void;
   imageSrc?: string;
   imageAlt?: string;
   ariaLabel?: string;
   className?: string;
 };
-
-const defaults = { name: "Name", email: "Email", company: "Company", message: "How can we help?" };
-const hints = { name: "Your name", email: "you@email.com", company: "Your company", message: "Tell us a little about what you need." };
 
 const spring = (delay = 0) => ({ type: "spring" as const, bounce: 0.2, duration: 1, delay });
 
@@ -58,47 +65,25 @@ const ImagePanel = ({ src, alt, reduce }: { src: string; alt: string; reduce: bo
 
 const ContactDarkFormCard = ({
   title,
-  formTitle,
-  fields,
-  placeholders,
-  submitText = "Send message",
-  successText = "Thank you, we will be in touch soon.",
-  onSubmit,
+  description,
+  cta,
+  contactInfo,
   imageSrc,
   imageAlt = "",
   ariaLabel,
   className,
 }: ContactDarkFormCardProps) => {
-  const uid = useId();
   const reduce = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   usePreloadImages(sectionRef);
-  const [sent, setSent] = useState(false);
-  const labels = { ...defaults, ...fields };
-  const holders = { ...hints, ...placeholders };
-
-  const onSend = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    onSubmit?.({
-      name: String(data.get("name") ?? ""),
-      email: String(data.get("email") ?? ""),
-      company: String(data.get("company") ?? ""),
-      message: String(data.get("message") ?? ""),
-    });
-    setSent(true);
-  };
 
   return (
     <section ref={sectionRef} aria-label={ariaLabel ?? title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
-      <div className={cn("mx-auto grid w-[var(--container)] grid-cols-1 gap-x-[var(--gap)] gap-y-[clamp(2rem,4vw,3rem)] lg:grid-cols-2", !imageSrc && "lg:gap-x-[clamp(2rem,6vw,6rem)]")}>
-        <div className={cn("@container min-w-0", imageSrc && "lg:col-span-2")}>
+      <div className={cn("mx-auto grid w-[var(--container)] grid-cols-1 gap-x-[var(--gap)] gap-y-[clamp(2rem,4vw,3rem)] lg:grid-cols-2", !imageSrc && "lg:grid-cols-1 max-w-[48rem]")}>
+        <div className={cn("@container min-w-0", imageSrc ? "lg:col-span-2" : "")}>
           <MakroTitle
             text={title}
-            className={cn(
-              "text-[length:min(var(--text-h1)*1.15,11cqw)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]",
-              imageSrc ? "max-w-[18ch]" : "max-w-[12ch]",
-            )}
+            className="text-[length:min(var(--text-h1)*1.15,11cqw)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] max-w-[20ch]"
           />
         </div>
         <motion.div
@@ -106,91 +91,97 @@ const ContactDarkFormCard = ({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "0px 0px -10% 0px" }}
           transition={spring(0.1)}
-          className="flex min-w-0 flex-col rounded-[var(--radius-card)] bg-card border border-border/60 p-2 text-card-foreground shadow-sm"
+          className="flex min-w-0 flex-col justify-between rounded-[var(--radius-card)] bg-card border border-border/60 p-[clamp(1.5rem,3.5vw,2.75rem)] text-card-foreground shadow-sm gap-8"
         >
-          {formTitle && (
-            <h3 className="px-[clamp(1rem,3vw,2.25rem)] pb-[clamp(1.25rem,2.4vw,2rem)] pt-[clamp(1.25rem,2.6vw,2.25rem)] text-balance text-[length:var(--text-h3)] leading-[1.2] tracking-[-0.03em] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]">
-              {formTitle}
-            </h3>
-          )}
-          <form onSubmit={onSend} className="flex flex-1 flex-col gap-[clamp(1.5rem,2.6vw,2.25rem)] rounded-[calc(var(--radius-card)-0.5rem)] bg-background border border-border/40 px-[clamp(1rem,3vw,2.25rem)] py-[clamp(1.5rem,3vw,2.5rem)] text-foreground">
-            <div className="grid grid-cols-1 gap-[clamp(1.5rem,2.6vw,2.25rem)] sm:grid-cols-2">
-              <div className="flex min-w-0 flex-col gap-2">
-                <label htmlFor={`${uid}-name`} className="text-[length:var(--text-body)] leading-[1.5] [overflow-wrap:anywhere]">
-                  {labels.name}
-                </label>
-                <input
-                  id={`${uid}-name`}
-                  name="name"
-                  required
-                  autoComplete="name"
-                  placeholder={holders.name}
-                  disabled={sent}
-                  className="w-full min-w-0 border-0 border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground focus:border-foreground disabled:opacity-60"
-                />
+          <div className="flex flex-col gap-4">
+            {description && (
+              <p className="text-[length:var(--text-body-lg)] leading-[1.6] text-muted-foreground">
+                {description}
+              </p>
+            )}
+            {cta && (
+              <div className="pt-2">
+                <a
+                  href={cta.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary inline-flex items-center justify-center text-[length:var(--text-body)]"
+                >
+                  {cta.text}
+                </a>
               </div>
-              <div className="flex min-w-0 flex-col gap-2">
-                <label htmlFor={`${uid}-email`} className="text-[length:var(--text-body)] leading-[1.5] [overflow-wrap:anywhere]">
-                  {labels.email}
-                </label>
-                <input
-                  id={`${uid}-email`}
-                  name="email"
-                  type="email"
-                  required
-                  autoComplete="email"
-                  placeholder={holders.email}
-                  disabled={sent}
-                  className="w-full min-w-0 border-0 border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground focus:border-foreground disabled:opacity-60"
-                />
-              </div>
-            </div>
-            <div className="flex min-w-0 flex-col gap-2">
-              <label htmlFor={`${uid}-company`} className="text-[length:var(--text-body)] leading-[1.5] [overflow-wrap:anywhere]">
-                {labels.company}
-              </label>
-              <input
-                id={`${uid}-company`}
-                name="company"
-                autoComplete="organization"
-                placeholder={holders.company}
-                disabled={sent}
-                className="w-full min-w-0 border-0 border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground focus:border-foreground disabled:opacity-60"
-              />
-            </div>
-            <div className="flex min-w-0 flex-col gap-2">
-              <label htmlFor={`${uid}-message`} className="text-[length:var(--text-body)] leading-[1.5] [overflow-wrap:anywhere]">
-                {labels.message}
-              </label>
-              <textarea
-                id={`${uid}-message`}
-                name="message"
-                required
-                rows={4}
-                placeholder={holders.message}
-                disabled={sent}
-                className="w-full min-w-0 resize-none border-0 border-b border-border bg-transparent pb-3 pt-1 text-[length:var(--text-body)] leading-[1.5] text-foreground outline-none transition-colors duration-300 placeholder:text-muted-foreground focus:border-foreground disabled:opacity-60"
-              />
-            </div>
-            <div className="mt-auto flex flex-col gap-3">
-              <button type="submit" disabled={sent} className="btn-primary w-full disabled:cursor-default disabled:opacity-60">
-                {submitText}
-              </button>
-              <AnimatePresence>
-                {sent && (
-                  <motion.p
-                    role="status"
-                    initial={reduce ? false : { opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={spring()}
-                    className="text-center text-[length:var(--text-body)] leading-[1.5] text-muted-foreground [overflow-wrap:anywhere]"
-                  >
-                    {successText}
-                  </motion.p>
+            )}
+          </div>
+
+          {contactInfo && (
+            <div className="border-t border-border/60 pt-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {contactInfo.agency && (
+                  <div className="flex items-start gap-3.5">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-secondary-foreground">
+                      <Building2 className="size-5" />
+                    </div>
+                    <div>
+                      <span className="text-[length:var(--text-small)] text-muted-foreground block font-medium">Agency</span>
+                      <span className="text-[length:var(--text-body)] font-medium text-foreground">{contactInfo.agency}</span>
+                    </div>
+                  </div>
                 )}
-              </AnimatePresence>
+
+                {contactInfo.email && (
+                  <div className="flex items-start gap-3.5">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-secondary-foreground">
+                      <Mail className="size-5" />
+                    </div>
+                    <div>
+                      <span className="text-[length:var(--text-small)] text-muted-foreground block font-medium">Direct Email</span>
+                      <a href={`mailto:${contactInfo.email}`} className="text-[length:var(--text-body)] font-medium text-foreground hover:underline transition-colors">
+                        {contactInfo.email}
+                      </a>
+                    </div>
+                  </div>
+                )}
+
+                {contactInfo.phone && (
+                  <div className="flex items-start gap-3.5">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-secondary-foreground">
+                      <Phone className="size-5" />
+                    </div>
+                    <div>
+                      <span className="text-[length:var(--text-small)] text-muted-foreground block font-medium">Phone</span>
+                      <a href={`tel:${contactInfo.phone.replace(/\s+/g, '')}`} className="text-[length:var(--text-body)] font-medium text-foreground hover:underline transition-colors">
+                        {contactInfo.phone}
+                      </a>
+                    </div>
+                  </div>
+                )}
+
+                {contactInfo.location && (
+                  <div className="flex items-start gap-3.5">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-secondary-foreground">
+                      <MapPin className="size-5" />
+                    </div>
+                    <div>
+                      <span className="text-[length:var(--text-small)] text-muted-foreground block font-medium">Location</span>
+                      <span className="text-[length:var(--text-body)] font-medium text-foreground">{contactInfo.location}</span>
+                    </div>
+                  </div>
+                )}
+
+                {contactInfo.address && (
+                  <div className="flex items-start gap-3.5 sm:col-span-2">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-secondary-foreground">
+                      <MapPin className="size-5" />
+                    </div>
+                    <div>
+                      <span className="text-[length:var(--text-small)] text-muted-foreground block font-medium">Address</span>
+                      <span className="text-[length:var(--text-body)] font-medium text-foreground">{contactInfo.address}</span>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
-          </form>
+          )}
         </motion.div>
         {imageSrc && <ImagePanel src={imageSrc} alt={imageAlt} reduce={reduce} />}
       </div>

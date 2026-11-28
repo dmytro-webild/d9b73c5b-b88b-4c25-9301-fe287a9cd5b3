@@ -46,29 +46,12 @@ export default function Layout() {
           wordmark="cyans agency"
           columns={[
             {
-              title: "Services",
+              title: "Navigation",
               links: [
                 {
-                  text: "Websites",
+                  text: "Services",
                   href: "#services"
                 },
-                {
-                  text: "Google Business Profile setup",
-                  href: "#services"
-                },
-                {
-                  text: "Missed-call text-back",
-                  href: "#services"
-                },
-                {
-                  text: "Automations",
-                  href: "#services"
-                }
-              ]
-            },
-            {
-              title: "Agency",
-              links: [
                 {
                   text: "Process",
                   href: "#process"
@@ -80,41 +63,24 @@ export default function Layout() {
                 {
                   text: "About",
                   href: "#about"
-                },
-                {
-                  text: "FAQ",
-                  href: "#faq"
                 }
               ]
             },
             {
-              title: "Consultation",
+              title: "Connect",
               links: [
                 {
-                  text: "Book Strategy Call",
-                  href: "https://calendly.com/josiabatoni/30min"
+                  text: "Contact",
+                  href: "#contact-dark-form-card"
                 },
                 {
-                  text: "Get in Touch",
-                  href: "#contact-dark-form-card"
-                }
-              ]
-            },
-            {
-              title: "Contact",
-              links: [
-                {
-                  text: "hello@cyansagency.com",
-                  href: "mailto:hello@cyansagency.com"
-                },
-                {
-                  text: "Melbourne, Australia",
-                  href: "#contact-dark-form-card"
+                  text: "Instagram",
+                  href: "https://instagram.com"
                 }
               ]
             }
           ]}
-          copyright="© 2026 Cyans Agency. Based in Melbourne."
+          copyright="© 2026 Cyan's Agency"
           topText="Back to top"
         />
       </footer>
