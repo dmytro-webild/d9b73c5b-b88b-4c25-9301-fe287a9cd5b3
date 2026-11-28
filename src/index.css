@@ -12,7 +12,7 @@
   --primary-cta: #2B211C;
   --primary-cta-text: #FBF9F4;
   --secondary-cta: #88623E;
-  --secondary-cta-text: #FBF9F4;
+  --secondary-cta-text: #2B211C;
   --background-accent: #88623E;
 
   --background: #FBF9F4;
@@ -283,7 +283,11 @@
   }
 
   .btn-secondary:hover {
-    color: var(--secondary-cta-text);
+    color: var(--primary-cta-text);
+  }
+
+  .btn-secondary:hover::after {
+    background: var(--primary-cta-text);
   }
 
   .btn-primary.btn-lime,
@@ -322,7 +326,11 @@
   }
 
   .btn-secondary.btn-nav:hover {
-    color: var(--secondary-cta-text);
+    color: var(--primary-cta-text);
+  }
+
+  .btn-secondary.btn-nav:hover::after {
+    background: var(--primary-cta-text);
   }
 
   [data-tone="deep"] {
