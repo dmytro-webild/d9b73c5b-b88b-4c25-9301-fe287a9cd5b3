@@ -29,7 +29,6 @@ const StatementBand = ({
             return (
               <span key={index} className="inline-block overflow-hidden py-1">
                 <span
-                  data-reveal
                   style={{ "--reveal-delay": `${index * 120}ms` } as React.CSSProperties}
                   className="reveal-word inline-block mr-3"
                 >

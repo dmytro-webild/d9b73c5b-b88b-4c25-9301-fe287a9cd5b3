@@ -51,7 +51,6 @@ const HeroBoardFrame = ({
           {title.split(" ").map((word, i) => (
             <span key={i} className="inline-block overflow-hidden py-0.5">
               <span
-                data-reveal
                 style={{ "--reveal-delay": `${100 + i * 60}ms` } as React.CSSProperties}
                 className="reveal-word inline-block mr-[0.25em]"
               >

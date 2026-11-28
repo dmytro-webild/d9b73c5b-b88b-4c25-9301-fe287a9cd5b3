@@ -36,7 +36,6 @@ const ContactDarkFormCard = ({
         <h2 className="font-[family-name:var(--font-heading)] text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight text-[#2E2E2E] leading-tight mb-8 sm:mb-12">
           <span className="inline-block overflow-hidden py-1">
             <span
-              data-reveal
               style={{ "--reveal-delay": "0ms" } as React.CSSProperties}
               className="reveal-word inline-block"
             >

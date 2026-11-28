@@ -24,7 +24,7 @@ export function initScrollReveal() {
   });
 
   const observeElements = () => {
-    const elements = document.querySelectorAll("[data-reveal], .reveal-item, .reveal-word");
+    const elements = document.querySelectorAll("[data-reveal], .reveal-item");
     elements.forEach((el) => {
       if (!el.classList.contains("is-revealed")) {
         observer.observe(el);
