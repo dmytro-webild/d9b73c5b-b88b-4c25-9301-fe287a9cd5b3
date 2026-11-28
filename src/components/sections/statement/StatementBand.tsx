@@ -4,13 +4,32 @@ import { twMerge } from "tailwind-merge";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-const BEAT_1 = "A great website is where it starts.";
-const BEAT_2 = "Sites that win work. Automations that save time. Australia-wide, same result.";
-const BEAT_3 = "That's Cyan's.";
+const STATEMENT_TEXT =
+  "A great website is where it starts. Sites that win work. Automations that save time. Australia-wide, same result. That's Cyan's.";
+
+const SERVICES = [
+  {
+    title: "Website Design",
+    description: "High-converting bespoke websites built to turn visitors into enquiries.",
+  },
+  {
+    title: "Local SEO",
+    description: "Google Business Profile setup and local map pack optimisation.",
+  },
+  {
+    title: "Missed-Call Text-Back",
+    description: "Instant automated SMS sent to callers whenever you can't pick up.",
+  },
+  {
+    title: "Automations",
+    description: "Lead routing, CRM integrations, and Google review collection.",
+  },
+];
 
 interface CharItem {
   char: string;
   charIndex: number;
+  isPinkDot?: boolean;
 }
 
 interface WordItem {
@@ -18,7 +37,7 @@ interface WordItem {
   chars: CharItem[];
 }
 
-function parseBeatText(text: string) {
+function parseStatementText(text: string) {
   let charIndexCounter = 0;
   const words: WordItem[] = [];
   const rawWords = text.split(" ");
@@ -27,9 +46,11 @@ function parseBeatText(text: string) {
     const wordStr = rawWords[w];
     const chars: CharItem[] = [];
     for (let c = 0; c < wordStr.length; c++) {
+      const isLastCharOfText = w === rawWords.length - 1 && c === wordStr.length - 1;
       chars.push({
         char: wordStr[c],
         charIndex: charIndexCounter,
+        isPinkDot: isLastCharOfText && wordStr[c] === ".",
       });
       charIndexCounter++;
     }
@@ -42,9 +63,7 @@ function parseBeatText(text: string) {
   };
 }
 
-const parsedBeat1 = parseBeatText(BEAT_1);
-const parsedBeat2 = parseBeatText(BEAT_2);
-const parsedBeat3 = parseBeatText(BEAT_3);
+const parsedStatement = parseStatementText(STATEMENT_TEXT);
 
 type StatementBandProps = {
   statement?: string;
@@ -58,7 +77,7 @@ export default function StatementBand({ className }: StatementBandProps) {
 
   const sectionRef = useRef<HTMLDivElement>(null);
   const pinnedRef = useRef<HTMLDivElement>(null);
-  const letterRefs = useRef<Record<string, HTMLSpanElement | null>>({});
+  const letterRefs = useRef<Record<number, HTMLSpanElement | null>>({});
 
   useEffect(() => {
     // Accessibility check: only enable interactive scroll reveal if JS is present and user does not prefer reduced motion
@@ -85,40 +104,17 @@ export default function StatementBand({ className }: StatementBandProps) {
       }
       setScrollProgress(p);
 
-      // Determine active beat & reveal progress
-      let activeBeat = 0;
-      let beatProgress = 0;
-
-      if (p < 0.30) {
-        activeBeat = 0;
-        beatProgress = Math.max(0, Math.min(1, p / 0.25));
-      } else if (p < 0.65) {
-        activeBeat = 1;
-        beatProgress = Math.max(0, Math.min(1, (p - 0.33) / 0.26));
-      } else {
-        activeBeat = 2;
-        beatProgress = Math.max(0, Math.min(1, (p - 0.68) / 0.24));
-      }
-
-      // Find target character for ball
-      let totalChars = parsedBeat1.totalChars;
-      if (activeBeat === 1) totalChars = parsedBeat2.totalChars;
-      if (activeBeat === 2) totalChars = parsedBeat3.totalChars;
-
-      let targetCharIndex = Math.min(Math.floor(beatProgress * totalChars), totalChars - 1);
+      // Find target character for bouncing ball
+      const totalChars = parsedStatement.totalChars;
+      let targetCharIndex = Math.min(Math.floor(p * totalChars), totalChars - 1);
       if (targetCharIndex < 0) targetCharIndex = 0;
 
-      let isSettledOnY = false;
-      if (activeBeat === 2) {
-        // In Beat 3 "That's Cyan's.", 'y' is character index 7 in parsedBeat3
-        if (beatProgress >= 0.82) {
-          targetCharIndex = 7;
-          isSettledOnY = true;
-        }
+      const isSettledAtEnd = p >= 0.92;
+      if (isSettledAtEnd) {
+        targetCharIndex = totalChars - 1; // settled on the pink full stop
       }
 
-      const key = `${activeBeat}-${targetCharIndex}`;
-      const charEl = letterRefs.current[key];
+      const charEl = letterRefs.current[targetCharIndex];
       const containerEl = pinnedRef.current;
 
       if (charEl && containerEl) {
@@ -126,9 +122,9 @@ export default function StatementBand({ className }: StatementBandProps) {
         const containerRect = containerEl.getBoundingClientRect();
 
         let bounceY = 0;
-        if (!isSettledOnY) {
-          const charPos = beatProgress * totalChars;
-          bounceY = Math.abs(Math.sin(charPos * Math.PI)) * 14;
+        if (!isSettledAtEnd) {
+          const charPos = p * totalChars;
+          bounceY = Math.abs(Math.sin(charPos * Math.PI)) * 12;
         }
 
         const ballX = charRect.left - containerRect.left + charRect.width / 2;
@@ -154,56 +150,33 @@ export default function StatementBand({ className }: StatementBandProps) {
     };
   }, [isInteractive]);
 
-  // Compute beat opacities & reveal progress for interactive mode
-  let beat0Opacity = 0;
-  let beat1Opacity = 0;
-  let beat2Opacity = 0;
-
-  if (scrollProgress < 0.25) {
-    beat0Opacity = 1;
-  } else if (scrollProgress < 0.30) {
-    beat0Opacity = (0.30 - scrollProgress) / 0.05;
-  }
-
-  if (scrollProgress >= 0.28 && scrollProgress < 0.33) {
-    beat1Opacity = (scrollProgress - 0.28) / 0.05;
-  } else if (scrollProgress >= 0.33 && scrollProgress < 0.60) {
-    beat1Opacity = 1;
-  } else if (scrollProgress >= 0.60 && scrollProgress < 0.65) {
-    beat1Opacity = (0.65 - scrollProgress) / 0.05;
-  }
-
-  if (scrollProgress >= 0.63 && scrollProgress < 0.68) {
-    beat2Opacity = (scrollProgress - 0.63) / 0.05;
-  } else if (scrollProgress >= 0.68) {
-    beat2Opacity = 1;
-  }
-
-  const beat0Progress = Math.max(0, Math.min(1, scrollProgress / 0.25));
-  const beat1Progress = Math.max(0, Math.min(1, (scrollProgress - 0.33) / 0.26));
-  const beat2Progress = Math.max(0, Math.min(1, (scrollProgress - 0.68) / 0.24));
-
-  let activeBeatIndex = 0;
-  if (scrollProgress >= 0.30 && scrollProgress < 0.65) activeBeatIndex = 1;
-  if (scrollProgress >= 0.65) activeBeatIndex = 2;
-
   // Static / Fallback layout for No-JS or prefers-reduced-motion
   if (!isInteractive) {
     return (
       <section
         aria-label="Statement"
-        className={cn("bg-[#F7F7F9] py-20 sm:py-28 border-y border-neutral-200/60", className)}
+        className={cn("bg-[#F7F7F9] py-16 sm:py-24 border-y border-neutral-200/60", className)}
       >
-        <div className="mx-auto max-w-5xl px-6 text-center flex flex-col gap-10 sm:gap-14">
-          <p className="font-[family-name:var(--font-heading)] text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#2E2E2E] leading-[1.08]">
-            {BEAT_1}
+        <div className="mx-auto max-w-5xl px-6 text-center flex flex-col items-center gap-10 sm:gap-14">
+          <p className="font-[family-name:var(--font-heading)] text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#2E2E2E] leading-[1.12]">
+            A great website is where it starts. Sites that win work. Automations that save time. Australia-wide, same result. That's Cyan's<span className="text-[#EE3678]">.</span>
           </p>
-          <p className="font-[family-name:var(--font-heading)] text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#2E2E2E] leading-[1.08]">
-            {BEAT_2}
-          </p>
-          <p className="font-[family-name:var(--font-heading)] text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-[#2E2E2E] leading-[1.05]">
-            That's Cyan's<span className="text-[#EE3678]">.</span>
-          </p>
+
+          <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 text-left">
+            {SERVICES.map((service, idx) => (
+              <div
+                key={idx}
+                className="flex flex-col gap-1.5 bg-white p-5 sm:p-6 rounded-2xl border border-neutral-200/80 shadow-2xs"
+              >
+                <h3 className="font-[family-name:var(--font-heading)] text-base sm:text-lg lg:text-xl font-bold text-[#2E2E2E]">
+                  {service.title}
+                </h3>
+                <p className="text-xs sm:text-sm lg:text-base text-[#666666] leading-relaxed">
+                  {service.description}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     );
@@ -213,7 +186,7 @@ export default function StatementBand({ className }: StatementBandProps) {
     <section
       ref={sectionRef}
       aria-label="Statement"
-      className={cn("relative h-[300vh] sm:h-[350vh] bg-[#F7F7F9]", className)}
+      className={cn("relative h-[250vh] sm:h-[300vh] bg-[#F7F7F9]", className)}
     >
       <div
         ref={pinnedRef}
@@ -223,16 +196,11 @@ export default function StatementBand({ className }: StatementBandProps) {
         {ballPos && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute z-20 rounded-full bg-[#EE3678] shadow-sm transition-transform duration-75 ease-out"
+            className="pointer-events-none absolute z-20 rounded-full bg-[#EE3678] shadow-xs transition-transform duration-75 ease-out"
             style={{
               width: "0.36em",
               height: "0.36em",
-              fontSize:
-                activeBeatIndex === 2
-                  ? "clamp(3.25rem, 9.5vw, 8.5rem)"
-                  : activeBeatIndex === 1
-                  ? "clamp(1.85rem, 5.2vw, 4.75rem)"
-                  : "clamp(2.25rem, 6vw, 5.5rem)",
+              fontSize: "clamp(2rem, 4vw, 3.5rem)",
               left: 0,
               top: 0,
               transform: `translate3d(${ballPos.x}px, ${ballPos.y}px, 0) translate(-50%, -100%)`,
@@ -240,90 +208,45 @@ export default function StatementBand({ className }: StatementBandProps) {
           />
         )}
 
-        {/* 3 Beats overlapping grid container */}
-        <div className="grid grid-cols-1 grid-rows-1 items-center justify-items-center w-full max-w-6xl mx-auto px-2">
-          {/* BEAT 1 */}
-          <div
-            className="col-start-1 row-start-1 w-full text-center transition-opacity duration-300"
-            style={{ opacity: beat0Opacity, pointerEvents: beat0Opacity > 0 ? "auto" : "none" }}
-          >
-            <h2 className="font-[family-name:var(--font-heading)] font-extrabold tracking-tight text-[#2E2E2E] leading-[1.08] text-[clamp(2.25rem,6vw,5.5rem)]">
-              {parsedBeat1.words.map((w, wIdx) => (
-                <span key={wIdx} className="inline-block whitespace-nowrap mr-[0.28em] last:mr-0">
-                  {w.chars.map((c) => {
-                    const opacity = getLetterOpacity(beat0Progress, c.charIndex, parsedBeat1.totalChars);
-                    return (
-                      <span
-                        key={c.charIndex}
-                        ref={(el) => {
-                          letterRefs.current[`0-${c.charIndex}`] = el;
-                        }}
-                        className="inline-block transition-opacity duration-75"
-                        style={{ opacity }}
-                      >
-                        {c.char}
-                      </span>
-                    );
-                  })}
-                </span>
-              ))}
-            </h2>
-          </div>
+        <div className="w-full max-w-5xl mx-auto px-2 sm:px-4 py-6 sm:py-10 flex flex-col items-center justify-center gap-8 sm:gap-12">
+          {/* Continuous Scroll Reveal Paragraph */}
+          <h2 className="font-[family-name:var(--font-heading)] font-extrabold tracking-tight text-[#2E2E2E] text-center leading-[1.12] sm:leading-[1.1] text-2xl sm:text-4xl lg:text-5xl">
+            {parsedStatement.words.map((w, wIdx) => (
+              <span key={wIdx} className="inline-block whitespace-nowrap mr-[0.28em] last:mr-0">
+                {w.chars.map((c) => {
+                  const opacity = getLetterOpacity(scrollProgress, c.charIndex, parsedStatement.totalChars);
+                  return (
+                    <span
+                      key={c.charIndex}
+                      ref={(el) => {
+                        letterRefs.current[c.charIndex] = el;
+                      }}
+                      className="inline-block transition-opacity duration-75"
+                      style={{ opacity }}
+                    >
+                      {c.isPinkDot ? <span className="text-[#EE3678]">.</span> : c.char}
+                    </span>
+                  );
+                })}
+              </span>
+            ))}
+          </h2>
 
-          {/* BEAT 2 */}
-          <div
-            className="col-start-1 row-start-1 w-full text-center transition-opacity duration-300"
-            style={{ opacity: beat1Opacity, pointerEvents: beat1Opacity > 0 ? "auto" : "none" }}
-          >
-            <h2 className="font-[family-name:var(--font-heading)] font-extrabold tracking-tight text-[#2E2E2E] leading-[1.08] text-[clamp(1.85rem,5.2vw,4.75rem)]">
-              {parsedBeat2.words.map((w, wIdx) => (
-                <span key={wIdx} className="inline-block whitespace-nowrap mr-[0.28em] last:mr-0">
-                  {w.chars.map((c) => {
-                    const opacity = getLetterOpacity(beat1Progress, c.charIndex, parsedBeat2.totalChars);
-                    return (
-                      <span
-                        key={c.charIndex}
-                        ref={(el) => {
-                          letterRefs.current[`1-${c.charIndex}`] = el;
-                        }}
-                        className="inline-block transition-opacity duration-75"
-                        style={{ opacity }}
-                      >
-                        {c.char}
-                      </span>
-                    );
-                  })}
-                </span>
-              ))}
-            </h2>
-          </div>
-
-          {/* BEAT 3 */}
-          <div
-            className="col-start-1 row-start-1 w-full text-center transition-opacity duration-300"
-            style={{ opacity: beat2Opacity, pointerEvents: beat2Opacity > 0 ? "auto" : "none" }}
-          >
-            <h2 className="font-[family-name:var(--font-heading)] font-extrabold tracking-tight text-[#2E2E2E] leading-[1.05] text-[clamp(3.25rem,9.5vw,8.5rem)]">
-              {parsedBeat3.words.map((w, wIdx) => (
-                <span key={wIdx} className="inline-block whitespace-nowrap mr-[0.28em] last:mr-0">
-                  {w.chars.map((c) => {
-                    const opacity = getLetterOpacity(beat2Progress, c.charIndex, parsedBeat3.totalChars);
-                    return (
-                      <span
-                        key={c.charIndex}
-                        ref={(el) => {
-                          letterRefs.current[`2-${c.charIndex}`] = el;
-                        }}
-                        className="inline-block transition-opacity duration-75"
-                        style={{ opacity }}
-                      >
-                        {c.char}
-                      </span>
-                    );
-                  })}
-                </span>
-              ))}
-            </h2>
+          {/* Services List Directly After "That's Cyan's." */}
+          <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 pt-2">
+            {SERVICES.map((service, idx) => (
+              <div
+                key={idx}
+                className="flex flex-col gap-1 text-left bg-white p-4 sm:p-5 rounded-2xl border border-neutral-200/80 shadow-2xs"
+              >
+                <h3 className="font-[family-name:var(--font-heading)] text-base sm:text-lg font-bold text-[#2E2E2E]">
+                  {service.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#666666] leading-relaxed">
+                  {service.description}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -331,14 +254,14 @@ export default function StatementBand({ className }: StatementBandProps) {
   );
 }
 
-function getLetterOpacity(beatProgress: number, charIndex: number, totalChars: number): number {
+function getLetterOpacity(progress: number, charIndex: number, totalChars: number): number {
   if (totalChars <= 1) return 1;
   const step = 1 / totalChars;
   const charStart = charIndex * step;
   const charEnd = (charIndex + 1) * step;
 
-  if (beatProgress >= charEnd) return 1;
-  if (beatProgress <= charStart) return 0.15;
-  const localFrac = (beatProgress - charStart) / step;
+  if (progress >= charEnd) return 1;
+  if (progress <= charStart) return 0.15;
+  const localFrac = (progress - charStart) / step;
   return 0.15 + 0.85 * localFrac;
 }
