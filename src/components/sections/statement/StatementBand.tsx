@@ -4,8 +4,8 @@ import { twMerge } from "tailwind-merge";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-const STATEMENT_TEXT =
-  "A great website is where it starts. Sites that win work. Automations that save time. Australia-wide, same result. That's Cyan's.";
+const STATEMENT_PARAGRAPH =
+  "A great website is where it starts. Sites that win work. Automations that save time. Australia-wide, same result.";
 
 const SERVICES = [
   {
@@ -26,46 +26,6 @@ const SERVICES = [
   },
 ];
 
-interface CharItem {
-  char: string;
-  charIndex: number;
-  isPinkDot?: boolean;
-}
-
-interface WordItem {
-  word: string;
-  chars: CharItem[];
-}
-
-function parseStatementText(text: string) {
-  let charIndexCounter = 0;
-  const words: WordItem[] = [];
-  const rawWords = text.split(" ");
-
-  for (let w = 0; w < rawWords.length; w++) {
-    const wordStr = rawWords[w];
-    const chars: CharItem[] = [];
-    for (let c = 0; c < wordStr.length; c++) {
-      const isLastCharOfText = w === rawWords.length - 1 && c === wordStr.length - 1;
-      chars.push({
-        char: wordStr[c],
-        charIndex: charIndexCounter,
-        isPinkDot: isLastCharOfText && wordStr[c] === ".",
-      });
-      charIndexCounter++;
-    }
-    words.push({ word: wordStr, chars });
-  }
-
-  return {
-    words,
-    totalChars: charIndexCounter,
-  };
-}
-
-const parsedStatement = parseStatementText(STATEMENT_TEXT);
-
-// Catmull-Rom spline interpolation for smooth floating ball trajectory
 function getSplinePoint(
   points: { x: number; y: number }[],
   t: number
@@ -113,20 +73,51 @@ type StatementBandProps = {
 
 export default function StatementBand({ className }: StatementBandProps) {
   const [isInteractive, setIsInteractive] = useState(false);
-  const [revealProgress, setRevealProgress] = useState(0);
-  const [ballPos, setBallPos] = useState<{ x: number; y: number } | null>(null);
-  const [ballSize, setBallSize] = useState<number>(14);
-  const [isBallVisible, setIsBallVisible] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  const [elemState, setElemState] = useState<{
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    textOpacity: number;
+    paraProgress: number;
+    titleProgress: number;
+    landProgress: number;
+    pointerEvents: "auto" | "none";
+    isVisible: boolean;
+  }>({
+    x: 0,
+    y: 0,
+    width: 176,
+    height: 52,
+    textOpacity: 1,
+    paraProgress: 0,
+    titleProgress: 0,
+    landProgress: 0,
+    pointerEvents: "auto",
+    isVisible: false,
+  });
 
   const sectionRef = useRef<HTMLDivElement>(null);
+  const paraRef = useRef<HTMLParagraphElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
   const pinkDotRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    // Check accessibility: only activate dynamic scroll animations if JS is available and reduced motion is disabled
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!prefersReduced) {
       setIsInteractive(true);
     }
+  }, []);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 640);
+    };
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
   useEffect(() => {
@@ -135,82 +126,149 @@ export default function StatementBand({ className }: StatementBandProps) {
     let rafId: number;
 
     const handleUpdate = () => {
-      if (!sectionRef.current) return;
+      if (!sectionRef.current || !paraRef.current) return;
 
-      const rect = sectionRef.current.getBoundingClientRect();
       const vh = window.innerHeight;
       const vw = window.innerWidth;
       const scrollY = window.scrollY || window.pageYOffset;
 
-      // Transition starts as section top enters lower viewport (rect.top == vh * 0.9)
-      // and completes as it reaches upper section (rect.top == vh * 0.35)
-      const startY = vh * 0.9;
-      const endY = vh * 0.35;
+      const secRect = sectionRef.current.getBoundingClientRect();
+      const paraRect = paraRef.current.getBoundingClientRect();
 
-      let rProgress = 0;
-      if (rect.top <= startY) {
-        rProgress = (startY - rect.top) / (startY - endY);
-        rProgress = Math.max(0, Math.min(1, rProgress));
-      }
-      setRevealProgress(rProgress);
+      let dotX = vw * 0.5;
+      let dotY = vh * 0.5;
+      let targetDotW = vw < 640 ? 16 : 22;
 
-      // Hero Let's Build button starting position (center of hero button)
-      let heroPos = { x: vw * 0.5, y: vh * 0.35 };
-      const heroEl = document.getElementById("hero-lets-build-btn");
-      if (heroEl) {
-        const hRect = heroEl.getBoundingClientRect();
-        heroPos = {
-          x: hRect.left + hRect.width / 2,
-          y: hRect.top + hRect.height / 2,
-        };
-      }
-
-      // Target pink dot position at end of statement
-      let pinkDotPos = { x: vw * 0.5, y: vh * 0.4 };
-      let targetDotWidth = 10;
       if (pinkDotRef.current) {
         const dRect = pinkDotRef.current.getBoundingClientRect();
-        pinkDotPos = {
-          x: dRect.left + dRect.width / 2,
-          y: dRect.top + dRect.height / 2,
-        };
+        dotX = dRect.left + dRect.width / 2;
+        dotY = dRect.top + dRect.height / 2;
         if (dRect.width > 0) {
-          targetDotWidth = dRect.width;
+          targetDotW = dRect.width;
         }
       }
 
-      // Calculate ball scroll progress t (0 at top of page to 1 at statement reveal completion)
-      const sectionDocTop = scrollY + rect.top;
-      const endScrollY = Math.max(1, sectionDocTop - vh * 0.35);
+      let heroX = vw * 0.5;
+      let heroY = vh * 0.75;
+      let heroW = vw < 640 ? 150 : 176;
+      let heroH = 52;
 
-      let ballProgress = 0;
-      if (endScrollY > 0) {
-        ballProgress = Math.max(0, Math.min(1, scrollY / endScrollY));
+      const heroEl = document.getElementById("hero-lets-build-btn");
+      if (heroEl) {
+        const hRect = heroEl.getBoundingClientRect();
+        if (hRect.width > 0 && hRect.height > 0) {
+          heroX = hRect.left + hRect.width / 2;
+          heroY = hRect.top + hRect.height / 2;
+          heroW = hRect.width;
+          heroH = hRect.height;
+        }
       }
 
-      // Viewport margin waypoints for empty space ricochet path
-      const isMobile = vw < 640;
-      const rightMarginX = isMobile ? vw - 24 : vw * 0.88;
-      const leftMarginX = isMobile ? 24 : vw * 0.12;
+      const stickyX = vw * 0.5;
+      const stickyY = vh - 64;
 
-      const splinePoints = [
-        heroPos,
-        { x: rightMarginX, y: vh * 0.3 },
-        { x: leftMarginX, y: vh * 0.65 },
-        { x: rightMarginX, y: vh * 0.45 },
-        pinkDotPos,
-      ];
+      const sectionDocTop = scrollY + secRect.top;
 
-      const pos = getSplinePoint(splinePoints, ballProgress);
-      setBallPos(pos);
+      let curX = heroX;
+      let curY = heroY;
+      let curW = heroW;
+      let curH = heroH;
+      let textOpacity = 1;
+      let paraProgress = 0;
+      let titleProgress = 0;
+      let landProgress = 0;
+      let pointerEvents: "auto" | "none" = "auto";
+      let isVisible = true;
 
-      // Interpolate ball size down to the target full stop dot size at baseline
-      const startBallSize = isMobile ? 12 : 20;
-      const currentBallSize = startBallSize + (targetDotWidth - startBallSize) * ballProgress;
-      setBallSize(currentBallSize);
+      if (secRect.top > vh * 0.85) {
+        const t = Math.min(1, Math.max(0, scrollY / Math.max(1, sectionDocTop - vh * 0.85)));
+        curX = heroX + (stickyX - heroX) * t;
+        curY = heroY + (stickyY - heroY) * t;
+        curW = heroW;
+        curH = heroH;
+        textOpacity = 1;
+        pointerEvents = t > 0.8 ? "none" : "auto";
+        paraProgress = 0;
+        titleProgress = 0;
+        landProgress = 0;
+      } else if (secRect.top > vh * 0.60) {
+        const morphT = Math.min(1, Math.max(0, (vh * 0.85 - secRect.top) / (vh * 0.85 - vh * 0.60)));
+        curX = stickyX;
+        curY = stickyY;
+        curW = heroW - (heroW - heroH) * morphT;
+        curH = heroH;
+        textOpacity = 1 - morphT;
+        pointerEvents = "none";
+        paraProgress = 0;
+        titleProgress = 0;
+        landProgress = 0;
+      } else if (secRect.top > vh * 0.25) {
+        const floatT = Math.min(1, Math.max(0, (vh * 0.60 - secRect.top) / (vh * 0.60 - vh * 0.25)));
+        paraProgress = floatT;
+        titleProgress = 0;
+        landProgress = 0;
+        textOpacity = 0;
+        curW = heroH;
+        curH = heroH;
+        pointerEvents = "none";
 
-      // Visibility: ball is visible from top of page until section passes above viewport
-      setIsBallVisible(scrollY >= 0 && rect.bottom > -100);
+        const pLeft = paraRect.left;
+        const pWidth = paraRect.width;
+        const pTop = paraRect.top;
+        const pHeight = paraRect.height;
+        const isMob = vw < 640;
+
+        const splinePoints = [
+          { x: stickyX, y: stickyY },
+          { x: pLeft + pWidth * (isMob ? 0.85 : 0.78), y: pTop + pHeight * 0.20 },
+          { x: pLeft + pWidth * (isMob ? 0.15 : 0.22), y: pTop + pHeight * 0.50 },
+          { x: pLeft + pWidth * (isMob ? 0.82 : 0.75), y: pTop + pHeight * 0.78 },
+          { x: pLeft + pWidth * 0.45, y: pTop + pHeight + (isMob ? 16 : 28) },
+        ];
+
+        const pos = getSplinePoint(splinePoints, floatT);
+        curX = pos.x;
+        curY = pos.y;
+      } else {
+        const landT = Math.min(1, Math.max(0, (vh * 0.25 - secRect.top) / (vh * 0.25 - vh * 0.10)));
+        paraProgress = 1;
+        titleProgress = landT;
+        landProgress = landT;
+        textOpacity = 0;
+        pointerEvents = "none";
+
+        const pLeft = paraRect.left;
+        const pWidth = paraRect.width;
+        const pTop = paraRect.top;
+        const pHeight = paraRect.height;
+        const isMob = vw < 640;
+
+        const startPt = { x: pLeft + pWidth * 0.45, y: pTop + pHeight + (isMob ? 16 : 28) };
+
+        curX = startPt.x + (dotX - startPt.x) * landT;
+        curY = startPt.y + (dotY - startPt.y) * landT;
+
+        const size = heroH - (heroH - targetDotW) * landT;
+        curW = size;
+        curH = size;
+      }
+
+      if (secRect.bottom < -100) {
+        isVisible = false;
+      }
+
+      setElemState({
+        x: curX,
+        y: curY,
+        width: curW,
+        height: curH,
+        textOpacity,
+        paraProgress,
+        titleProgress,
+        landProgress,
+        pointerEvents,
+        isVisible,
+      });
     };
 
     const onScrollOrResize = () => {
@@ -229,7 +287,12 @@ export default function StatementBand({ className }: StatementBandProps) {
     };
   }, [isInteractive]);
 
-  // Static fallback: rendered by default (for No-JS and prefers-reduced-motion)
+  const paraGStart = elemState.paraProgress * 140 - 30;
+  const paraGEnd = elemState.paraProgress * 140 - 5;
+
+  const titleGStart = elemState.titleProgress * 140 - 30;
+  const titleGEnd = elemState.titleProgress * 140 - 5;
+
   if (!isInteractive) {
     return (
       <section
@@ -237,11 +300,16 @@ export default function StatementBand({ className }: StatementBandProps) {
         className={cn("bg-[#F7F7F9] py-16 sm:py-24 lg:py-28 border-y border-neutral-200/60", className)}
       >
         <div className="mx-auto max-w-5xl px-6 text-center flex flex-col items-center gap-10 sm:gap-14">
-          <p className="font-[family-name:var(--font-heading)] text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#2E2E2E] leading-[1.12]">
-            A great website is where it starts. Sites that win work. Automations that save time. Australia-wide, same result. That's Cyan's<span className="text-[#FF0099]">.</span>
+          <p className="font-[family-name:var(--font-heading)] text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#2E2E2E] leading-[1.12] max-w-4xl">
+            {STATEMENT_PARAGRAPH}
           </p>
 
-          <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 text-left">
+          <h2 className="font-[family-name:var(--font-heading)] text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight text-[#2E2E2E] leading-[1.02] inline-flex items-baseline justify-center">
+            <span>That's Cyan's</span>
+            <span className="inline-block rounded-full bg-[#FF0099] align-baseline ml-[0.05em] mb-[0.08em] w-[0.2em] h-[0.2em]" />
+          </h2>
+
+          <div className="w-full max-w-4xl hidden md:grid md:grid-cols-2 gap-4 sm:gap-6 text-left">
             {SERVICES.map((service, idx) => (
               <div
                 key={idx}
@@ -265,64 +333,76 @@ export default function StatementBand({ className }: StatementBandProps) {
     <section
       ref={sectionRef}
       aria-label="Statement"
-      className={cn("relative bg-[#F7F7F9] py-16 sm:py-24 lg:py-28 border-y border-neutral-200/60 z-0", className)}
+      className={cn("relative bg-[#F7F7F9] py-16 sm:py-24 lg:py-28 border-y border-neutral-200/60 z-0 overflow-visible", className)}
     >
-      {/* Free-floating ricocheting pink ball emerging from hero button */}
-      {ballPos && isBallVisible && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed z-[5] rounded-full bg-[#FF0099] shadow-md transition-transform duration-75 ease-out"
+      {elemState.isVisible && (
+        <a
+          href="https://calendly.com/josiabatoni/30min"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Let's Build"
+          className="fixed z-40 flex items-center justify-center rounded-full bg-[#FF0099] text-white shadow-lg transition-colors duration-200 hover:bg-[#E00087] overflow-hidden"
           style={{
             left: 0,
             top: 0,
-            width: `${ballSize}px`,
-            height: `${ballSize}px`,
-            transform: `translate3d(${ballPos.x}px, ${ballPos.y}px, 0) translate(-50%, -50%)`,
+            width: `${elemState.width}px`,
+            height: `${elemState.height}px`,
+            transform: `translate3d(${elemState.x}px, ${elemState.y}px, 0) translate(-50%, -50%)`,
+            pointerEvents: elemState.pointerEvents,
           }}
-        />
+        >
+          <span
+            className="inline-flex items-center gap-3 whitespace-nowrap text-base sm:text-lg font-bold transition-opacity duration-75"
+            style={{ opacity: elemState.textOpacity }}
+          >
+            <span>Let's Build</span>
+            <span className="text-xl font-bold">↗</span>
+          </span>
+        </a>
       )}
 
-      <div className="relative z-20 w-full max-w-5xl mx-auto px-4 sm:px-6 flex flex-col items-center justify-center gap-10 sm:gap-14">
-        {/* Continuous Scroll Reveal Paragraph */}
-        <h2 className="font-[family-name:var(--font-heading)] font-extrabold tracking-tight text-[#2E2E2E] text-center leading-[1.12] sm:leading-[1.1] text-2xl sm:text-4xl lg:text-5xl">
-          {parsedStatement.words.map((w, wIdx) => (
-            <span key={wIdx} className="inline-block whitespace-nowrap mr-[0.28em] last:mr-0">
-              {w.chars.map((c) => {
-                const opacity = getLetterOpacity(
-                  revealProgress,
-                  c.charIndex,
-                  parsedStatement.totalChars
-                );
-                if (c.isPinkDot) {
-                  return (
-                    <span
-                      key={c.charIndex}
-                      ref={pinkDotRef}
-                      className="inline-block rounded-full bg-[#FF0099] align-baseline ml-[0.06em] mb-[0.1em] pointer-events-none transition-opacity duration-75"
-                      style={{
-                        width: "0.22em",
-                        height: "0.22em",
-                        opacity: revealProgress >= 0.98 ? 1 : opacity * 0.5,
-                      }}
-                    />
-                  );
-                }
-                return (
-                  <span
-                    key={c.charIndex}
-                    className="inline-block transition-opacity duration-75"
-                    style={{ opacity }}
-                  >
-                    {c.char}
-                  </span>
-                );
-              })}
-            </span>
-          ))}
+      <div className="relative z-20 w-full max-w-5xl mx-auto px-4 sm:px-6 flex flex-col items-center justify-center gap-8 sm:gap-12">
+        <p
+          ref={paraRef}
+          className="font-[family-name:var(--font-heading)] font-extrabold tracking-tight text-center leading-[1.15] sm:leading-[1.12] text-2xl sm:text-4xl lg:text-5xl max-w-4xl"
+          style={{
+            backgroundImage: `linear-gradient(115deg, #2E2E2E ${paraGStart}%, #CCCCCC ${paraGEnd}%)`,
+            WebkitBackgroundClip: "text",
+            backgroundClip: "text",
+            color: "transparent",
+            WebkitTextFillColor: "transparent",
+          }}
+        >
+          {STATEMENT_PARAGRAPH}
+        </p>
+
+        <h2
+          ref={titleRef}
+          className="font-[family-name:var(--font-heading)] font-extrabold tracking-tight text-center leading-[1.02] text-5xl sm:text-7xl lg:text-8xl mt-2 sm:mt-4 inline-flex items-baseline justify-center flex-wrap"
+        >
+          <span
+            style={{
+              backgroundImage: `linear-gradient(115deg, #2E2E2E ${titleGStart}%, #CCCCCC ${titleGEnd}%)`,
+              WebkitBackgroundClip: "text",
+              backgroundClip: "text",
+              color: "transparent",
+              WebkitTextFillColor: "transparent",
+            }}
+          >
+            That's Cyan's
+          </span>
+          <span
+            ref={pinkDotRef}
+            className="inline-block rounded-full bg-[#FF0099] align-baseline ml-[0.05em] mb-[0.08em] pointer-events-none transition-opacity duration-75"
+            style={{
+              width: isMobile ? "0.18em" : "0.2em",
+              height: isMobile ? "0.18em" : "0.2em",
+              opacity: elemState.landProgress >= 0.98 ? 1 : 0,
+            }}
+          />
         </h2>
 
-        {/* Services List Directly After "That's Cyan's." */}
-        <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 pt-2">
+        <div className="w-full max-w-4xl hidden md:grid md:grid-cols-2 gap-4 sm:gap-6 pt-6 sm:pt-8">
           {SERVICES.map((service, idx) => (
             <div
               key={idx}
@@ -340,16 +420,4 @@ export default function StatementBand({ className }: StatementBandProps) {
       </div>
     </section>
   );
-}
-
-function getLetterOpacity(progress: number, charIndex: number, totalChars: number): number {
-  if (totalChars <= 1) return 1;
-  const step = 1 / totalChars;
-  const charStart = charIndex * step;
-  const charEnd = (charIndex + 1) * step;
-
-  if (progress <= charStart) return 0.22;
-  if (progress >= charEnd) return 1.0;
-  const localFrac = (progress - charStart) / step;
-  return 0.22 + 0.78 * localFrac;
 }
