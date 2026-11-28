@@ -19,7 +19,7 @@ interface NavbarFloatingPillProps {
 const spring = { type: "spring", bounce: 0.2, duration: 1 } as const;
 const variantSpring = { type: "spring", bounce: 0, duration: 0.8 } as const;
 
-const NavbarFloatingPill = ({ brand, logoSrc, navItems, cta, menuText = "Menu", closeText = "Close", introDelay = 0 }: NavbarFloatingPillProps) => {
+const NavbarFloatingPill = ({ brand, navItems, cta, menuText = "Menu", closeText = "Close", introDelay = 0 }: NavbarFloatingPillProps) => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const reduce = useReducedMotion();
@@ -55,36 +55,40 @@ const NavbarFloatingPill = ({ brand, logoSrc, navItems, cta, menuText = "Menu", 
       className="fixed inset-x-0 top-[0.75rem] z-[60]"
     >
       <div
-        className={`relative mx-auto w-[var(--container)] rounded-[var(--radius-card)] transition-colors duration-700 ${solid ? "bg-[color-mix(in_srgb,var(--card)_92%,transparent)] text-card-foreground backdrop-blur-[12px]" : "bg-transparent text-foreground"}`}
+        className={`relative mx-auto w-[var(--container)] max-w-5xl rounded-full border border-neutral-200/80 bg-white shadow-sm transition-all duration-300 ${solid ? "bg-white/95 backdrop-blur-md shadow-md" : "bg-white/90 backdrop-blur-md"}`}
       >
-        <div className="flex h-[3.5rem] items-center justify-between gap-[var(--gap)] pl-[1rem] pr-[0.375rem] lg:pl-[1.25rem] lg:pr-[0.625rem]">
-          <a href="#" aria-label={brand} className="flex min-h-[44px] min-w-0 items-center">
-            {logoSrc ? (
-              <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="h-[2rem] w-auto max-w-[40vw] object-contain" />
-            ) : (
-              <div className="flex flex-col leading-none">
-                <span className="font-[family-name:var(--font-heading)] font-black text-xl tracking-tight text-foreground lowercase">cyans</span>
-                <span className="font-[family-name:var(--font-heading)] text-[0.625rem] tracking-[0.2em] text-muted-foreground uppercase font-bold -mt-0.5">agency</span>
-              </div>
-            )}
+        <div className="flex h-[3.75rem] items-center justify-between gap-[var(--gap)] pl-6 pr-2 lg:pl-8 lg:pr-3">
+          <a href="#" aria-label={brand} className="flex items-center gap-1.5 text-foreground hover:opacity-90 transition-opacity">
+            <span className="font-[family-name:var(--font-heading)] font-extrabold text-xl tracking-tight text-[#2E2E2E]">
+              cyans<span className="text-[#FF0099]">.</span>
+            </span>
+            <span className="font-[family-name:var(--font-heading)] text-[0.7rem] tracking-[0.2em] text-[#666666] uppercase font-bold self-end mb-1">
+              agency
+            </span>
           </a>
 
-          <div className="hidden min-w-0 items-center gap-[clamp(1rem,2.6vw,2.5rem)] min-[94.5rem]:flex">
+          <div className="hidden min-w-0 items-center gap-8 lg:flex">
             {navItems.map((item, i) => (
               <a
                 key={`${i}-${item.name}`}
                 href={item.href}
-                className="whitespace-nowrap text-[length:var(--text-label)] leading-[1.5] opacity-75 transition-opacity duration-300 hover:opacity-100"
+                className="whitespace-nowrap text-sm font-medium text-[#2E2E2E]/80 transition-colors duration-200 hover:text-[#FF0099]"
               >
                 {item.name}
               </a>
             ))}
           </div>
 
-          <div className="flex shrink-0 items-center gap-[0.5rem]">
+          <div className="flex shrink-0 items-center gap-2">
             {cta && (
-              <a href={cta.href} className="btn-secondary btn-nav btn-sm hidden lg:inline-flex">
-                {cta.text}
+              <a
+                href={cta.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#FF0099] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:bg-[#E00087] hover:shadow-md active:scale-95"
+              >
+                <span>{cta.text}</span>
+                <span aria-hidden="true" className="text-xs">↗</span>
               </a>
             )}
             <button
@@ -92,7 +96,7 @@ const NavbarFloatingPill = ({ brand, logoSrc, navItems, cta, menuText = "Menu", 
               onClick={() => setOpen((value) => !value)}
               aria-expanded={open}
               aria-label={open ? closeText : menuText}
-              className="relative flex size-[44px] items-center justify-center lg:size-[2.25rem] lg:rounded-[0.75rem] lg:bg-card lg:text-card-foreground min-[94.5rem]:hidden"
+              className="relative flex size-[40px] items-center justify-center rounded-full bg-neutral-100 text-[#2E2E2E] lg:hidden"
             >
               <div aria-hidden="true" className="relative h-[8px] w-[18px]">
                 <motion.div

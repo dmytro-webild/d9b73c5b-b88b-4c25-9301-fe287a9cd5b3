@@ -1,11 +1,6 @@
-import { useRef, type ReactNode } from "react";
-import { motion, useInView, useReducedMotion, type Variants } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { useImageReady } from "@/components/kit/kitMotion";
-import MakroCounter from "@/components/kit/MakroCounter";
-import MakroTitle from "@/components/kit/MakroTitle";
-import { MotionMedia } from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -40,185 +35,106 @@ type FeaturesBentoWidgetsProps = {
 };
 
 const reveal = { type: "spring", bounce: 0.2, duration: 1 } as const;
-const small = { type: "spring", bounce: 0.2, duration: 0.4 } as const;
 
-const tilts = [-14, 6, -4, 10, -8, 3, 12, -10];
-
-const BentoArticle = ({ reduce, variants, className, children }: { reduce: boolean | null; variants: Variants; className: string; children: ReactNode }) => {
-  const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
-  const ready = useImageReady(ref, inView);
-  return (
-    <motion.article ref={ref} initial={reduce ? false : "hidden"} animate={reduce || (inView && ready) ? "shown" : "hidden"} variants={variants} className={className}>
-      {children}
-    </motion.article>
-  );
-};
-
-const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, secondaryItems, cta, className }: FeaturesBentoWidgetsProps) => {
+const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, cta, className }: FeaturesBentoWidgetsProps) => {
   const reduceMotion = useReducedMotion();
 
   if (items.length === 0) return null;
 
   return (
-    <section aria-label={ariaLabel ?? title} className={cn("relative bg-background py-[calc(var(--section-space)/2)] text-foreground", className)}>
-      <div className="relative isolate mx-[var(--panel-inset)] overflow-hidden rounded-[var(--radius-card)] bg-card border border-border/60 py-[var(--section-space)] text-card-foreground shadow-sm">
-      <div className="mx-auto mb-[clamp(2.5rem,5vw,4rem)] flex w-[var(--container)] flex-col items-center text-center">
+    <section aria-label={ariaLabel ?? title} className={cn("relative bg-[#F7F7F9] py-16 sm:py-24 text-[#2E2E2E]", className)}>
+      <div className="mx-auto flex w-[var(--container)] max-w-6xl flex-col items-center text-center mb-12 sm:mb-16">
         {tag && (
-          <motion.p
-            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+            viewport={{ once: true }}
             transition={reveal}
-            className="mb-[20px] whitespace-nowrap rounded-full bg-secondary px-[14px] py-[6px] text-[length:var(--text-label)] leading-[1.5] text-secondary-foreground border border-border/40"
+            className="mb-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#2E2E2E] border border-neutral-200/80 shadow-xs"
           >
-            {tag}
-          </motion.p>
+            <span className="size-2 rounded-full bg-[#FF0099]"></span>
+            <span>{tag}</span>
+          </motion.div>
         )}
-        <MakroTitle text={title} className="max-w-[18ch] text-[length:var(--text-h1)] leading-[1.2]" />
+        <h2 className="font-[family-name:var(--font-heading)] text-4xl sm:text-6xl font-extrabold tracking-tight text-[#2E2E2E] leading-tight max-w-2xl">
+          {title}
+        </h2>
         {description && (
-          <motion.p
-            initial={reduceMotion ? false : { opacity: 0, y: 72 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-            transition={{ ...reveal, delay: 0.15 }}
-            className="mt-[16px] max-w-[36rem] text-[length:var(--text-body-lg)] leading-[1.5] text-balance text-muted-foreground"
-          >
+          <p className="mt-4 max-w-2xl text-lg sm:text-xl text-[#666666] font-medium leading-relaxed">
             {description}
-          </motion.p>
+          </p>
         )}
       </div>
-      <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-[var(--gap)] sm:grid-cols-2">
+
+      <div className="mx-auto grid w-[var(--container)] max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item, index) => {
-          const rows = (item.rows ?? []).slice(0, 4);
-          const pills = (item.tags ?? []).slice(0, 8);
           return (
-            <BentoArticle
+            <motion.div
               key={index}
-              reduce={reduceMotion}
-              variants={{ hidden: { opacity: 0, y: 72 }, shown: { opacity: 1, y: 0, transition: { ...reveal, delay: (index % 2) * 0.1 } } }}
-              className="relative isolate flex min-h-[20rem] flex-col items-start overflow-hidden rounded-[var(--radius-card)] bg-background p-[clamp(24px,3vw,36px)] text-left border border-border/60 shadow-sm"
+              initial={reduceMotion ? false : { opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ ...reveal, delay: (index % 3) * 0.1 }}
+              className={cn(
+                "group relative flex flex-col justify-between rounded-3xl bg-white p-8 border border-neutral-200/80 shadow-xs hover:shadow-xl hover:border-[#FF0099]/40 transition-all duration-300",
+                index === items.length - 1 && items.length % 3 !== 0 ? "sm:col-span-2 lg:col-span-1" : ""
+              )}
             >
-              {item.imageSrc && (
-                <MotionMedia
-                  src={item.imageSrc}
-                  alt={item.imageAlt ?? ""}
-                  loading="lazy"
-                  decoding="async"
-                  variants={{ hidden: { scale: 1.18 }, shown: { scale: 1, transition: { duration: 1.4, ease: [0.22, 1, 0.36, 1], delay: (index % 2) * 0.1 } } }}
-                  className="absolute inset-0 -z-2 size-full object-cover opacity-10"
-                />
-              )}
-              {item.tag && (
-                <p className="mb-[16px] w-fit max-w-full rounded-full bg-accent px-[12px] py-[4px] text-[length:var(--text-label)] leading-[1.5] text-accent-foreground font-semibold">
-                  {item.tag}
-                </p>
-              )}
-              <h3 className="text-[length:var(--text-h3)] leading-[1.3] tracking-[-0.03em] font-[family-name:var(--font-heading)] font-bold text-foreground">{item.title}</h3>
-              {item.description && (
-                <p className="mt-[10px] text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">
-                  {item.description}
-                </p>
-              )}
-              {item.bullets && item.bullets.length > 0 && (
-                <ul className="mt-4 flex w-full flex-col gap-2 text-left">
-                  {item.bullets.map((bullet, bIdx) => (
-                    <li key={bIdx} className="flex items-start gap-2.5 text-[length:var(--text-body)] text-foreground">
-                      <span className="mt-1.5 flex size-2 shrink-0 rounded-full bg-[#6D8C8F]" />
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {item.cta && (
-                <div className="mt-auto pt-6">
-                  <a href={item.cta.href} className="inline-flex items-center gap-1.5 text-[length:var(--text-body)] font-semibold text-[#6D8C8F] hover:text-foreground transition-colors duration-200">
-                    {item.cta.text} &rarr;
-                  </a>
+              <div>
+                <div className="flex items-center justify-between gap-4 mb-6">
+                  {item.tag ? (
+                    <span className="inline-block rounded-full bg-[#FF0099]/10 text-[#FF0099] px-3.5 py-1 text-xs font-extrabold tracking-wide uppercase">
+                      {item.tag}
+                    </span>
+                  ) : (
+                    <span className="inline-block rounded-full bg-[#FF0099]/10 text-[#FF0099] px-3.5 py-1 text-xs font-extrabold tracking-wide uppercase">
+                      Service
+                    </span>
+                  )}
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-100 text-[#FF0099] font-extrabold text-base group-hover:bg-[#FF0099] group-hover:text-white transition-all duration-300">
+                    ↗
+                  </span>
                 </div>
-              )}
-              {item.value ? (
-                <motion.div
-                  variants={{ hidden: { opacity: 0, y: 24 }, shown: { opacity: 1, y: 0, transition: { ...reveal, delay: 0.3 } } }}
-                  className="mt-auto flex w-full max-w-[22rem] flex-col items-center gap-[6px] pt-[28px]"
-                >
-                  <MakroCounter
-                    value={item.value}
-                    className="whitespace-nowrap font-[family-name:var(--font-heading)] text-[length:var(--text-h1)] leading-[1.05] tracking-[var(--heading-tracking)] text-foreground"
-                  />
-                  {item.valueLabel && <p className="text-[length:var(--text-body)] leading-[1.4] text-muted-foreground">{item.valueLabel}</p>}
-                </motion.div>
-              ) : rows.length > 0 ? (
-                <div className="mt-auto flex w-full max-w-[24rem] flex-col gap-[8px] pt-[28px]">
-                  {rows.map((row, rowIndex) => (
-                    <motion.div
-                      key={rowIndex}
-                      variants={{ hidden: { opacity: 0, y: 24 }, shown: { opacity: 1, y: 0, transition: { ...small, delay: 0.3 + rowIndex * 0.1 } } }}
-                      className="flex items-center justify-between gap-[16px] rounded-[var(--radius-image)] bg-secondary px-[16px] py-[14px] text-left text-foreground border border-border/40"
-                    >
-                      <p className="min-w-0 text-[length:var(--text-body)] leading-[1.4] [overflow-wrap:anywhere]">{row.label}</p>
-                      {row.value && (
-                        <p className={cn("shrink-0 whitespace-nowrap rounded-full px-[10px] py-[2px] text-[length:var(--text-small)] leading-[1.5]", rowIndex === 0 ? "bg-accent text-accent-foreground" : "bg-card text-card-foreground")}>
-                          {row.value}
-                        </p>
-                      )}
-                    </motion.div>
-                  ))}
-                </div>
-              ) : pills.length > 0 ? (
-                <div className="mt-auto flex w-full flex-wrap-reverse content-start justify-center gap-[8px] pt-[36px]">
-                  {pills.map((pill, pillIndex) => (
-                    <motion.p
-                      key={pillIndex}
-                      variants={{
-                        hidden: { opacity: 0, y: -160, rotate: tilts[pillIndex % tilts.length] * 2 },
-                        shown: { opacity: 1, y: 0, rotate: tilts[pillIndex % tilts.length], transition: { ...reveal, delay: 0.1 + pillIndex * 0.05 } },
-                      }}
-                      className={cn(
-                        "max-w-full whitespace-nowrap rounded-full px-[18px] py-[8px] text-[length:var(--text-body-lg)] leading-[1.4] border border-border/40",
-                        pillIndex % 3 === 0 ? "bg-accent text-accent-foreground" : "bg-secondary text-secondary-foreground",
-                      )}
-                    >
-                      {pill}
-                    </motion.p>
-                  ))}
-                </div>
-              ) : null}
-            </BentoArticle>
+
+                <h3 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2E2E2E] tracking-tight leading-snug">
+                  {item.title}
+                </h3>
+
+                {item.description && (
+                  <p className="mt-3 text-sm sm:text-base text-[#666666] leading-relaxed font-normal">
+                    {item.description}
+                  </p>
+                )}
+
+                {item.bullets && item.bullets.length > 0 && (
+                  <ul className="mt-6 flex flex-col gap-2">
+                    {item.bullets.map((b, bi) => (
+                      <li key={bi} className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#2E2E2E]">
+                        <span className="size-1.5 rounded-full bg-[#FF0099] shrink-0" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </motion.div>
           );
         })}
       </div>
-      {secondaryItems && secondaryItems.length > 0 && (
-        <div className="mx-auto mt-[var(--gap)] grid w-[var(--container)] grid-cols-1 gap-[var(--gap)] sm:grid-cols-2">
-          {secondaryItems.map((sItem, sIdx) => (
-            <BentoArticle
-              key={sIdx}
-              reduce={reduceMotion}
-              variants={{ hidden: { opacity: 0, y: 72 }, shown: { opacity: 1, y: 0, transition: { ...reveal, delay: sIdx * 0.1 } } }}
-              className="relative isolate flex flex-col items-start overflow-hidden rounded-[var(--radius-card)] bg-background p-[clamp(24px,3vw,36px)] text-left border border-border/60 shadow-sm"
-            >
-              <h3 className="text-[length:var(--text-h3)] leading-[1.3] tracking-[-0.03em] font-[family-name:var(--font-heading)] font-bold text-foreground">{sItem.title}</h3>
-              {sItem.description && (
-                <p className="mt-[10px] text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">{sItem.description}</p>
-              )}
-            </BentoArticle>
-          ))}
+
+      {cta && (
+        <div className="mt-12 sm:mt-16 flex justify-center">
+          <a
+            href={cta.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-3 rounded-full bg-[#FF0099] px-8 py-4 text-base sm:text-lg font-bold text-white shadow-md transition-all duration-200 hover:bg-[#E00087] hover:shadow-xl active:scale-95"
+          >
+            <span>{cta.text}</span>
+            <span className="text-xl font-bold">↗</span>
+          </a>
         </div>
       )}
-      {cta && (
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-          transition={{ ...reveal, delay: 0.3 }}
-          className="mx-auto mt-[clamp(2rem,4vw,3rem)] flex w-[var(--container)] justify-center"
-        >
-          <a href={cta.href} className="btn-primary">
-            {cta.text}
-          </a>
-        </motion.div>
-      )}
-      </div>
     </section>
   );
 };

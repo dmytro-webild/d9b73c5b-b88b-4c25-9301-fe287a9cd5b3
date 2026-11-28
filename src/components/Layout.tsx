@@ -18,15 +18,11 @@ export default function Layout() {
               href: "#process"
             },
             {
-              name: "Work",
-              href: "#work"
+              name: "FAQ",
+              href: "#faq"
             },
             {
-              name: "About",
-              href: "#about"
-            },
-            {
-              name: "Book",
+              name: "Contact",
               href: "#contact-dark-form-card"
             }
           ]}
@@ -34,7 +30,7 @@ export default function Layout() {
             text: "Book Consultation",
             href: "https://calendly.com/josiabatoni/30min"
           }}
-          introDelay={1.2}
+          introDelay={0.2}
         />
       </header>
       <main className="flex-grow" data-button="chip" data-card="deep" data-pattern="glow">

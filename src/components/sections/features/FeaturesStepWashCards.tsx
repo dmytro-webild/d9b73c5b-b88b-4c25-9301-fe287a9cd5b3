@@ -1,12 +1,6 @@
-import { useRef } from "react";
-import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useImageReady } from "@/components/kit/kitMotion";
-import Icon, { type IconName } from "@/components/kit/Icon";
+import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { PhoneCall, Palette, Code, Rocket } from "lucide-react";
-import MakroTitle from "@/components/kit/MakroTitle";
-import Media, { MotionMedia } from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -20,7 +14,6 @@ type Step = {
 type FeaturesStepWashCardsProps = {
   ariaLabel?: string;
   tag?: string;
-  tagIcon?: IconName;
   title: string;
   description?: string;
   items: Step[];
@@ -29,124 +22,85 @@ type FeaturesStepWashCardsProps = {
 };
 
 const reveal = { type: "spring", bounce: 0.2, duration: 1 } as const;
-const VIEW = { once: true, margin: "0px 0px -8% 0px" } as const;
 
-const STEP_ICONS = [PhoneCall, Palette, Code, Rocket];
-
-const StepCard = ({ item, index }: { item: Step; index: number }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const cardRef = useRef<HTMLElement>(null);
-  const cardInView = useInView(cardRef, { once: true, margin: "0px 0px -10% 0px" });
-  const cardReady = useImageReady(cardRef, cardInView);
-  const reduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], reduceMotion ? ["0%", "0%"] : ["-6%", "6%"]);
-
-  const StepIcon = STEP_ICONS[index % STEP_ICONS.length];
-
-  return (
-    <motion.article
-      ref={cardRef}
-      initial={reduceMotion ? false : { opacity: 0, y: 64 }}
-      animate={cardInView && cardReady ? { opacity: 1, y: 0 } : undefined}
-      transition={{ ...reveal, delay: index * 0.12 }}
-      className="flex flex-col rounded-[var(--radius-card)] bg-card border border-border/60 p-[clamp(20px,2.5vw,28px)] text-card-foreground shadow-sm h-full"
-    >
-      {item.imageSrc ? (
-        <>
-          <div ref={ref} data-wash-frame="" className="relative isolate aspect-[4/3] overflow-hidden rounded-[calc(var(--radius-card)-8px)] bg-deep/30">
-            <Media src={item.imageSrc} alt="" aria-hidden="true" loading="lazy" decoding="async" data-wash="" className="absolute inset-0 -z-2 size-full scale-[1.4] object-cover blur-[48px] saturate-[0.6]" />
-            <div aria-hidden="true" className="absolute inset-0 -z-1 bg-linear-to-b from-card/40 via-card/15 to-deep/5" />
-            <div className="absolute inset-[clamp(20px,9%,36px)] overflow-hidden rounded-[var(--radius-image)] shadow-[0_1.5rem_3rem_-1.5rem_color-mix(in_srgb,var(--deep)_45%,transparent)]">
-              <MotionMedia
-                src={item.imageSrc}
-                alt={item.imageAlt ?? ""}
-                loading="lazy"
-                decoding="async"
-                style={{ y, scale: 1.15 }}
-                className="size-full object-cover"
-              />
-            </div>
-          </div>
-          <div className="flex flex-col gap-[10px] px-[clamp(16px,2vw,24px)] pb-[clamp(16px,2vw,24px)] pt-[clamp(20px,2.4vw,28px)]">
-            <p aria-hidden="true" className="flex size-[32px] items-center justify-center rounded-full bg-accent text-[length:var(--text-small)] leading-none text-accent-foreground">
-              {String(index + 1).padStart(2, "0")}
-            </p>
-            <h3 className="mt-[6px] text-[length:calc(var(--text-h3)*0.8)] leading-[1.35] tracking-[-0.02em] text-balance [overflow-wrap:anywhere]">{item.title}</h3>
-            <p className="text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">{item.description}</p>
-          </div>
-        </>
-      ) : (
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between w-full">
-            <div className="flex size-11 items-center justify-center rounded-xl bg-secondary text-foreground border border-border/40">
-              <StepIcon className="size-5 text-[#6D8C8F]" />
-            </div>
-            <span className="flex size-8 items-center justify-center rounded-full bg-accent text-[length:var(--text-small)] font-bold text-accent-foreground">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-          </div>
-          <h3 className="mt-2 text-[length:calc(var(--text-h3)*0.85)] font-[family-name:var(--font-heading)] font-bold leading-[1.35] tracking-[-0.02em] text-foreground [overflow-wrap:anywhere]">{item.title}</h3>
-          <p className="text-[length:var(--text-body)] leading-[1.6] text-muted-foreground">{item.description}</p>
-        </div>
-      )}
-    </motion.article>
-  );
-};
-
-const FeaturesStepWashCards = ({ ariaLabel, tag, tagIcon, title, description, items, cta, className }: FeaturesStepWashCardsProps) => {
+const FeaturesStepWashCards = ({ ariaLabel, tag, title, description, items, cta, className }: FeaturesStepWashCardsProps) => {
   const reduceMotion = useReducedMotion();
   const steps = items;
 
   if (steps.length === 0) return null;
 
   return (
-    <section data-scene aria-label={ariaLabel ?? title} className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}>
-      <div className="mx-auto mb-[clamp(2.5rem,5vw,4rem)] flex w-[var(--container)] flex-col items-center text-center">
+    <section aria-label={ariaLabel ?? title} className={cn("relative bg-[#F7F7F9] py-16 sm:py-24 text-[#2E2E2E]", className)}>
+      <div className="mx-auto flex w-[var(--container)] max-w-5xl flex-col items-center text-center mb-12 sm:mb-16">
         {tag && (
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={VIEW}
+            viewport={{ once: true }}
             transition={reveal}
-            className="mb-[20px] flex max-w-full items-center gap-[8px] rounded-full bg-card py-[4px] pl-[4px] pr-[14px] text-card-foreground"
+            className="mb-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#2E2E2E] border border-neutral-200/80 shadow-xs"
           >
-            <div className="flex size-[26px] shrink-0 items-center justify-center rounded-full bg-background">
-              <Icon name={tagIcon ?? "sparkles"} aria-hidden="true" className="size-[14px]" strokeWidth={1.5} />
-            </div>
-            <p className="truncate text-[length:var(--text-label)] leading-[1.5]">{tag}</p>
+            <span className="size-2 rounded-full bg-[#FF0099]"></span>
+            <span>{tag}</span>
           </motion.div>
         )}
-        <MakroTitle text={title} className="max-w-[18ch] text-[length:var(--text-h1)] leading-[1.2]" />
+        <h2 className="font-[family-name:var(--font-heading)] text-4xl sm:text-6xl font-extrabold tracking-tight text-[#2E2E2E] leading-tight max-w-2xl">
+          {title}
+        </h2>
         {description && (
-          <motion.p
-            initial={reduceMotion ? false : { opacity: 0, y: 72 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={VIEW}
-            transition={{ ...reveal, delay: 0.15 }}
-            className="mt-[16px] max-w-[36rem] text-[length:var(--text-body-lg)] leading-[1.5] text-balance text-muted-foreground"
-          >
+          <p className="mt-4 max-w-2xl text-lg sm:text-xl text-[#666666] font-medium leading-relaxed">
             {description}
-          </motion.p>
+          </p>
         )}
       </div>
-      <div className={cn("mx-auto grid w-[var(--container)] grid-cols-1 gap-[var(--gap)]", steps.length === 4 ? "sm:grid-cols-2 xl:grid-cols-4" : steps.length === 2 ? "sm:grid-cols-2" : "lg:grid-cols-3")}>
-        {steps.map((item, index) => (
-          <StepCard key={index} item={item} index={index} />
-        ))}
+
+      <div className="mx-auto flex w-[var(--container)] max-w-5xl flex-col gap-4 sm:gap-6">
+        {steps.map((item, index) => {
+          const num = String(index + 1).padStart(2, "0");
+          return (
+            <motion.div
+              key={index}
+              initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ ...reveal, delay: index * 0.1 }}
+              className="group flex flex-col md:flex-row md:items-center justify-between gap-6 rounded-3xl bg-white p-6 sm:p-8 border border-neutral-200/80 shadow-xs hover:shadow-lg hover:border-[#FF0099]/40 transition-all duration-300"
+            >
+              <div className="flex items-start md:items-center gap-6">
+                <span className="font-[family-name:var(--font-heading)] text-2xl sm:text-3xl font-black text-[#FF0099] shrink-0">
+                  {num}
+                </span>
+                <div>
+                  <h3 className="font-[family-name:var(--font-heading)] text-xl sm:text-2xl font-bold text-[#2E2E2E] tracking-tight">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm sm:text-base text-[#666666] leading-relaxed max-w-2xl">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
+              <div className="flex shrink-0 items-center justify-end md:self-center">
+                <span className="flex size-11 items-center justify-center rounded-full bg-neutral-100 text-[#FF0099] text-xl font-bold group-hover:bg-[#FF0099] group-hover:text-white group-hover:translate-x-1 transition-all duration-300">
+                  →
+                </span>
+              </div>
+            </motion.div>
+          );
+        })}
       </div>
+
       {cta && (
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={VIEW}
-          transition={{ ...reveal, delay: 0.3 }}
-          className="mx-auto mt-[clamp(2.5rem,5vw,3.5rem)] flex w-[var(--container)] justify-center"
-        >
-          <a href={cta.href} className="btn-primary">
-            {cta.text}
+        <div className="mt-12 sm:mt-16 flex justify-center">
+          <a
+            href={cta.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-3 rounded-full bg-[#FF0099] px-8 py-4 text-base sm:text-lg font-bold text-white shadow-md transition-all duration-200 hover:bg-[#E00087] hover:shadow-xl active:scale-95"
+          >
+            <span>{cta.text}</span>
+            <span className="text-xl font-bold">↗</span>
           </a>
-        </motion.div>
+        </div>
       )}
     </section>
   );
