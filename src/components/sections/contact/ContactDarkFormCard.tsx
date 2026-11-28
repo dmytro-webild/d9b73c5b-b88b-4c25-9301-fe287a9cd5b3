@@ -13,7 +13,7 @@ type ContactInfo = {
 };
 
 type ContactDarkFormCardProps = {
-  title: string;
+  title?: string;
   description?: string;
   cta?: { text: string; href: string };
   contactInfo?: ContactInfo;
@@ -30,19 +30,21 @@ const ContactDarkFormCard = ({
   className,
 }: ContactDarkFormCardProps) => {
   return (
-    <section aria-label={ariaLabel ?? title} className={cn("relative bg-[#F7F7F9] py-16 sm:py-24 text-[#2E2E2E]", className)}>
+    <section aria-label={ariaLabel ?? title ?? "Contact"} className={cn("relative bg-[#F7F7F9] py-16 sm:py-24 text-[#2E2E2E]", className)}>
       <div className="mx-auto w-[var(--container)] max-w-5xl flex flex-col items-center text-center">
         {/* Large Closing Statement */}
-        <h2 className="font-[family-name:var(--font-heading)] text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight text-[#2E2E2E] leading-tight mb-8 sm:mb-12">
-          <span className="inline-block overflow-hidden py-1">
-            <span
-              style={{ "--reveal-delay": "0ms" } as React.CSSProperties}
-              className="reveal-word inline-block"
-            >
-              That's Cyan's<span className="text-[#FF0099]">.</span>
+        {title && (
+          <h2 className="font-[family-name:var(--font-heading)] text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight text-[#2E2E2E] leading-tight mb-8 sm:mb-12">
+            <span className="inline-block overflow-hidden py-1">
+              <span
+                style={{ "--reveal-delay": "0ms" } as React.CSSProperties}
+                className="reveal-word inline-block"
+              >
+                {title}
+              </span>
             </span>
-          </span>
-        </h2>
+          </h2>
+        )}
 
         {/* Contact Card */}
         <div
