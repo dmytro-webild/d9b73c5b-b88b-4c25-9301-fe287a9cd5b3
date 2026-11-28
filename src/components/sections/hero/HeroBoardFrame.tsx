@@ -65,6 +65,7 @@ const HeroBoardFrame = ({
             className="reveal-item mt-8 flex flex-wrap items-center justify-center gap-4"
           >
             <a
+              id="hero-lets-build-btn"
               href={primaryButton.href}
               target="_blank"
               rel="noopener noreferrer"
