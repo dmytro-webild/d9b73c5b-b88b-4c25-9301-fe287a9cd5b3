@@ -66,64 +66,68 @@ const FeaturesBentoWidgets = ({ ariaLabel, tag, title, description, items, cta, 
         )}
       </div>
 
-      <div className="mx-auto grid w-[var(--container)] max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mx-auto max-w-4xl px-4 sm:px-5 flex flex-col gap-6 sm:gap-8 pb-16 sm:pb-24">
         {items.map((item, index) => {
+          const topOffset = 80 + index * 65;
+          const zIndex = index + 1;
           return (
-            <motion.div
+            <div
               key={index}
-              initial={reduceMotion ? false : { opacity: 0, y: 32 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ ...reveal, delay: (index % 3) * 0.1 }}
-              className={cn(
-                "group relative flex flex-col justify-between rounded-3xl bg-white p-8 border border-neutral-200/80 shadow-xs hover:shadow-xl hover:border-[#FF0099]/40 transition-all duration-300",
-                index === items.length - 1 && items.length % 3 !== 0 ? "sm:col-span-2 lg:col-span-1" : ""
-              )}
+              style={{
+                position: "sticky",
+                top: `${topOffset}px`,
+                zIndex,
+              }}
+              className="group relative flex flex-col justify-between rounded-[28px] bg-white border border-neutral-200/80 shadow-[0_4px_24px_rgba(0,0,0,0.06)] hover:shadow-xl transition-all duration-300 overflow-hidden min-h-[220px]"
             >
-              <div>
-                <div className="flex items-center justify-between gap-4 mb-6">
-                  {item.tag ? (
-                    <span className="inline-block rounded-full bg-[#FF0099]/10 text-[#FF0099] px-3.5 py-1 text-xs font-extrabold tracking-wide uppercase">
-                      {item.tag}
-                    </span>
-                  ) : (
-                    <span className="inline-block rounded-full bg-[#FF0099]/10 text-[#FF0099] px-3.5 py-1 text-xs font-extrabold tracking-wide uppercase">
-                      Service
-                    </span>
-                  )}
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-100 text-[#FF0099] font-extrabold text-base group-hover:bg-[#FF0099] group-hover:text-white transition-all duration-300">
-                    ↗
+              {/* Distinct top strip containing pill tag on left and round pink arrow button on right */}
+              <div className="flex h-[65px] shrink-0 items-center justify-between px-6 sm:px-8 border-b border-neutral-100/80 bg-white">
+                {item.tag ? (
+                  <span className="inline-block rounded-full bg-[#FF0099]/10 text-[#FF0099] px-3.5 py-1 text-xs font-extrabold tracking-wide uppercase">
+                    {item.tag}
                   </span>
-                </div>
-
-                <h3 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2E2E2E] tracking-tight leading-snug">
-                  {item.title}
-                </h3>
-
-                {item.description && (
-                  <p className="mt-3 text-sm sm:text-base text-[#666666] leading-relaxed font-normal">
-                    {item.description}
-                  </p>
+                ) : (
+                  <span className="inline-block rounded-full bg-[#FF0099]/10 text-[#FF0099] px-3.5 py-1 text-xs font-extrabold tracking-wide uppercase">
+                    Service
+                  </span>
                 )}
-
-                {item.bullets && item.bullets.length > 0 && (
-                  <ul className="mt-6 flex flex-col gap-2">
-                    {item.bullets.map((b, bi) => (
-                      <li key={bi} className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#2E2E2E]">
-                        <span className="size-1.5 rounded-full bg-[#FF0099] shrink-0" />
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#FF0099] text-white font-extrabold text-base transition-all duration-300 shadow-xs group-hover:scale-105">
+                  ↗
+                </span>
               </div>
-            </motion.div>
+
+              {/* Card content body */}
+              <div className="p-6 sm:p-8 flex flex-col justify-between flex-1">
+                <div>
+                  <h3 className="font-[family-name:var(--font-heading)] text-2xl font-bold text-[#2E2E2E] tracking-tight leading-snug">
+                    {item.title}
+                  </h3>
+
+                  {item.description && (
+                    <p className="mt-3 text-sm sm:text-base text-[#666666] leading-relaxed font-normal">
+                      {item.description}
+                    </p>
+                  )}
+
+                  {item.bullets && item.bullets.length > 0 && (
+                    <ul className="mt-6 flex flex-col gap-2.5">
+                      {item.bullets.map((b, bi) => (
+                        <li key={bi} className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#2E2E2E]">
+                          <span className="size-1.5 rounded-full bg-[#FF0099] shrink-0" />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+            </div>
           );
         })}
       </div>
 
       {cta && (
-        <div className="mt-12 sm:mt-16 flex justify-center">
+        <div className="mt-8 sm:mt-12 flex justify-center relative z-20">
           <a
             href={cta.href}
             target="_blank"
